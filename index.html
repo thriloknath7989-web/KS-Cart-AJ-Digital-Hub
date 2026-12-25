@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KS Cart & AJ Digital Hub</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f7fb;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #0b4da2;
+      --blue-dark: #07336e;
+      --gold: #d49b27;
+      --gold-soft: #fdf6e7;
+      --border: #dbe4f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 78px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bell-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--blue);
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Search */
+    .search-wrap {
+      padding: 12px 14px 6px;
+      background: linear-gradient(180deg, #f3f7fc 0%, #ffffff 100%);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--blue);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    /* Carousel */
+    .section-head {
+      padding: 10px 14px 6px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .section-head h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .section-head small {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .carousel-wrap {
+      padding: 0 14px 10px;
+    }
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+      height: 165px;
+    }
+
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      border: 2px dashed rgba(11, 77, 162, 0.35);
+      border-radius: 14px;
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+
+    .slide span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--blue);
+    }
+
+    /* 3D Categories */
+    .categories {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 14px 12px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 78px;
+      cursor: pointer;
+    }
+
+    .cat-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--blue), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(11, 77, 162, 0.14);
+    }
+
+    .cat-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+    }
+
+    .cat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Empty Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 4px 14px 14px;
+    }
+
+    .empty-slot {
+      background: var(--surface);
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      height: 156px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .empty-slot small {
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    /* Tab Status Box */
+    .tab-panel {
+      margin: 0 14px 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--blue);
+      background: #eff6ff;
+      color: var(--blue-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 66px;
+      background: #ffffff;
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--blue);
+      background: var(--gold-soft);
+      border-top: 3px solid var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-box">
+      <img
+        class="brand-logo"
+        src="./assets/logo.png"
+        alt="KS Cart & AJ Digital Hub Logo"
+        onerror="this.style.display='none'"
+      />
+      <div>
+        <div class="brand-title">KS CART &amp; AJ <span>DIGITAL HUB</span></div>
+        <div class="brand-sub">Shop More, Save More</div>
+      </div>
+    </div>
+    <button class="bell-btn" type="button" aria-label="Notifications">🔔</button>
+  </header>
+
+  <div class="search-wrap">
+    <input
+      id="searchInput"
+      class="search-input"
+      type="search"
+      placeholder="ప్రొడక్ట్స్ వెతకండి... Search products, deals"
+    />
+  </div>
+
+  <div class="section-head">
+    <h2>#SpecialForYou</h2>
+    <small>Auto Banner</small>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel">
+      <div id="slides" class="slides">
+        <div class="slide">Empty Banner Slot 1<span>Admin లో Banner Add చేయాలి</span></div>
+        <div class="slide">Empty Banner Slot 2<span>Auto Sliding Ready</span></div>
+        <div class="slide">Empty Banner Slot 3<span>Royal Blue &amp; Gold Theme</span></div>
+      </div>
+    </div>
+    <div id="dots" class="dots"></div>
+  </div>
+
+  <div class="section-head">
+    <h2>Categories</h2>
+    <small>3D View</small>
+  </div>
+  <div class="categories">
+    <button class="cat-item" type="button" data-cat="Clothes">
+      <div class="cat-ring">
+        <div class="cat-inner">
+          <img src="./assets/cat-clothes.png" alt="3D Clothes" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'👕'}))" />
+        </div>
+      </div>
+      <span class="cat-label">Clothes</span>
+    </button>
+
+    <button class="cat-item" type="button" data-cat="Electronics">
+      <div class="cat-ring">
+        <div class="cat-inner">
+          <img src="./assets/cat-electronics.png" alt="3D Electronics" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'💻'}))" />
+        </div>
+      </div>
+      <span class="cat-label">Electronics</span>
+    </button>
+
+    <button class="cat-item" type="button" data-cat="Shoes">
+      <div class="cat-ring">
+        <div class="cat-inner">
+          <img src="./assets/cat-shoes.png" alt="3D Shoes" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'👟'}))" />
+        </div>
+      </div>
+      <span class="cat-label">Shoes</span>
+    </button>
+
+    <button class="cat-item" type="button" data-cat="Accessories">
+      <div class="cat-ring">
+        <div class="cat-inner">
+          <img src="./assets/cat-accessories.png" alt="3D Accessories" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🕶️'}))" />
+        </div>
+      </div>
+      <span class="cat-label">Accessories</span>
+    </button>
+  </div>
+
+  <div class="section-head">
+    <h2>Products</h2>
+    <small>Empty Grid</small>
+  </div>
+  <div id="productGrid" class="grid">
+    <div class="empty-slot">Empty Slot 1<small>+ Add Product</small></div>
+    <div class="empty-slot">Empty Slot 2<small>+ Add Product</small></div>
+    <div class="empty-slot">Empty Slot 3<small>+ Add Product</small></div>
+    <div class="empty-slot">Empty Slot 4<small>+ Add Product</small></div>
+  </div>
+
+  <div id="tabPanel" class="tab-panel"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" type="button" data-tab="home">🏠<span>Home</span></button>
+    <button class="nav-btn" type="button" data-tab="wishlist">🤍<span>Wishlist</span></button>
+    <button class="nav-btn" type="button" data-tab="checkout">🛒<span>Checkout</span></button>
+    <button class="nav-btn" type="button" data-tab="profile">👤<span>Profile</span></button>
+  </nav>
+
+  <script>
+    const slidesEl = document.getElementById('slides');
+    const dotsEl = document.getElementById('dots');
+    const slideCount = slidesEl.children.length;
+    let currentSlide = 0;
+
+    for (let i = 0; i < slideCount; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsEl.appendChild(dot);
+    }
+
+    function goToSlide(i) {
+      currentSlide = (i + slideCount) % slideCount;
+      slidesEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+      [...dotsEl.children].forEach((d, idx) => d.classList.toggle('active', idx === currentSlide));
+    }
+
+    setInterval(() => goToSlide(currentSlide + 1), 3200);
+
+    const tabPanel = document.getElementById('tabPanel');
+    const tabMessages = {
+      home: '',
+      wishlist: 'Wishlist ఖాళీగా ఉంది — Step 1 basic UI మాత్రమే.',
+      checkout: 'Checkout — Workers backend + Orders తర్వాత కనెక్ట్ చేస్తాం.',
+      profile: 'Profile — Account/Login తర్వాత జోడిస్తాం.'
+    };
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const msg = tabMessages[btn.dataset.tab] || '';
+        tabPanel.textContent = msg;
+        tabPanel.style.display = msg ? 'block' : 'none';
+      });
+    });
+
+    document.querySelectorAll('.cat-item').forEach(cat => {
+      cat.addEventListener('click', () => {
+        tabPanel.textContent = `${cat.dataset.cat} category selected — products API తర్వాత ఫిల్టర్ అవుతుంది.`;
+        tabPanel.style.display = 'block';
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.empty-slot').forEach(slot => {
+        slot.style.opacity = !q || slot.textContent.toLowerCase().includes(q) ? '1' : '0.35';
+      });
+    });
+  </script>
+</body>
+</html>
