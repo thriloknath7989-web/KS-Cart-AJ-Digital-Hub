@@ -114,7 +114,7 @@
       border-color: var(--gold);
     }
 
-    /* Carousel */
+    /* Section Headings */
     .section-head {
       padding: 10px 14px 6px;
       display: flex;
@@ -134,6 +134,22 @@
       font-size: 0.8rem;
     }
 
+    .view-all-btn {
+      border: none;
+      background: transparent;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .view-all-btn:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    /* Carousel */
     .carousel-wrap {
       padding: 0 14px 10px;
     }
@@ -199,17 +215,12 @@
       background: var(--blue);
     }
 
-    /* 3D Categories */
+    /* Full-Circle 3D Categories */
     .categories {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
       padding: 4px 14px 12px;
-      scrollbar-width: none;
-    }
-
-    .categories::-webkit-scrollbar {
-      display: none;
     }
 
     .cat-item {
@@ -219,28 +230,25 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      min-width: 78px;
       cursor: pointer;
     }
 
     .cat-ring {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, var(--blue), var(--gold));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 14px rgba(11, 77, 162, 0.14);
+      box-shadow: 0 6px 14px rgba(11, 77, 162, 0.16);
+      overflow: hidden;
     }
 
     .cat-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #ffffff;
       overflow: hidden;
+      background: linear-gradient(160deg, #e8f0fc 0%, #fdf4df 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -250,7 +258,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.06);
+      object-position: center;
+      display: block;
+    }
+
+    .cat-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #dbeafe 65%, #fde68a 100%);
     }
 
     .cat-label {
@@ -259,7 +278,7 @@
       color: var(--ink);
     }
 
-    /* Empty Product Grid */
+    /* Product Grid (starts with 4 empty slots, auto-grows when products exist) */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -285,6 +304,36 @@
     .empty-slot small {
       color: var(--gold);
       font-size: 0.75rem;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .product-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .product-price {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--blue);
     }
 
     /* Tab Status Box */
@@ -378,13 +427,13 @@
 
   <div class="section-head">
     <h2>Categories</h2>
-    <small>3D View</small>
+    <button id="viewAllCategoriesBtn" class="view-all-btn" type="button">View All</button>
   </div>
   <div class="categories">
     <button class="cat-item" type="button" data-cat="Clothes">
       <div class="cat-ring">
         <div class="cat-inner">
-          <img src="./assets/cat-clothes.png" alt="3D Clothes" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'👕'}))" />
+          <img src="./assets/cat-clothes.png" alt="3D Clothes" />
         </div>
       </div>
       <span class="cat-label">Clothes</span>
@@ -393,7 +442,7 @@
     <button class="cat-item" type="button" data-cat="Electronics">
       <div class="cat-ring">
         <div class="cat-inner">
-          <img src="./assets/cat-electronics.png" alt="3D Electronics" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'💻'}))" />
+          <img src="./assets/cat-electronics.png" alt="3D Electronics" />
         </div>
       </div>
       <span class="cat-label">Electronics</span>
@@ -402,7 +451,7 @@
     <button class="cat-item" type="button" data-cat="Shoes">
       <div class="cat-ring">
         <div class="cat-inner">
-          <img src="./assets/cat-shoes.png" alt="3D Shoes" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'👟'}))" />
+          <img src="./assets/cat-shoes.png" alt="3D Shoes" />
         </div>
       </div>
       <span class="cat-label">Shoes</span>
@@ -411,7 +460,7 @@
     <button class="cat-item" type="button" data-cat="Accessories">
       <div class="cat-ring">
         <div class="cat-inner">
-          <img src="./assets/cat-accessories.png" alt="3D Accessories" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🕶️'}))" />
+          <img src="./assets/cat-accessories.png" alt="3D Accessories" />
         </div>
       </div>
       <span class="cat-label">Accessories</span>
@@ -420,14 +469,9 @@
 
   <div class="section-head">
     <h2>Products</h2>
-    <small>Empty Grid</small>
+    <small id="productCountLabel">Empty Grid (4)</small>
   </div>
-  <div id="productGrid" class="grid">
-    <div class="empty-slot">Empty Slot 1<small>+ Add Product</small></div>
-    <div class="empty-slot">Empty Slot 2<small>+ Add Product</small></div>
-    <div class="empty-slot">Empty Slot 3<small>+ Add Product</small></div>
-    <div class="empty-slot">Empty Slot 4<small>+ Add Product</small></div>
-  </div>
+  <div id="productGrid" class="grid"></div>
 
   <div id="tabPanel" class="tab-panel"></div>
 
@@ -439,6 +483,26 @@
   </nav>
 
   <script>
+    // Category image full-circle fallback
+    const fallbackEmojis = {
+      Clothes: '👕',
+      Electronics: '💻',
+      Shoes: '👟',
+      Accessories: '🕶️'
+    };
+
+    document.querySelectorAll('.cat-item').forEach(cat => {
+      const img = cat.querySelector('img');
+      const inner = cat.querySelector('.cat-inner');
+      img.addEventListener('error', () => {
+        const fb = document.createElement('div');
+        fb.className = 'cat-fallback';
+        fb.textContent = fallbackEmojis[cat.dataset.cat] || '🛍️';
+        inner.replaceChildren(fb);
+      });
+    });
+
+    // Auto-sliding carousel
     const slidesEl = document.getElementById('slides');
     const dotsEl = document.getElementById('dots');
     const slideCount = slidesEl.children.length;
@@ -460,6 +524,44 @@
 
     setInterval(() => goToSlide(currentSlide + 1), 3200);
 
+    // Dynamic Product Grid: 4 empty slots initially; grows automatically when products are passed
+    const INITIAL_EMPTY_SLOTS = 4;
+    const productGrid = document.getElementById('productGrid');
+    const productCountLabel = document.getElementById('productCountLabel');
+    let allProducts = [];
+
+    function renderProducts(products = []) {
+      allProducts = Array.isArray(products) ? products : [];
+      productGrid.innerHTML = '';
+
+      if (allProducts.length === 0) {
+        productCountLabel.textContent = `Empty Grid (${INITIAL_EMPTY_SLOTS})`;
+        for (let i = 1; i <= INITIAL_EMPTY_SLOTS; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'empty-slot';
+          slot.innerHTML = `Empty Slot ${i}<small>+ Add Product</small>`;
+          productGrid.appendChild(slot);
+        }
+        return;
+      }
+
+      productCountLabel.textContent = `${allProducts.length} Items`;
+      allProducts.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${item.image || ''}" alt="${item.name || 'Product'}" />
+          <div class="product-title">${item.name || 'Untitled'}</div>
+          <div class="product-price">₹${item.price ?? 0}</div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    // Start empty (only 4 slots)
+    renderProducts([]);
+
+    // Tabs & View All
     const tabPanel = document.getElementById('tabPanel');
     const tabMessages = {
       home: '',
@@ -478,6 +580,11 @@
       });
     });
 
+    document.getElementById('viewAllCategoriesBtn').addEventListener('click', () => {
+      tabPanel.textContent = 'All Categories view — Clothes, Electronics, Shoes, Accessories (తర్వాత full page/modal add చేస్తాం).';
+      tabPanel.style.display = 'block';
+    });
+
     document.querySelectorAll('.cat-item').forEach(cat => {
       cat.addEventListener('click', () => {
         tabPanel.textContent = `${cat.dataset.cat} category selected — products API తర్వాత ఫిల్టర్ అవుతుంది.`;
@@ -487,9 +594,14 @@
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
       const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll('.empty-slot').forEach(slot => {
-        slot.style.opacity = !q || slot.textContent.toLowerCase().includes(q) ? '1' : '0.35';
-      });
+      if (allProducts.length === 0) {
+        document.querySelectorAll('.empty-slot').forEach(slot => {
+          slot.style.opacity = !q || slot.textContent.toLowerCase().includes(q) ? '1' : '0.35';
+        });
+        return;
+      }
+      const filtered = allProducts.filter(p => (p.name || '').toLowerCase().includes(q));
+      renderProducts(filtered);
     });
   </script>
 </body>
