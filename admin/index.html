@@ -16,13 +16,12 @@
       --gold-soft: #fdf6e7;
       --border: #dbe4f0;
       --danger: #dc2626;
-      --ok: #15803d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--ink); min-height: 100vh; }
 
-    /* 2-Second Splash Screen */
+    /* 2-Second Splash Screen with Brand Logo */
     #splash {
       position: fixed;
       inset: 0;
@@ -33,24 +32,32 @@
       justify-content: center;
       z-index: 9999;
       color: #fff;
+      padding: 24px;
+      text-align: center;
       transition: opacity 0.4s ease, visibility 0.4s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; }
-    .splash-badge {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
+    .splash-logo-wrap {
+      width: 138px;
+      height: 138px;
+      border-radius: 28px;
       background: #ffffff;
-      color: var(--blue-dark);
       border: 4px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-size: 1.7rem;
-      font-weight: 900;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
       margin-bottom: 16px;
+      overflow: hidden;
     }
-    #splash h1 { font-size: 1.35rem; font-weight: 900; letter-spacing: 0.4px; }
+    .splash-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 20px;
+    }
+    #splash h1 { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; }
     #splash h1 span { color: var(--gold); }
     #splash p { font-size: 0.85rem; color: #dbeafe; margin-top: 6px; font-weight: 600; }
 
@@ -71,6 +78,17 @@
       border-radius: 18px;
       padding: 24px 20px;
       box-shadow: 0 14px 32px rgba(11, 77, 162, 0.1);
+    }
+    .login-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: #fff;
+      padding: 4px;
     }
     .login-card h2 {
       color: var(--blue-dark);
@@ -133,7 +151,7 @@
     header {
       background: #ffffff;
       border-bottom: 3px solid var(--gold);
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -141,7 +159,9 @@
       top: 0;
       z-index: 50;
     }
-    header h1 { font-size: 1rem; font-weight: 900; color: var(--blue-dark); }
+    .brand-left { display: flex; align-items: center; gap: 9px; }
+    .brand-left img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; border: 1.5px solid var(--gold); background: #fff; }
+    header h1 { font-size: 0.98rem; font-weight: 900; color: var(--blue-dark); }
     header span { color: var(--gold); }
     .logout-btn {
       background: var(--gold-soft);
@@ -163,7 +183,7 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       position: sticky;
-      top: 53px;
+      top: 56px;
       z-index: 40;
     }
     .tab-btn {
@@ -224,14 +244,17 @@
 
   <!-- 2-Second Splash Screen -->
   <div id="splash">
-    <div class="splash-badge">KS</div>
-    <h1>KS CART <span>ADMIN</span></h1>
-    <p>AJ Digital Hub • Secure Panel</p>
+    <div class="splash-logo-wrap">
+      <img src="../logo.png" alt="KS Cart & AJ Digital Hub Logo" onerror="this.src='./logo.png'" />
+    </div>
+    <h1>KS CART &amp; AJ <span>DIGITAL HUB</span></h1>
+    <p>Admin Control Panel</p>
   </div>
 
   <!-- Login View -->
   <div id="loginView">
     <div class="login-card">
+      <img class="login-logo" src="../logo.png" alt="Logo" onerror="this.src='./logo.png'" />
       <h2>Admin Login</h2>
       <div class="sub">KS Cart &amp; AJ Digital Hub</div>
       <div class="field">
@@ -250,7 +273,10 @@
   <!-- Main Admin Dashboard -->
   <div id="appView">
     <header>
-      <h1>KS CART <span>ADMIN</span></h1>
+      <div class="brand-left">
+        <img src="../logo.png" alt="Logo" onerror="this.src='./logo.png'" />
+        <h1>KS CART <span>ADMIN</span></h1>
+      </div>
       <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
     </header>
 
@@ -263,38 +289,34 @@
     </nav>
 
     <main class="wrap">
-      <!-- 1. Products -->
       <section id="tab-products" class="panel active">
         <div class="card">
           <h2>Products Management</h2>
-          <p>ఇక్కడ Step B లో మల్టిపుల్ గ్యాలరీ ఫోటోలు (+ బటన్), ధర, MRP, డిస్కౌంట్, డ్రాప్‌డౌన్ కేటగిరీ (+ కొత్త కేటగిరీ 3D ఫోటోతో), స్టాక్, డిస్క్రిప్షన్ అన్నీ యాడ్ చేస్తాము.</p>
+          <p>Step B లో మల్టిపుల్ గ్యాలరీ ఫోటోలు (+ బటన్), ధర, MRP, డిస్కౌంట్, డ్రాప్‌డౌన్ కేటగిరీ (+ కొత్త కేటగిరీ 3D ఫోటోతో), స్టాక్, డిస్క్రిప్షన్ యాడ్ చేస్తాము.</p>
           <span class="badge">Step B • Ready Next</span>
         </div>
       </section>
 
-      <!-- 2. Orders -->
       <section id="tab-orders" class="panel">
         <div class="card">
           <h2>Orders Management</h2>
-          <p>ఇక్కడ Step C లో కస్టమర్ ఆర్డర్స్, అడ్రస్, స్టేటస్ అప్‌డేట్స్ యాడ్ చేస్తాము.</p>
+          <p>Step C లో కస్టమర్ ఆర్డర్స్, అడ్రస్, స్టేటస్ అప్‌డేట్స్ యాడ్ చేస్తాము.</p>
           <span class="badge">Step C • Coming Soon</span>
         </div>
       </section>
 
-      <!-- 3. Marketing & Promotions -->
       <section id="tab-marketing" class="panel">
         <div class="card">
           <h2>Marketing &amp; Promotions</h2>
-          <p>ఇక్కడ Step D లో బ్యానర్లు, ఆఫర్లు, కూపన్స్ / ప్రమోషన్స్ యాడ్ చేస్తాము.</p>
+          <p>Step D లో బ్యానర్లు, ఆఫర్లు, కూపన్స్ / ప్రమోషన్స్ యాడ్ చేస్తాము.</p>
           <span class="badge">Step D • Coming Soon</span>
         </div>
       </section>
 
-      <!-- 4. Settings -->
       <section id="tab-settings" class="panel">
         <div class="card">
           <h2>Settings</h2>
-          <p>ఇక్కడ Step E లో యూజర్ నేమ్ / పాస్‌వర్డ్ మార్చుకోవడం, స్టోర్ సెట్టింగ్స్ యాడ్ చేస్తాము.</p>
+          <p>Step E లో యూజర్ నేమ్ / పాస్‌వర్డ్ మార్చుకోవడం, స్టోర్ సెట్టింగ్స్ యాడ్ చేస్తాము.</p>
           <span class="badge">Step E • Coming Soon</span>
         </div>
       </section>
@@ -321,13 +343,11 @@
       }
     }
 
-    // 2-Second Splash Screen
     setTimeout(() => {
       splash.classList.add('hide');
       showInitialView();
     }, 2000);
 
-    // Login Handler
     document.getElementById('loginBtn').addEventListener('click', () => {
       const u = document.getElementById('username').value.trim();
       const p = document.getElementById('password').value;
@@ -341,14 +361,12 @@
       }
     });
 
-    // Logout Handler
     document.getElementById('logoutBtn').addEventListener('click', () => {
       localStorage.removeItem(SESSION_KEY);
       document.getElementById('password').value = '';
       showInitialView();
     });
 
-    // Tab Switcher
     const tabButtons = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.panel');
 
