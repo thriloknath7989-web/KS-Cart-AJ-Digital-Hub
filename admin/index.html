@@ -16,6 +16,7 @@
       --gold-soft: #fdf6e7;
       --border: #dbe4f0;
       --danger: #dc2626;
+      --ok: #15803d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -51,12 +52,7 @@
       margin-bottom: 16px;
       overflow: hidden;
     }
-    .splash-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 20px;
-    }
+    .splash-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
     #splash h1 { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; }
     #splash h1 span { color: var(--gold); }
     #splash p { font-size: 0.85rem; color: #dbeafe; margin-top: 6px; font-weight: 600; }
@@ -90,38 +86,28 @@
       background: #fff;
       padding: 4px;
     }
-    .login-card h2 {
-      color: var(--blue-dark);
-      font-size: 1.2rem;
-      font-weight: 900;
-      text-align: center;
-      margin-bottom: 4px;
-    }
-    .login-card .sub {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
+    .login-card h2 { color: var(--blue-dark); font-size: 1.2rem; font-weight: 900; text-align: center; margin-bottom: 4px; }
+    .login-card .sub { text-align: center; color: var(--muted); font-size: 0.82rem; font-weight: 600; margin-bottom: 18px; }
+
+    /* Forms */
     .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-    .field input {
+    .field label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
       width: 100%;
       padding: 11px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
+      background: #fff;
+      color: var(--ink);
     }
-    .field input:focus { border-color: var(--blue); }
-    .btn-login {
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn-primary {
       width: 100%;
       background: var(--blue);
       color: #fff;
@@ -131,7 +117,17 @@
       font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
-      margin-top: 6px;
+    }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-secondary {
+      background: var(--gold-soft);
+      color: var(--blue-dark);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
     }
     .login-err {
       color: var(--danger);
@@ -207,7 +203,7 @@
     }
 
     /* Content Area */
-    .wrap { max-width: 820px; margin: 14px auto; padding: 0 12px 30px; }
+    .wrap { max-width: 820px; margin: 14px auto; padding: 0 12px 40px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
@@ -215,18 +211,193 @@
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 18px 16px;
+      padding: 16px 14px;
       box-shadow: 0 6px 18px rgba(11, 77, 162, 0.05);
+      margin-bottom: 14px;
     }
     .card h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 900;
       color: var(--blue-dark);
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 2px solid var(--gold-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; font-weight: 600; }
+    .card p.hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+    /* Multiple Photo Grid */
+    .photos-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .photo-slot {
+      width: 86px;
+      height: 86px;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      padding: 4px;
+    }
+    .photo-slot.has-img { border: 2px solid var(--blue); padding: 0; }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-slot .remove-img {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(220,38,38,0.92);
+      color: #fff;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .photo-add-slot {
+      width: 86px;
+      height: 86px;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--blue-dark);
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Category Row + Add Category Box */
+    .cat-row { display: flex; gap: 8px; align-items: center; }
+    .cat-row select { flex: 1; }
+    .cat-add-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--blue-dark);
+      font-size: 1.4rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .new-cat-box {
+      display: none;
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .new-cat-box.show { display: block; }
+    .new-cat-row { display: flex; gap: 8px; }
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px 4px 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      cursor: pointer;
+    }
+    .cat-chip.active { border-color: var(--blue); background: #eff6ff; }
+    .cat-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+    /* In-Stock Toggle */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .toggle-row span { font-size: 0.86rem; font-weight: 800; color: var(--blue-dark); }
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #cbd5e1; border-radius: 999px; transition: 0.25s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 20px; width: 20px;
+      left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s;
+    }
+    input:checked + .slider { background: var(--ok); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Product Cards List */
+    .prod-list { display: grid; gap: 10px; margin-top: 12px; }
+    .prod-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: #fff;
+      align-items: start;
+    }
+    .prod-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+    }
+    .prod-info h3 { font-size: 0.94rem; font-weight: 900; color: var(--blue-dark); margin-bottom: 3px; }
+    .prod-meta { font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .prod-price { font-size: 0.9rem; font-weight: 900; color: var(--ok); }
+    .prod-mrp { font-size: 0.76rem; color: #94a3b8; text-decoration: line-through; margin-left: 5px; }
+    .prod-off { font-size: 0.74rem; color: var(--blue); background: #eff6ff; padding: 2px 6px; border-radius: 6px; margin-left: 5px; font-weight: 800; }
+    .prod-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-sm {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sm.edit { color: var(--blue); border-color: #bfdbfe; background: #eff6ff; }
+    .btn-sm.del { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+
     .badge {
       display: inline-block;
       margin-top: 10px;
@@ -265,7 +436,7 @@
         <label for="password">Password</label>
         <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
       </div>
-      <button id="loginBtn" class="btn-login" type="button">Login</button>
+      <button id="loginBtn" class="btn-primary" type="button">Login</button>
       <div id="loginErr" class="login-err">Invalid Username or Password</div>
     </div>
   </div>
@@ -289,34 +460,110 @@
     </nav>
 
     <main class="wrap">
+      <!-- 1. PRODUCTS SECTION (Step B) -->
       <section id="tab-products" class="panel active">
         <div class="card">
-          <h2>Products Management</h2>
-          <p>Step B లో మల్టిపుల్ గ్యాలరీ ఫోటోలు (+ బటన్), ధర, MRP, డిస్కౌంట్, డ్రాప్‌డౌన్ కేటగిరీ (+ కొత్త కేటగిరీ 3D ఫోటోతో), స్టాక్, డిస్క్రిప్షన్ యాడ్ చేస్తాము.</p>
-          <span class="badge">Step B • Ready Next</span>
+          <h2>
+            <span id="formTitle">Add New Product</span>
+            <button id="cancelEditBtn" class="btn-sm" type="button" style="display:none;">Cancel Edit</button>
+          </h2>
+
+          <div class="field">
+            <label for="prodName">1. Product Name</label>
+            <input id="prodName" type="text" placeholder="Ex: Cotton Shirt / Fast Charger" />
+          </div>
+
+          <div class="field">
+            <label>2. Product Photos (Auto-Compress Gallery Upload)</label>
+            <div id="photosGrid" class="photos-grid"></div>
+            <p class="hint">ఎంటీ బాక్స్ నొక్కితే గ్యాలరీ ఓపెన్ అవుతుంది. ఇంకొన్ని ఫోటోలు కావాలంటే <b>+</b> నొక్కండి.</p>
+            <input id="hiddenFileInput" type="file" accept="image/*" style="display:none;" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="prodMrp">3. MRP (₹)</label>
+              <input id="prodMrp" type="number" min="0" placeholder="999" />
+            </div>
+            <div class="field">
+              <label for="prodPrice">4. Selling Price (₹)</label>
+              <input id="prodPrice" type="number" min="0" placeholder="699" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="prodDiscount">5. Discount (%)</label>
+              <input id="prodDiscount" type="number" min="0" max="100" placeholder="Auto" />
+            </div>
+            <div class="field">
+              <label for="prodStock">6. Stock Count</label>
+              <input id="prodStock" type="number" min="0" placeholder="10" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prodCategory">7. Category</label>
+            <div class="cat-row">
+              <select id="prodCategory"></select>
+              <button id="toggleAddCatBtn" class="cat-add-btn" type="button" title="Add New Category">+</button>
+            </div>
+            <div id="newCatBox" class="new-cat-box">
+              <div class="new-cat-row">
+                <input id="newCatName" type="text" placeholder="New Category Name (Ex: Watches)" />
+                <button id="saveNewCatBtn" class="btn-secondary" type="button">Add 3D</button>
+              </div>
+              <p class="hint">కొత్త కేటగిరీ పేరు ఇస్తే 3D SVG బ్యాడ్జ్ ఆటోమేటిక్‌గా జనరేట్ అవుతుంది.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prodDesc">8. Description / Usage</label>
+            <textarea id="prodDesc" placeholder="ప్రొడక్ట్ వివరాలు, సైజ్, యూసేజ్ ఇక్కడ రాయండి..."></textarea>
+          </div>
+
+          <div class="toggle-row">
+            <span>9. In Stock (Available)</span>
+            <label class="switch">
+              <input id="prodInStock" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button id="saveProdBtn" class="btn-primary" type="button">Save Product</button>
+        </div>
+
+        <!-- Product List & Filter -->
+        <div class="card">
+          <h2>Products List (<span id="prodCount">0</span>)</h2>
+          <div id="catFilterBar" class="cat-chips"></div>
+          <div id="prodList" class="prod-list"></div>
         </div>
       </section>
 
+      <!-- 2. Orders -->
       <section id="tab-orders" class="panel">
         <div class="card">
           <h2>Orders Management</h2>
-          <p>Step C లో కస్టమర్ ఆర్డర్స్, అడ్రస్, స్టేటస్ అప్‌డేట్స్ యాడ్ చేస్తాము.</p>
+          <p class="hint">Step C లో కస్టమర్ ఆర్డర్స్, అడ్రస్, స్టేటస్ అప్‌డేట్స్ యాడ్ చేస్తాము.</p>
           <span class="badge">Step C • Coming Soon</span>
         </div>
       </section>
 
+      <!-- 3. Marketing & Promotions -->
       <section id="tab-marketing" class="panel">
         <div class="card">
           <h2>Marketing &amp; Promotions</h2>
-          <p>Step D లో బ్యానర్లు, ఆఫర్లు, కూపన్స్ / ప్రమోషన్స్ యాడ్ చేస్తాము.</p>
+          <p class="hint">Step D లో బ్యానర్లు, ఆఫర్లు, కూపన్స్ / ప్రమోషన్స్ యాడ్ చేస్తాము.</p>
           <span class="badge">Step D • Coming Soon</span>
         </div>
       </section>
 
+      <!-- 4. Settings -->
       <section id="tab-settings" class="panel">
         <div class="card">
           <h2>Settings</h2>
-          <p>Step E లో యూజర్ నేమ్ / పాస్‌వర్డ్ మార్చుకోవడం, స్టోర్ సెట్టింగ్స్ యాడ్ చేస్తాము.</p>
+          <p class="hint">Step E లో యూజర్ నేమ్ / పాస్‌వర్డ్ మార్చుకోవడం, స్టోర్ సెట్టింగ్స్ యాడ్ చేస్తాము.</p>
           <span class="badge">Step E • Coming Soon</span>
         </div>
       </section>
@@ -324,6 +571,7 @@
   </div>
 
   <script>
+    // ---------- AUTH & SPLASH ----------
     const DEFAULT_USER = 'admin';
     const DEFAULT_PASS = 'admin@123';
     const SESSION_KEY = 'kscart_admin_logged_in';
@@ -351,7 +599,6 @@
     document.getElementById('loginBtn').addEventListener('click', () => {
       const u = document.getElementById('username').value.trim();
       const p = document.getElementById('password').value;
-
       if (u === DEFAULT_USER && p === DEFAULT_PASS) {
         localStorage.setItem(SESSION_KEY, 'yes');
         loginErr.style.display = 'none';
@@ -367,9 +614,9 @@
       showInitialView();
     });
 
+    // ---------- TABS ----------
     const tabButtons = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.panel');
-
     tabButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
@@ -379,6 +626,373 @@
         document.getElementById('tab-' + target).classList.add('active');
       });
     });
+
+    // ---------- 3D SVG CATEGORY BADGE GENERATOR (No API needed) ----------
+    const PALETTE = [
+      ['#2563eb', '#1e3a8a', '#93c5fd'],
+      ['#d97706', '#92400e', '#fde68a'],
+      ['#059669', '#064e3b', '#6ee7b7'],
+      ['#7c3aed', '#4c1d95', '#c4b5fd'],
+      ['#e11d48', '#881337', '#fda4af'],
+      ['#0891b2', '#164e63', '#67e8f9']
+    ];
+
+    function generate3DCategorySvg(name, colorIndex = 0) {
+      const [c1, c2, glow] = PALETTE[colorIndex % PALETTE.length];
+      const letter = (name.trim()[0] || 'C').toUpperCase();
+      const svg = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bg3d" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="${glow}"/>
+      <stop offset="35%" stop-color="${c1}"/>
+      <stop offset="100%" stop-color="${c2}"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#f1f5f9"/>
+  <circle cx="60" cy="60" r="46" fill="url(#bg3d)" filter="url(#shadow)"/>
+  <ellipse cx="48" cy="34" rx="26" ry="13" fill="url(#shine)" transform="rotate(-18 48 34)"/>
+  <text x="60" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="900" fill="#ffffff" filter="url(#shadow)">${letter}</text>
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+</svg>`.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // ---------- STORAGE KEYS ----------
+    const CATS_KEY = 'kscart_categories';
+    const PRODS_KEY = 'kscart_products';
+
+    function loadCategories() {
+      const saved = JSON.parse(localStorage.getItem(CATS_KEY) || 'null');
+      if (saved && saved.length) return saved;
+      const defaults = ['Clothes', 'Electronics', 'Shoes', 'Accessories'].map((name, i) => ({
+        name,
+        img: generate3DCategorySvg(name, i)
+      }));
+      localStorage.setItem(CATS_KEY, JSON.stringify(defaults));
+      return defaults;
+    }
+
+    function saveCategories(list) {
+      localStorage.setItem(CATS_KEY, JSON.stringify(list));
+    }
+
+    function loadProducts() {
+      return JSON.parse(localStorage.getItem(PRODS_KEY) || '[]');
+    }
+
+    function saveProducts(list) {
+      localStorage.setItem(PRODS_KEY, JSON.stringify(list));
+    }
+
+    // ---------- STATE ----------
+    let categories = loadCategories();
+    let products = loadProducts();
+    let photoSlots = [null]; // Start with 1 empty slot
+    let activeSlotIndex = null;
+    let activeFilter = 'All';
+    let editingId = null;
+
+    // ---------- PHOTO AUTO-COMPRESS ----------
+    function compressImage(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const photosGrid = document.getElementById('photosGrid');
+    const hiddenFileInput = document.getElementById('hiddenFileInput');
+
+    function renderPhotoSlots() {
+      photosGrid.innerHTML = '';
+      photoSlots.forEach((src, idx) => {
+        const box = document.createElement('div');
+        box.className = 'photo-slot' + (src ? ' has-img' : '');
+        if (src) {
+          box.innerHTML = `<img src="${src}" alt="Photo ${idx + 1}" />`;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'remove-img';
+          del.textContent = '×';
+          del.addEventListener('click', ev => {
+            ev.stopPropagation();
+            if (photoSlots.length === 1) {
+              photoSlots[0] = null;
+            } else {
+              photoSlots.splice(idx, 1);
+            }
+            renderPhotoSlots();
+          });
+          box.appendChild(del);
+        } else {
+          box.innerHTML = `<span>Photo ${idx + 1}<br/>Tap</span>`;
+        }
+        box.addEventListener('click', () => {
+          activeSlotIndex = idx;
+          hiddenFileInput.value = '';
+          hiddenFileInput.click();
+        });
+        photosGrid.appendChild(box);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'photo-add-slot';
+      addBtn.textContent = '+';
+      addBtn.title = 'Add another photo';
+      addBtn.addEventListener('click', () => {
+        photoSlots.push(null);
+        renderPhotoSlots();
+      });
+      photosGrid.appendChild(addBtn);
+    }
+
+    hiddenFileInput.addEventListener('change', async () => {
+      const file = hiddenFileInput.files && hiddenFileInput.files[0];
+      if (!file || activeSlotIndex === null) return;
+      try {
+        const compressed = await compressImage(file, 800, 0.72);
+        photoSlots[activeSlotIndex] = compressed;
+        renderPhotoSlots();
+      } catch (err) {
+        alert('ఫోటో లోడ్ అవ్వలేదు, మళ్ళీ ట్రై చేయండి.');
+      }
+    });
+
+    // ---------- CATEGORY DROPDOWN & 3D ADD ----------
+    const prodCategory = document.getElementById('prodCategory');
+    const toggleAddCatBtn = document.getElementById('toggleAddCatBtn');
+    const newCatBox = document.getElementById('newCatBox');
+    const newCatName = document.getElementById('newCatName');
+    const saveNewCatBtn = document.getElementById('saveNewCatBtn');
+    const catFilterBar = document.getElementById('catFilterBar');
+
+    function renderCategories() {
+      const currentVal = prodCategory.value;
+      prodCategory.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      if (categories.some(c => c.name === currentVal)) prodCategory.value = currentVal;
+
+      catFilterBar.innerHTML = '';
+      const allChip = document.createElement('button');
+      allChip.type = 'button';
+      allChip.className = 'cat-chip' + (activeFilter === 'All' ? ' active' : '');
+      allChip.innerHTML = `<span>&nbsp;All (${products.length})</span>`;
+      allChip.addEventListener('click', () => { activeFilter = 'All'; renderCategories(); renderProducts(); });
+      catFilterBar.appendChild(allChip);
+
+      categories.forEach(cat => {
+        const count = products.filter(p => p.category === cat.name).length;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'cat-chip' + (activeFilter === cat.name ? ' active' : '');
+        chip.innerHTML = `<img src="${cat.img}" alt="${cat.name}" /><span>${cat.name} (${count})</span>`;
+        chip.addEventListener('click', () => { activeFilter = cat.name; renderCategories(); renderProducts(); });
+        catFilterBar.appendChild(chip);
+      });
+    }
+
+    toggleAddCatBtn.addEventListener('click', () => {
+      newCatBox.classList.toggle('show');
+      if (newCatBox.classList.contains('show')) newCatName.focus();
+    });
+
+    saveNewCatBtn.addEventListener('click', () => {
+      const name = newCatName.value.trim();
+      if (!name) return;
+      if (!categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+        categories.push({ name, img: generate3DCategorySvg(name, categories.length) });
+        saveCategories(categories);
+      }
+      renderCategories();
+      prodCategory.value = name;
+      newCatName.value = '';
+      newCatBox.classList.remove('show');
+    });
+
+    // ---------- AUTO DISCOUNT ----------
+    const prodMrp = document.getElementById('prodMrp');
+    const prodPrice = document.getElementById('prodPrice');
+    const prodDiscount = document.getElementById('prodDiscount');
+
+    function updateDiscountAuto() {
+      const mrp = parseFloat(prodMrp.value);
+      const price = parseFloat(prodPrice.value);
+      if (mrp > 0 && price >= 0 && price <= mrp) {
+        prodDiscount.value = Math.round(((mrp - price) / mrp) * 100);
+      }
+    }
+    prodMrp.addEventListener('input', updateDiscountAuto);
+    prodPrice.addEventListener('input', updateDiscountAuto);
+
+    // ---------- SAVE / EDIT / DELETE PRODUCTS ----------
+    const prodName = document.getElementById('prodName');
+    const prodStock = document.getElementById('prodStock');
+    const prodDesc = document.getElementById('prodDesc');
+    const prodInStock = document.getElementById('prodInStock');
+    const saveProdBtn = document.getElementById('saveProdBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const formTitle = document.getElementById('formTitle');
+    const prodList = document.getElementById('prodList');
+    const prodCount = document.getElementById('prodCount');
+
+    function resetForm() {
+      editingId = null;
+      formTitle.textContent = 'Add New Product';
+      saveProdBtn.textContent = 'Save Product';
+      cancelEditBtn.style.display = 'none';
+      prodName.value = '';
+      prodMrp.value = '';
+      prodPrice.value = '';
+      prodDiscount.value = '';
+      prodStock.value = '';
+      prodDesc.value = '';
+      prodInStock.checked = true;
+      photoSlots = [null];
+      renderPhotoSlots();
+    }
+
+    cancelEditBtn.addEventListener('click', resetForm);
+
+    saveProdBtn.addEventListener('click', () => {
+      const name = prodName.value.trim();
+      const photos = photoSlots.filter(Boolean);
+      const mrp = parseFloat(prodMrp.value) || 0;
+      const price = parseFloat(prodPrice.value) || 0;
+      const discount = parseFloat(prodDiscount.value) || (mrp > 0 ? Math.round(((mrp - price) / mrp) * 100) : 0);
+      const stock = parseInt(prodStock.value || '0', 10);
+      const category = prodCategory.value || 'Clothes';
+      const desc = prodDesc.value.trim();
+      const inStock = prodInStock.checked;
+
+      if (!name) { alert('దయచేసి Product Name ఎంటర్ చేయండి.'); return; }
+      if (!price) { alert('దయచేసి Selling Price ఎంటర్ చేయండి.'); return; }
+
+      const item = {
+        id: editingId || Date.now().toString(),
+        name,
+        photos,
+        mrp,
+        price,
+        discount,
+        stock,
+        category,
+        desc,
+        inStock
+      };
+
+      if (editingId) {
+        products = products.map(p => p.id === editingId ? item : p);
+      } else {
+        products.unshift(item);
+      }
+
+      saveProducts(products);
+      renderCategories();
+      renderProducts();
+      resetForm();
+      alert('ప్రొడక్ట్ సేవ్ అయింది!');
+    });
+
+    function renderProducts() {
+      const filtered = activeFilter === 'All'
+        ? products
+        : products.filter(p => p.category === activeFilter);
+      prodCount.textContent = products.length;
+      if (!filtered.length) {
+        prodList.innerHTML = `<p class="hint">ఈ కేటగిరీలో ఇంకా ప్రొడక్ట్స్ లేవు.</p>`;
+        return;
+      }
+
+      prodList.innerHTML = filtered.map(p => {
+        const thumb = p.photos && p.photos[0]
+          ? p.photos[0]
+          : (categories.find(c => c.name === p.category)?.img || '');
+        const photoBadge = p.photos && p.photos.length ? `${p.photos.length} Photo(s)` : 'No Photo';
+        return `
+          <div class="prod-item">
+            <img class="prod-thumb" src="${thumb}" alt="${p.name}" />
+            <div class="prod-info">
+              <h3>${p.name}</h3>
+              <div class="prod-meta">${p.category} • Stock: ${p.stock} • ${p.inStock ? 'In Stock' : 'Out of Stock'} • ${photoBadge}</div>
+              <div>
+                <span class="prod-price">₹${p.price}</span>
+                ${p.mrp > p.price ? `<span class="prod-mrp">₹${p.mrp}</span>` : ''}
+                ${p.discount > 0 ? `<span class="prod-off">${p.discount}% OFF</span>` : ''}
+              </div>
+              <div class="prod-actions">
+                <button class="btn-sm edit" type="button" data-edit="${p.id}">Edit</button>
+                <button class="btn-sm del" type="button" data-del="${p.id}">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      prodList.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = products.find(p => p.id === btn.dataset.edit);
+          if (!item) return;
+          editingId = item.id;
+          formTitle.textContent = 'Edit Product';
+          saveProdBtn.textContent = 'Update Product';
+          cancelEditBtn.style.display = 'inline-block';
+          prodName.value = item.name;
+          prodMrp.value = item.mrp || '';
+          prodPrice.value = item.price || '';
+          prodDiscount.value = item.discount || '';
+          prodStock.value = item.stock || 0;
+          prodCategory.value = item.category;
+          prodDesc.value = item.desc || '';
+          prodInStock.checked = !!item.inStock;
+          photoSlots = item.photos && item.photos.length ? [...item.photos] : [null];
+          renderPhotoSlots();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      prodList.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!confirm('ఈ ప్రొడక్ట్ డిలీట్ చేయాలా?')) return;
+          products = products.filter(p => p.id !== btn.dataset.del);
+          saveProducts(products);
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    // ---------- INIT ----------
+    renderPhotoSlots();
+    renderCategories();
+    renderProducts();
   </script>
 </body>
 </html>
