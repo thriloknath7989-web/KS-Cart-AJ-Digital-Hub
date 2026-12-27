@@ -120,6 +120,32 @@
     }
     .card p.hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
+    /* Sub-tabs inside Marketing */
+    .sub-tabs {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    @media (min-width: 600px) { .sub-tabs { grid-template-columns: repeat(4, 1fr); } }
+    .sub-tab-btn {
+      border: 1.5px solid var(--border); background: #f8fafc; color: var(--blue-dark);
+      border-radius: 10px; padding: 9px 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .sub-tab-btn.active { background: var(--gold-soft); border-color: var(--gold); box-shadow: 0 3px 8px rgba(212,155,39,0.2); }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* Banner Auto-Slide Preview */
+    .banner-slider {
+      position: relative; width: 100%; height: 175px; border-radius: 14px; overflow: hidden;
+      border: 1.5px solid var(--border); background: #e2e8f0; margin-top: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .banner-slider img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .banner-caption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px;
+      background: linear-gradient(transparent, rgba(7,51,110,0.86)); color: #fff;
+      font-size: 0.82rem; font-weight: 800; display: flex; justify-content: space-between;
+    }
+
     /* Photos & Categories */
     .photos-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
     .photo-slot {
@@ -199,7 +225,7 @@
     .prod-price { font-size: 0.9rem; font-weight: 900; color: var(--ok); }
     .prod-mrp { font-size: 0.76rem; color: #94a3b8; text-decoration: line-through; margin-left: 5px; }
     .prod-off { font-size: 0.74rem; color: var(--blue); background: #eff6ff; padding: 2px 6px; border-radius: 6px; margin-left: 5px; font-weight: 800; }
-    .prod-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .prod-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
     .btn-sm { padding: 5px 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #f8fafc; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
     .btn-sm.edit { color: var(--blue); border-color: #bfdbfe; background: #eff6ff; }
     .btn-sm.del { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
@@ -232,7 +258,12 @@
       border: 1px solid #93c5fd; border-radius: 8px; padding: 6px 10px; font-size: 0.78rem; font-weight: 800; text-decoration: none;
     }
 
-    .badge { display: inline-block; margin-top: 10px; background: var(--gold-soft); color: var(--blue-dark); border: 1px solid var(--gold); border-radius: 999px; padding: 4px 10px; font-size: 0.75rem; font-weight: 800; }
+    .mkt-item {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      background: #fff; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .mkt-item strong { font-size: 0.88rem; color: var(--blue-dark); display: block; }
+    .mkt-item small { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -252,14 +283,8 @@
       <img class="login-logo" src="../logo.png" alt="Logo" onerror="this.src='./logo.png'" />
       <h2>Admin Login</h2>
       <div class="sub">KS Cart &amp; AJ Digital Hub</div>
-      <div class="field">
-        <label for="username">Username</label>
-        <input id="username" type="text" placeholder="admin" autocomplete="username" />
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
-      </div>
+      <div class="field"><label for="username">Username</label><input id="username" type="text" placeholder="admin" /></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="••••••••" /></div>
       <button id="loginBtn" class="btn-primary" type="button">Login</button>
       <div id="loginErr" class="login-err">Invalid Username or Password</div>
     </div>
@@ -286,14 +311,8 @@
       <!-- 1. PRODUCTS SECTION -->
       <section id="tab-products" class="panel active">
         <div class="card">
-          <h2>
-            <span id="formTitle">Add New Product</span>
-            <button id="cancelEditBtn" class="btn-sm" type="button" style="display:none;">Cancel Edit</button>
-          </h2>
-          <div class="field">
-            <label for="prodName">1. Product Name</label>
-            <input id="prodName" type="text" placeholder="Ex: Cotton Shirt / Fast Charger" />
-          </div>
+          <h2><span id="formTitle">Add New Product</span><button id="cancelEditBtn" class="btn-sm" type="button" style="display:none;">Cancel Edit</button></h2>
+          <div class="field"><label for="prodName">1. Product Name</label><input id="prodName" type="text" placeholder="Ex: Cotton Shirt / Fast Charger" /></div>
           <div class="field">
             <label>2. Product Photos (Auto-Compress Gallery Upload)</label>
             <div id="photosGrid" class="photos-grid"></div>
@@ -325,33 +344,20 @@
           <div class="variant-box">
             <div class="field" style="margin-bottom:8px;">
               <label for="colorInput">8. Color Variants</label>
-              <div class="variant-row">
-                <input id="colorInput" type="text" placeholder="Ex: Royal Blue, Gold, Black" />
-                <button id="addColorBtn" class="btn-secondary" type="button">Add Color</button>
-              </div>
+              <div class="variant-row"><input id="colorInput" type="text" placeholder="Ex: Royal Blue, Gold, Black" /><button id="addColorBtn" class="btn-secondary" type="button">Add Color</button></div>
               <div id="colorChips" class="variant-chips"></div>
             </div>
             <div class="field" style="margin-bottom:0;">
               <label for="sizeInput">9. Size Variants</label>
               <div class="preset-sizes" id="presetSizes"></div>
-              <div class="variant-row">
-                <input id="sizeInput" type="text" placeholder="Custom size (Ex: 42, 128GB, Free Size)" />
-                <button id="addSizeBtn" class="btn-secondary" type="button">Add Size</button>
-              </div>
+              <div class="variant-row"><input id="sizeInput" type="text" placeholder="Custom size (Ex: 42, 128GB)" /><button id="addSizeBtn" class="btn-secondary" type="button">Add Size</button></div>
               <div id="sizeChips" class="variant-chips"></div>
             </div>
           </div>
-          <div class="field">
-            <label for="prodDesc">10. Description / Usage</label>
-            <textarea id="prodDesc" placeholder="ప్రొడక్ట్ వివరాలు, సైజ్, యూసేజ్ ఇక్కడ రాయండి..."></textarea>
-          </div>
-          <div class="toggle-row">
-            <span>11. In Stock (Available)</span>
-            <label class="switch"><input id="prodInStock" type="checkbox" checked /><span class="slider"></span></label>
-          </div>
+          <div class="field"><label for="prodDesc">10. Description / Usage</label><textarea id="prodDesc" placeholder="ప్రొడక్ట్ వివరాలు..."></textarea></div>
+          <div class="toggle-row"><span>11. In Stock (Available)</span><label class="switch"><input id="prodInStock" type="checkbox" checked /><span class="slider"></span></label></div>
           <button id="saveProdBtn" class="btn-primary" type="button">Save Product</button>
         </div>
-
         <div class="card">
           <h2>Products List (<span id="prodCount">0</span>)</h2>
           <div id="catFilterBar" class="cat-chips"></div>
@@ -362,10 +368,7 @@
       <!-- 2. ORDERS SECTION -->
       <section id="tab-orders" class="panel">
         <div class="card">
-          <h2>
-            <span>Orders Overview</span>
-            <button id="addDemoOrderBtn" class="btn-secondary" type="button">+ Test Order</button>
-          </h2>
+          <h2><span>Orders Overview</span><button id="addDemoOrderBtn" class="btn-secondary" type="button">+ Test Order</button></h2>
           <div class="stats-grid">
             <div class="stat-box"><div class="num" id="statTotalOrders">0</div><div class="lbl">Total Orders</div></div>
             <div class="stat-box"><div class="num" id="statRevenue">₹0</div><div class="lbl">Total Value</div></div>
@@ -374,30 +377,74 @@
           </div>
           <div id="orderFilterBar" class="cat-chips"></div>
         </div>
-
         <div class="card">
           <h2>Customer Orders (<span id="orderCount">0</span>)</h2>
           <div id="ordersList"></div>
         </div>
       </section>
 
-      <!-- 3. Marketing -->
+      <!-- 3. MARKETING & PROMOTIONS SECTION (4 Sub-Sections, No Push) -->
       <section id="tab-marketing" class="panel">
         <div class="card">
           <h2>Marketing &amp; Promotions</h2>
-          <p class="hint">Step D లో బ్యానర్లు, ఆఫర్లు, కూపన్స్ యాడ్ చేస్తాము.</p>
-          <span class="badge">Step D • Coming Soon</span>
+          <div class="sub-tabs">
+            <button class="sub-tab-btn active" type="button" data-sub="banners">1. Banners</button>
+            <button class="sub-tab-btn" type="button" data-sub="campaigns">2. Campaigns</button>
+            <button class="sub-tab-btn" type="button" data-sub="offers">3. Offers &amp; Discounts</button>
+            <button class="sub-tab-btn" type="button" data-sub="announcements">4. Announcements</button>
+          </div>
+
+          <!-- 1. Banner Management -->
+          <div id="sub-banners" class="sub-panel active">
+            <div class="field">
+              <label>Banner Photos (Auto-Compress + Auto-Slide)</label>
+              <div id="bannerPhotosGrid" class="photos-grid"></div>
+              <p class="hint">మొదట 1 ఎంటీ బాక్స్ ఉంటుంది. <b>+</b> నొక్కి ఎన్ని ఫోటోలైనా యాడ్ చేయండి.</p>
+              <input id="bannerFileInput" type="file" accept="image/*" style="display:none;" />
+            </div>
+            <div class="field">
+              <label for="bannerTitle">Banner Title / Tag</label>
+              <input id="bannerTitle" type="text" placeholder="Ex: Mega Festive Sale" />
+            </div>
+            <button id="saveBannerBtn" class="btn-primary" type="button">Save Banner Slides</button>
+            <div id="bannerSliderPreview" class="banner-slider">
+              <span class="hint">Banner photos యాడ్ చేస్తే ఇక్కడ auto-slide అవుతుంది.</span>
+            </div>
+          </div>
+
+          <!-- 2. Promotional Campaigns -->
+          <div id="sub-campaigns" class="sub-panel">
+            <div class="field"><label for="campName">Campaign Name</label><input id="campName" type="text" placeholder="Ex: Sankranti Combo Drop" /></div>
+            <div class="field"><label for="campTag">Badge / Note</label><input id="campTag" type="text" placeholder="Ex: Up to 40% OFF on Electronics" /></div>
+            <button id="addCampBtn" class="btn-primary" type="button">Add Campaign</button>
+            <div id="campList"></div>
+          </div>
+
+          <!-- 3. Offers & Discounts -->
+          <div id="sub-offers" class="sub-panel">
+            <div class="row-2">
+              <div class="field"><label for="offerCode">Coupon Code</label><input id="offerCode" type="text" placeholder="KSCART10" /></div>
+              <div class="field"><label for="offerVal">Discount (%)</label><input id="offerVal" type="number" min="1" max="90" placeholder="10" /></div>
+            </div>
+            <div class="field"><label for="offerMin">Min Order Value (₹)</label><input id="offerMin" type="number" min="0" placeholder="499" /></div>
+            <button id="addOfferBtn" class="btn-primary" type="button">Save Coupon Offer</button>
+            <div id="offerList"></div>
+          </div>
+
+          <!-- 4. Announcements -->
+          <div id="sub-announcements" class="sub-panel">
+            <div class="field"><label for="annText">Top Announcement Message</label><input id="annText" type="text" placeholder="Ex: Free Delivery above ₹999 • COD & UPI Verified" /></div>
+            <button id="addAnnBtn" class="btn-primary" type="button">Add Announcement</button>
+            <div id="annList"></div>
+          </div>
         </div>
       </section>
 
-      <!-- 4. Settings (UPI ID for Online Payments) -->
+      <!-- 4. SETTINGS -->
       <section id="tab-settings" class="panel">
         <div class="card">
           <h2>Payment &amp; Store Settings</h2>
-          <div class="field">
-            <label for="upiIdInput">Merchant UPI ID (for Online UPI Deep Link)</label>
-            <input id="upiIdInput" type="text" placeholder="Ex: kscart@okicici" />
-          </div>
+          <div class="field"><label for="upiIdInput">Merchant UPI ID (for Online UPI Deep Link)</label><input id="upiIdInput" type="text" placeholder="Ex: kscart@okicici" /></div>
           <button id="saveSettingsBtn" class="btn-primary" type="button">Save Settings</button>
           <p class="hint" id="settingsMsg"></p>
         </div>
@@ -407,65 +454,37 @@
 
   <script>
     // ---------- AUTH & SPLASH ----------
-    const DEFAULT_USER = 'admin';
-    const DEFAULT_PASS = 'admin@123';
-    const SESSION_KEY = 'kscart_admin_logged_in';
-    const UPI_KEY = 'kscart_upi_id';
-
-    const splash = document.getElementById('splash');
-    const loginView = document.getElementById('loginView');
-    const appView = document.getElementById('appView');
-    const loginErr = document.getElementById('loginErr');
-
+    const DEFAULT_USER = 'admin', DEFAULT_PASS = 'admin@123', SESSION_KEY = 'kscart_admin_logged_in', UPI_KEY = 'kscart_upi_id';
+    const splash = document.getElementById('splash'), loginView = document.getElementById('loginView'), appView = document.getElementById('appView'), loginErr = document.getElementById('loginErr');
     function showInitialView() {
-      if (localStorage.getItem(SESSION_KEY) === 'yes') {
-        loginView.style.display = 'none'; appView.style.display = 'block';
-      } else {
-        appView.style.display = 'none'; loginView.style.display = 'flex';
-      }
+      if (localStorage.getItem(SESSION_KEY) === 'yes') { loginView.style.display = 'none'; appView.style.display = 'block'; }
+      else { appView.style.display = 'none'; loginView.style.display = 'flex'; }
     }
     setTimeout(() => { splash.classList.add('hide'); showInitialView(); }, 2000);
-
     document.getElementById('loginBtn').addEventListener('click', () => {
-      const u = document.getElementById('username').value.trim();
-      const p = document.getElementById('password').value;
-      if (u === DEFAULT_USER && p === DEFAULT_PASS) {
+      if (document.getElementById('username').value.trim() === DEFAULT_USER && document.getElementById('password').value === DEFAULT_PASS) {
         localStorage.setItem(SESSION_KEY, 'yes'); loginErr.style.display = 'none'; showInitialView();
       } else { loginErr.style.display = 'block'; }
     });
+    document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem(SESSION_KEY); document.getElementById('password').value = ''; showInitialView(); });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      localStorage.removeItem(SESSION_KEY); document.getElementById('password').value = ''; showInitialView();
-    });
+    // ---------- MAIN TABS ----------
+    const tabButtons = document.querySelectorAll('.tab-btn'), panels = document.querySelectorAll('.panel');
+    tabButtons.forEach(btn => btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active')); panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active'); document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    }));
 
-    // ---------- TABS ----------
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const panels = document.querySelectorAll('.panel');
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabButtons.forEach(b => b.classList.remove('active'));
-        panels.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + target).classList.add('active');
-      });
-    });
-
-    // Settings UPI ID
+    // Settings UPI
     const upiIdInput = document.getElementById('upiIdInput');
     upiIdInput.value = localStorage.getItem(UPI_KEY) || 'kscart@upi';
     document.getElementById('saveSettingsBtn').addEventListener('click', () => {
       localStorage.setItem(UPI_KEY, upiIdInput.value.trim() || 'kscart@upi');
-      document.getElementById('settingsMsg').textContent = 'UPI ID సేవ్ అయింది!';
-      renderOrders();
+      document.getElementById('settingsMsg').textContent = 'UPI ID సేవ్ అయింది!'; renderOrders();
     });
 
     // ---------- 3D SVG CATEGORY BADGE ----------
-    const PALETTE = [
-      ['#2563eb', '#1e3a8a', '#93c5fd'], ['#d97706', '#92400e', '#fde68a'],
-      ['#059669', '#064e3b', '#6ee7b7'], ['#7c3aed', '#4c1d95', '#c4b5fd'],
-      ['#e11d48', '#881337', '#fda4af'], ['#0891b2', '#164e63', '#67e8f9']
-    ];
+    const PALETTE = [['#2563eb','#1e3a8a','#93c5fd'],['#d97706','#92400e','#fde68a'],['#059669','#064e3b','#6ee7b7'],['#7c3aed','#4c1d95','#c4b5fd'],['#e11d48','#881337','#fda4af'],['#0891b2','#164e63','#67e8f9']];
     function generate3DCategorySvg(name, colorIndex = 0) {
       const [c1, c2, glow] = PALETTE[colorIndex % PALETTE.length];
       const letter = (name.trim()[0] || 'C').toUpperCase();
@@ -474,11 +493,11 @@
     }
 
     // ---------- STORAGE ----------
-    const CATS_KEY = 'kscart_categories', PRODS_KEY = 'kscart_products', ORDERS_KEY = 'kscart_orders';
+    const CATS_KEY = 'kscart_categories', PRODS_KEY = 'kscart_products', ORDERS_KEY = 'kscart_orders', MKT_KEY = 'kscart_marketing';
     function loadCategories() {
-      const saved = JSON.parse(localStorage.getItem(CATS_KEY) || 'null');
-      if (saved && saved.length) return saved;
-      const d = ['Clothes', 'Electronics', 'Shoes', 'Accessories'].map((name, i) => ({ name, img: generate3DCategorySvg(name, i) }));
+      const s = JSON.parse(localStorage.getItem(CATS_KEY) || 'null');
+      if (s?.length) return s;
+      const d = ['Clothes','Electronics','Shoes','Accessories'].map((name,i) => ({ name, img: generate3DCategorySvg(name,i) }));
       localStorage.setItem(CATS_KEY, JSON.stringify(d)); return d;
     }
     const saveCategories = l => localStorage.setItem(CATS_KEY, JSON.stringify(l));
@@ -486,12 +505,14 @@
     const saveProducts = l => localStorage.setItem(PRODS_KEY, JSON.stringify(l));
     const loadOrders = () => JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
     const saveOrders = l => localStorage.setItem(ORDERS_KEY, JSON.stringify(l));
+    const loadMarketing = () => JSON.parse(localStorage.getItem(MKT_KEY) || 'null') || { bannerTitle: '', bannerPhotos: [], campaigns: [], offers: [], announcements: [] };
+    const saveMarketing = m => localStorage.setItem(MKT_KEY, JSON.stringify(m));
 
-    let categories = loadCategories(), products = loadProducts(), orders = loadOrders();
+    let categories = loadCategories(), products = loadProducts(), orders = loadOrders(), marketing = loadMarketing();
     let photoSlots = [null], activeSlotIndex = null, activeFilter = 'All', orderFilter = 'All', editingId = null;
     let selectedColors = [], selectedSizes = [];
 
-    // ---------- PHOTO AUTO-COMPRESS ----------
+    // ---------- AUTO-COMPRESS ----------
     function compressImage(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -501,8 +522,7 @@
             const c = document.createElement('canvas');
             let w = img.width, h = img.height;
             if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            c.width = w; c.height = h;
-            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(c.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject; img.src = e.target.result;
@@ -511,312 +531,268 @@
       });
     }
 
+    // ---------- PRODUCTS ----------
     const photosGrid = document.getElementById('photosGrid'), hiddenFileInput = document.getElementById('hiddenFileInput');
     function renderPhotoSlots() {
       photosGrid.innerHTML = '';
       photoSlots.forEach((src, idx) => {
-        const box = document.createElement('div');
-        box.className = 'photo-slot' + (src ? ' has-img' : '');
+        const box = document.createElement('div'); box.className = 'photo-slot' + (src ? ' has-img' : '');
         if (src) {
-          box.innerHTML = `<img src="${src}" alt="Photo ${idx + 1}" />`;
-          const del = document.createElement('button');
-          del.type = 'button'; del.className = 'remove-img'; del.textContent = '×';
-          del.addEventListener('click', ev => { ev.stopPropagation(); if (photoSlots.length === 1) photoSlots[0] = null; else photoSlots.splice(idx, 1); renderPhotoSlots(); });
+          box.innerHTML = `<img src="${src}" alt="Photo ${idx+1}" />`;
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'remove-img'; del.textContent = '×';
+          del.addEventListener('click', ev => { ev.stopPropagation(); if (photoSlots.length === 1) photoSlots[0] = null; else photoSlots.splice(idx,1); renderPhotoSlots(); });
           box.appendChild(del);
-        } else { box.innerHTML = `<span>Photo ${idx + 1}<br/>Tap</span>`; }
+        } else box.innerHTML = `<span>Photo ${idx+1}<br/>Tap</span>`;
         box.addEventListener('click', () => { activeSlotIndex = idx; hiddenFileInput.value = ''; hiddenFileInput.click(); });
         photosGrid.appendChild(box);
       });
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button'; addBtn.className = 'photo-add-slot'; addBtn.textContent = '+';
+      const addBtn = document.createElement('button'); addBtn.type = 'button'; addBtn.className = 'photo-add-slot'; addBtn.textContent = '+';
       addBtn.addEventListener('click', () => { photoSlots.push(null); renderPhotoSlots(); });
       photosGrid.appendChild(addBtn);
     }
     hiddenFileInput.addEventListener('change', async () => {
-      const f = hiddenFileInput.files && hiddenFileInput.files[0];
-      if (!f || activeSlotIndex === null) return;
-      photoSlots[activeSlotIndex] = await compressImage(f, 800, 0.72);
-      renderPhotoSlots();
+      const f = hiddenFileInput.files?.[0]; if (!f || activeSlotIndex === null) return;
+      photoSlots[activeSlotIndex] = await compressImage(f, 800, 0.72); renderPhotoSlots();
     });
 
-    // ---------- CATEGORIES ----------
-    const prodCategory = document.getElementById('prodCategory'), toggleAddCatBtn = document.getElementById('toggleAddCatBtn');
-    const newCatBox = document.getElementById('newCatBox'), newCatName = document.getElementById('newCatName');
-    const saveNewCatBtn = document.getElementById('saveNewCatBtn'), catManageChips = document.getElementById('catManageChips'), catFilterBar = document.getElementById('catFilterBar');
-
+    const prodCategory = document.getElementById('prodCategory'), toggleAddCatBtn = document.getElementById('toggleAddCatBtn'), newCatBox = document.getElementById('newCatBox');
+    const newCatName = document.getElementById('newCatName'), saveNewCatBtn = document.getElementById('saveNewCatBtn'), catManageChips = document.getElementById('catManageChips'), catFilterBar = document.getElementById('catFilterBar');
     function removeCategory(name) {
       if (categories.length <= 1) { alert('కనీసం 1 కేటగిరీ ఉండాలి.'); return; }
       if (!confirm(`"${name}" కేటగిరీని రిమూవ్ చేయాలా?`)) return;
-      categories = categories.filter(c => c.name !== name);
-      saveCategories(categories);
-      if (activeFilter === name) activeFilter = 'All';
-      renderCategories(); renderProducts();
+      categories = categories.filter(c => c.name !== name); saveCategories(categories);
+      if (activeFilter === name) activeFilter = 'All'; renderCategories(); renderProducts();
     }
-
     function renderCategories() {
       const cur = prodCategory.value;
       prodCategory.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
       if (categories.some(c => c.name === cur)) prodCategory.value = cur;
-
       catManageChips.innerHTML = '';
       categories.forEach(cat => {
-        const chip = document.createElement('div');
-        chip.className = 'cat-chip';
+        const chip = document.createElement('div'); chip.className = 'cat-chip';
         chip.innerHTML = `<img src="${cat.img}" alt="${cat.name}" /><span>${cat.name}</span>`;
-        const del = document.createElement('button');
-        del.type = 'button'; del.className = 'cat-del-btn'; del.textContent = '×';
-        del.addEventListener('click', () => removeCategory(cat.name));
-        chip.appendChild(del); catManageChips.appendChild(chip);
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'cat-del-btn'; del.textContent = '×';
+        del.addEventListener('click', () => removeCategory(cat.name)); chip.appendChild(del); catManageChips.appendChild(chip);
       });
-
       catFilterBar.innerHTML = '';
-      const allChip = document.createElement('button');
-      allChip.type = 'button'; allChip.className = 'cat-chip' + (activeFilter === 'All' ? ' active' : '');
-      allChip.innerHTML = `<span>All (${products.length})</span>`;
-      allChip.addEventListener('click', () => { activeFilter = 'All'; renderCategories(); renderProducts(); });
+      const allChip = document.createElement('button'); allChip.type = 'button'; allChip.className = 'cat-chip' + (activeFilter === 'All' ? ' active' : '');
+      allChip.innerHTML = `<span>All (${products.length})</span>`; allChip.addEventListener('click', () => { activeFilter = 'All'; renderCategories(); renderProducts(); });
       catFilterBar.appendChild(allChip);
-
       categories.forEach(cat => {
         const cnt = products.filter(p => p.category === cat.name).length;
-        const chip = document.createElement('button');
-        chip.type = 'button'; chip.className = 'cat-chip' + (activeFilter === cat.name ? ' active' : '');
+        const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'cat-chip' + (activeFilter === cat.name ? ' active' : '');
         chip.innerHTML = `<img src="${cat.img}" alt="${cat.name}" /><span>${cat.name} (${cnt})</span>`;
-        chip.addEventListener('click', () => { activeFilter = cat.name; renderCategories(); renderProducts(); });
-        catFilterBar.appendChild(chip);
+        chip.addEventListener('click', () => { activeFilter = cat.name; renderCategories(); renderProducts(); }); catFilterBar.appendChild(chip);
       });
     }
     toggleAddCatBtn.addEventListener('click', () => { newCatBox.classList.toggle('show'); newCatName.focus(); });
     saveNewCatBtn.addEventListener('click', () => {
-      const name = newCatName.value.trim();
-      if (!name) return;
-      if (!categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
-        categories.push({ name, img: generate3DCategorySvg(name, categories.length) });
-        saveCategories(categories);
-      }
+      const name = newCatName.value.trim(); if (!name) return;
+      if (!categories.some(c => c.name.toLowerCase() === name.toLowerCase())) { categories.push({ name, img: generate3DCategorySvg(name, categories.length) }); saveCategories(categories); }
       renderCategories(); prodCategory.value = name; newCatName.value = ''; newCatBox.classList.remove('show');
     });
 
-    // ---------- VARIANTS ----------
     const colorInput = document.getElementById('colorInput'), addColorBtn = document.getElementById('addColorBtn'), colorChips = document.getElementById('colorChips');
-    const sizeInput = document.getElementById('sizeInput'), addSizeBtn = document.getElementById('addSizeBtn'), sizeChips = document.getElementById('sizeChips');
-    const presetSizesEl = document.getElementById('presetSizes'), PRESET_SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'Free Size'];
-
+    const sizeInput = document.getElementById('sizeInput'), addSizeBtn = document.getElementById('addSizeBtn'), sizeChips = document.getElementById('sizeChips'), presetSizesEl = document.getElementById('presetSizes');
+    const PRESET_SIZES = ['S','M','L','XL','XXL','Free Size'];
     function renderVariantChips(container, list, onRemove) {
       container.innerHTML = '';
       list.forEach((val, i) => {
         const chip = document.createElement('span'); chip.className = 'var-chip'; chip.innerHTML = `${val} `;
-        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = '×';
-        btn.addEventListener('click', () => onRemove(i));
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = '×'; btn.addEventListener('click', () => onRemove(i));
         chip.appendChild(btn); container.appendChild(chip);
       });
     }
     function renderPresetSizes() {
       presetSizesEl.innerHTML = '';
       PRESET_SIZES.forEach(sz => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'size-preset' + (selectedSizes.includes(sz) ? ' selected' : ''); btn.textContent = sz;
-        btn.addEventListener('click', () => {
-          selectedSizes = selectedSizes.includes(sz) ? selectedSizes.filter(x => x !== sz) : [...selectedSizes, sz];
-          renderVariantsUI();
-        });
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'size-preset' + (selectedSizes.includes(sz) ? ' selected' : ''); btn.textContent = sz;
+        btn.addEventListener('click', () => { selectedSizes = selectedSizes.includes(sz) ? selectedSizes.filter(x => x !== sz) : [...selectedSizes, sz]; renderVariantsUI(); });
         presetSizesEl.appendChild(btn);
       });
     }
     function renderVariantsUI() {
-      renderVariantChips(colorChips, selectedColors, i => { selectedColors.splice(i, 1); renderVariantsUI(); });
-      renderVariantChips(sizeChips, selectedSizes, i => { selectedSizes.splice(i, 1); renderVariantsUI(); });
+      renderVariantChips(colorChips, selectedColors, i => { selectedColors.splice(i,1); renderVariantsUI(); });
+      renderVariantChips(sizeChips, selectedSizes, i => { selectedSizes.splice(i,1); renderVariantsUI(); });
       renderPresetSizes();
     }
-    addColorBtn.addEventListener('click', () => {
-      colorInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(c => {
-        if (!selectedColors.some(x => x.toLowerCase() === c.toLowerCase())) selectedColors.push(c);
-      });
-      colorInput.value = ''; renderVariantsUI();
-    });
-    addSizeBtn.addEventListener('click', () => {
-      sizeInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(s => {
-        if (!selectedSizes.some(x => x.toLowerCase() === s.toLowerCase())) selectedSizes.push(s);
-      });
-      sizeInput.value = ''; renderVariantsUI();
-    });
+    addColorBtn.addEventListener('click', () => { colorInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(c => { if (!selectedColors.some(x => x.toLowerCase() === c.toLowerCase())) selectedColors.push(c); }); colorInput.value = ''; renderVariantsUI(); });
+    addSizeBtn.addEventListener('click', () => { sizeInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(s => { if (!selectedSizes.some(x => x.toLowerCase() === s.toLowerCase())) selectedSizes.push(s); }); sizeInput.value = ''; renderVariantsUI(); });
 
-    // ---------- PRODUCTS ----------
     const prodMrp = document.getElementById('prodMrp'), prodPrice = document.getElementById('prodPrice'), prodDiscount = document.getElementById('prodDiscount');
-    function updateDiscountAuto() {
-      const mrp = parseFloat(prodMrp.value), price = parseFloat(prodPrice.value);
-      if (mrp > 0 && price >= 0 && price <= mrp) prodDiscount.value = Math.round(((mrp - price) / mrp) * 100);
-    }
+    function updateDiscountAuto() { const mrp = parseFloat(prodMrp.value), price = parseFloat(prodPrice.value); if (mrp > 0 && price >= 0 && price <= mrp) prodDiscount.value = Math.round(((mrp - price) / mrp) * 100); }
     prodMrp.addEventListener('input', updateDiscountAuto); prodPrice.addEventListener('input', updateDiscountAuto);
 
-    const prodName = document.getElementById('prodName'), prodStock = document.getElementById('prodStock'), prodDesc = document.getElementById('prodDesc');
-    const prodInStock = document.getElementById('prodInStock'), saveProdBtn = document.getElementById('saveProdBtn'), cancelEditBtn = document.getElementById('cancelEditBtn');
-    const formTitle = document.getElementById('formTitle'), prodList = document.getElementById('prodList'), prodCount = document.getElementById('prodCount');
-
+    const prodName = document.getElementById('prodName'), prodStock = document.getElementById('prodStock'), prodDesc = document.getElementById('prodDesc'), prodInStock = document.getElementById('prodInStock');
+    const saveProdBtn = document.getElementById('saveProdBtn'), cancelEditBtn = document.getElementById('cancelEditBtn'), formTitle = document.getElementById('formTitle'), prodList = document.getElementById('prodList'), prodCount = document.getElementById('prodCount');
     function resetForm() {
       editingId = null; formTitle.textContent = 'Add New Product'; saveProdBtn.textContent = 'Save Product'; cancelEditBtn.style.display = 'none';
       prodName.value = ''; prodMrp.value = ''; prodPrice.value = ''; prodDiscount.value = ''; prodStock.value = ''; prodDesc.value = '';
-      colorInput.value = ''; sizeInput.value = ''; selectedColors = []; selectedSizes = []; prodInStock.checked = true;
-      photoSlots = [null]; renderPhotoSlots(); renderVariantsUI();
+      colorInput.value = ''; sizeInput.value = ''; selectedColors = []; selectedSizes = []; prodInStock.checked = true; photoSlots = [null];
+      renderPhotoSlots(); renderVariantsUI();
     }
     cancelEditBtn.addEventListener('click', resetForm);
-
     saveProdBtn.addEventListener('click', () => {
-      const name = prodName.value.trim(), photos = photoSlots.filter(Boolean);
-      const mrp = parseFloat(prodMrp.value) || 0, price = parseFloat(prodPrice.value) || 0;
+      const name = prodName.value.trim(), photos = photoSlots.filter(Boolean), mrp = parseFloat(prodMrp.value) || 0, price = parseFloat(prodPrice.value) || 0;
       const discount = parseFloat(prodDiscount.value) || (mrp > 0 ? Math.round(((mrp - price) / mrp) * 100) : 0);
-      const stock = parseInt(prodStock.value || '0', 10), category = prodCategory.value || 'Clothes';
-      const desc = prodDesc.value.trim(), inStock = prodInStock.checked;
-      if (!name) { alert('Product Name ఎంటర్ చేయండి.'); return; }
-      if (!price) { alert('Selling Price ఎంటర్ చేయండి.'); return; }
-      const item = { id: editingId || Date.now().toString(), name, photos, mrp, price, discount, stock, category, desc, inStock, colors: [...selectedColors], sizes: [...selectedSizes] };
+      if (!name || !price) { alert('Name & Selling Price అవసరం.'); return; }
+      const item = { id: editingId || Date.now().toString(), name, photos, mrp, price, discount, stock: parseInt(prodStock.value||'0',10), category: prodCategory.value||'Clothes', desc: prodDesc.value.trim(), inStock: prodInStock.checked, colors:[...selectedColors], sizes:[...selectedSizes] };
       products = editingId ? products.map(p => p.id === editingId ? item : p) : [item, ...products];
       saveProducts(products); renderCategories(); renderProducts(); resetForm(); alert('ప్రొడక్ట్ సేవ్ అయింది!');
     });
-
     function renderProducts() {
       const filtered = activeFilter === 'All' ? products : products.filter(p => p.category === activeFilter);
       prodCount.textContent = products.length;
-      if (!filtered.length) { prodList.innerHTML = `<p class="hint">ఈ కేటగిరీలో ఇంకా ప్రొడక్ట్స్ లేవు.</p>`; return; }
+      if (!filtered.length) { prodList.innerHTML = `<p class="hint">ఈ కేటగిరీలో ప్రొడక్ట్స్ లేవు.</p>`; return; }
       prodList.innerHTML = filtered.map(p => {
-        const thumb = (p.photos && p.photos[0]) || (categories.find(c => c.name === p.category)?.img || '');
+        const thumb = p.photos?.[0] || categories.find(c => c.name === p.category)?.img || '';
         const varsLine = [p.colors?.length ? `Colors: ${p.colors.join(', ')}` : '', p.sizes?.length ? `Sizes: ${p.sizes.join(', ')}` : ''].filter(Boolean).join(' • ');
-        return `<div class="prod-item"><img class="prod-thumb" src="${thumb}" alt="${p.name}" /><div class="prod-info"><h3>${p.name}</h3><div class="prod-meta">${p.category} • Stock: ${p.stock} • ${p.inStock ? 'In Stock' : 'Out of Stock'}</div><div><span class="prod-price">₹${p.price}</span>${p.mrp > p.price ? `<span class="prod-mrp">₹${p.mrp}</span>` : ''}${p.discount > 0 ? `<span class="prod-off">${p.discount}% OFF</span>` : ''}</div>${varsLine ? `<div class="prod-vars">${varsLine}</div>` : ''}<div class="prod-actions"><button class="btn-sm edit" type="button" data-edit="${p.id}">Edit</button><button class="btn-sm del" type="button" data-del="${p.id}">Delete</button></div></div></div>`;
+        return `<div class="prod-item"><img class="prod-thumb" src="${thumb}" alt="${p.name}" /><div class="prod-info"><h3>${p.name}</h3><div class="prod-meta">${p.category} • Stock: ${p.stock} • ${p.inStock?'In Stock':'Out'}</div><div><span class="prod-price">₹${p.price}</span>${p.mrp>p.price?`<span class="prod-mrp">₹${p.mrp}</span>`:''}${p.discount>0?`<span class="prod-off">${p.discount}% OFF</span>`:''}</div>${varsLine?`<div class="prod-vars">${varsLine}</div>`:''}<div class="prod-actions"><button class="btn-sm edit" type="button" data-edit="${p.id}">Edit</button><button class="btn-sm del" type="button" data-del="${p.id}">Delete</button></div></div></div>`;
       }).join('');
-
       prodList.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
         const item = products.find(p => p.id === btn.dataset.edit); if (!item) return;
         editingId = item.id; formTitle.textContent = 'Edit Product'; saveProdBtn.textContent = 'Update Product'; cancelEditBtn.style.display = 'inline-block';
-        prodName.value = item.name; prodMrp.value = item.mrp || ''; prodPrice.value = item.price || ''; prodDiscount.value = item.discount || '';
-        prodStock.value = item.stock || 0; prodCategory.value = item.category; prodDesc.value = item.desc || ''; prodInStock.checked = !!item.inStock;
-        selectedColors = [...(item.colors || [])]; selectedSizes = [...(item.sizes || [])]; photoSlots = item.photos?.length ? [...item.photos] : [null];
+        prodName.value = item.name; prodMrp.value = item.mrp||''; prodPrice.value = item.price||''; prodDiscount.value = item.discount||''; prodStock.value = item.stock||0;
+        prodCategory.value = item.category; prodDesc.value = item.desc||''; prodInStock.checked = !!item.inStock;
+        selectedColors = [...(item.colors||[])]; selectedSizes = [...(item.sizes||[])]; photoSlots = item.photos?.length ? [...item.photos] : [null];
         renderPhotoSlots(); renderVariantsUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
       prodList.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
         if (!confirm('ఈ ప్రొడక్ట్ డిలీట్ చేయాలా?')) return;
-        products = products.filter(p => p.id !== btn.dataset.del);
-        saveProducts(products); renderCategories(); renderProducts();
+        products = products.filter(p => p.id !== btn.dataset.del); saveProducts(products); renderCategories(); renderProducts();
       }));
     }
 
-    // ---------- ORDERS SECTION (Fixed Delete + COD/Online + UTR + Accept/Reject) ----------
-    const ORDER_STATUSES = ['Pending', 'Accepted', 'Rejected', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
+    // ---------- ORDERS ----------
+    const ORDER_STATUSES = ['Pending','Accepted','Rejected','Packed','Shipped','Delivered','Cancelled'];
     const orderFilterBar = document.getElementById('orderFilterBar'), ordersList = document.getElementById('ordersList'), orderCount = document.getElementById('orderCount');
-
     function renderOrderStats() {
       document.getElementById('statTotalOrders').textContent = orders.length;
-      const totalVal = orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
-      document.getElementById('statRevenue').textContent = '₹' + totalVal.toLocaleString('en-IN');
+      document.getElementById('statRevenue').textContent = '₹' + orders.reduce((s,o) => s + (Number(o.total)||0), 0).toLocaleString('en-IN');
       document.getElementById('statPending').textContent = orders.filter(o => o.status === 'Pending').length;
       document.getElementById('statDelivered').textContent = orders.filter(o => o.status === 'Delivered').length;
     }
-
-    function buildUpiUrl(order) {
-      const upi = encodeURIComponent(localStorage.getItem(UPI_KEY) || 'kscart@upi');
-      const name = encodeURIComponent('KS Cart & AJ Digital Hub');
-      const amt = encodeURIComponent(Number(order.total) || 0);
-      const tn = encodeURIComponent(order.id);
-      return `upi://pay?pa=${upi}&pn=${name}&am=${amt}&cu=INR&tn=${tn}`;
+    function buildUpiUrl(o) {
+      return `upi://pay?pa=${encodeURIComponent(localStorage.getItem(UPI_KEY)||'kscart@upi')}&pn=${encodeURIComponent('KS Cart & AJ Digital Hub')}&am=${encodeURIComponent(Number(o.total)||0)}&cu=INR&tn=${encodeURIComponent(o.id)}`;
     }
-
     function renderOrders() {
-      renderOrderStats();
-      orderFilterBar.innerHTML = '';
-      ['All', ...ORDER_STATUSES].forEach(st => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'cat-chip' + (orderFilter === st ? ' active' : '');
+      renderOrderStats(); orderFilterBar.innerHTML = '';
+      ['All',...ORDER_STATUSES].forEach(st => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cat-chip' + (orderFilter === st ? ' active' : '');
         const cnt = st === 'All' ? orders.length : orders.filter(o => o.status === st).length;
-        btn.innerHTML = `<span>${st} (${cnt})</span>`;
-        btn.addEventListener('click', () => { orderFilter = st; renderOrders(); });
-        orderFilterBar.appendChild(btn);
+        btn.innerHTML = `<span>${st} (${cnt})</span>`; btn.addEventListener('click', () => { orderFilter = st; renderOrders(); }); orderFilterBar.appendChild(btn);
       });
-
       const list = orderFilter === 'All' ? orders : orders.filter(o => o.status === orderFilter);
       orderCount.textContent = list.length;
-      if (!list.length) { ordersList.innerHTML = `<p class="hint">ఇక్కడ ఆర్డర్స్ ఏవీ లేవు.</p>`; return; }
-
+      if (!list.length) { ordersList.innerHTML = `<p class="hint">ఆర్డర్స్ లేవు.</p>`; return; }
       ordersList.innerHTML = list.map(o => {
         const isOnline = o.paymentMethod === 'Online';
-        const upiHref = buildUpiUrl(o);
-        return `
-          <div class="order-card">
-            <div class="order-top">
-              <span class="order-id">#${o.id}</span>
-              <div class="pill-row">
-                <span class="pay-pill">${isOnline ? 'ONLINE UPI' : 'COD'}</span>
-                <span class="status-pill st-${o.status}">${o.status}</span>
-              </div>
-            </div>
-            <div class="order-line"><b>Customer:</b> ${o.customer} • ${o.phone}</div>
-            <div class="order-line"><b>Item:</b> ${o.item} • Qty: ${o.qty} × ₹${o.unitPrice || o.total} = <b>₹${o.total}</b></div>
-            <div class="order-line"><b>Variant:</b> ${o.variant || 'Standard'} • <b>Date:</b> ${o.date}</div>
-            <div class="order-line"><b>Address:</b> ${o.address}</div>
-            ${isOnline ? `
-              <a class="upi-link" href="${upiHref}">Pay ₹${o.total} via UPI Apps</a>
-              <div class="utr-box">
-                <input type="text" placeholder="UTR / Ref No" value="${o.utr || ''}" data-utr-input="${o.id}" />
-                <button class="btn-sm ok" type="button" data-utr-save="${o.id}">Verify UTR</button>
-              </div>
-            ` : ''}
-            <div class="order-controls">
-              <button class="btn-sm ok" type="button" data-quick-status="${o.id}" data-val="Accepted">Accept</button>
-              <button class="btn-sm del" type="button" data-quick-status="${o.id}" data-val="Rejected">Reject</button>
-              <select data-status-id="${o.id}">
-                ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-              </select>
-              <button class="btn-sm del" type="button" data-del-order="${o.id}">Delete</button>
-            </div>
-          </div>
-        `;
+        return `<div class="order-card"><div class="order-top"><span class="order-id">#${o.id}</span><div class="pill-row"><span class="pay-pill">${isOnline?'ONLINE UPI':'COD'}</span><span class="status-pill st-${o.status}">${o.status}</span></div></div><div class="order-line"><b>Customer:</b> ${o.customer} • ${o.phone}</div><div class="order-line"><b>Item:</b> ${o.item} • Qty: ${o.qty} × ₹${o.unitPrice||o.total} = <b>₹${o.total}</b></div><div class="order-line"><b>Variant:</b> ${o.variant||'Standard'} • <b>Date:</b> ${o.date}</div><div class="order-line"><b>Address:</b> ${o.address}</div>${isOnline?`<a class="upi-link" href="${buildUpiUrl(o)}">Pay ₹${o.total} via UPI Apps</a><div class="utr-box"><input type="text" placeholder="UTR / Ref No" value="${o.utr||''}" data-utr-input="${o.id}" /><button class="btn-sm ok" type="button" data-utr-save="${o.id}">Verify UTR</button></div>`:''}<div class="order-controls"><button class="btn-sm ok" type="button" data-quick-status="${o.id}" data-val="Accepted">Accept</button><button class="btn-sm del" type="button" data-quick-status="${o.id}" data-val="Rejected">Reject</button><select data-status-id="${o.id}">${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}</select><button class="btn-sm del" type="button" data-del-order="${o.id}">Delete</button></div></div>`;
       }).join('');
-
-      ordersList.querySelectorAll('[data-quick-status]').forEach(btn => btn.addEventListener('click', () => {
-        orders = orders.map(o => o.id === btn.dataset.quickStatus ? { ...o, status: btn.dataset.val } : o);
-        saveOrders(orders); renderOrders();
-      }));
-
-      ordersList.querySelectorAll('[data-status-id]').forEach(sel => sel.addEventListener('change', () => {
-        orders = orders.map(o => o.id === sel.dataset.statusId ? { ...o, status: sel.value } : o);
-        saveOrders(orders); renderOrders();
-      }));
-
+      ordersList.querySelectorAll('[data-quick-status]').forEach(btn => btn.addEventListener('click', () => { orders = orders.map(o => o.id===btn.dataset.quickStatus?{...o,status:btn.dataset.val}:o); saveOrders(orders); renderOrders(); }));
+      ordersList.querySelectorAll('[data-status-id]').forEach(sel => sel.addEventListener('change', () => { orders = orders.map(o => o.id===sel.dataset.statusId?{...o,status:sel.value}:o); saveOrders(orders); renderOrders(); }));
       ordersList.querySelectorAll('[data-utr-save]').forEach(btn => btn.addEventListener('click', () => {
-        const id = btn.dataset.utrSave;
-        const inp = ordersList.querySelector(`[data-utr-input="${id}"]`);
-        const utr = (inp?.value || '').trim();
-        orders = orders.map(o => o.id === id ? { ...o, utr, status: utr ? 'Accepted' : o.status } : o);
-        saveOrders(orders); renderOrders();
+        const id = btn.dataset.utrSave, utr = (ordersList.querySelector(`[data-utr-input="${id}"]`)?.value||'').trim();
+        orders = orders.map(o => o.id===id?{...o,utr,status:utr?'Accepted':o.status}:o); saveOrders(orders); renderOrders();
       }));
-
       ordersList.querySelectorAll('[data-del-order]').forEach(btn => btn.addEventListener('click', () => {
         if (!confirm('ఈ ఆర్డర్ డిలీట్ చేయాలా?')) return;
-        orders = orders.filter(o => o.id !== btn.dataset.delOrder);
-        saveOrders(orders); renderOrders();
+        orders = orders.filter(o => o.id !== btn.dataset.delOrder); saveOrders(orders); renderOrders();
       }));
     }
-
     document.getElementById('addDemoOrderBtn').addEventListener('click', () => {
-      const sampleProd = products[0];
-      const unitPrice = sampleProd ? Number(sampleProd.price) : 699;
-      const qty = 2;
-      const isOnline = orders.length % 2 === 1;
-      const newOrder = {
-        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-        customer: 'Ramesh Babu',
-        phone: '9876543210',
-        item: sampleProd ? sampleProd.name : 'Sample Product',
-        qty, unitPrice, total: qty * unitPrice,
-        paymentMethod: isOnline ? 'Online' : 'COD',
-        utr: '',
-        variant: sampleProd?.colors?.[0] ? `${sampleProd.colors[0]}${sampleProd.sizes?.[0] ? ' / ' + sampleProd.sizes[0] : ''}` : 'Blue / L',
-        address: 'Gorantla, Sri Sathya Sai Dist, AP',
-        date: new Date().toLocaleDateString('en-IN'),
-        status: 'Pending'
-      };
-      orders = [newOrder, ...orders];
+      const p = products[0], unitPrice = p ? Number(p.price) : 699, qty = 2, isOnline = orders.length % 2 === 1;
+      orders = [{ id:'ORD-'+Math.floor(1000+Math.random()*9000), customer:'Ramesh Babu', phone:'9876543210', item:p?p.name:'Sample Product', qty, unitPrice, total:qty*unitPrice, paymentMethod:isOnline?'Online':'COD', utr:'', variant:p?.colors?.[0]?`${p.colors[0]}${p.sizes?.[0]?' / '+p.sizes[0]:''}`:'Blue / L', address:'Gorantla, Sri Sathya Sai Dist, AP', date:new Date().toLocaleDateString('en-IN'), status:'Pending' }, ...orders];
       saveOrders(orders); renderOrders();
     });
 
-    renderPhotoSlots(); renderCategories(); renderVariantsUI(); renderProducts(); renderOrders();
+    // ---------- MARKETING (Banners + Campaigns + Offers + Announcements) ----------
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active'); document.getElementById('sub-' + btn.dataset.sub).classList.add('active');
+    }));
+
+    let bannerSlots = marketing.bannerPhotos?.length ? [...marketing.bannerPhotos] : [null];
+    let activeBannerIdx = null, slideIdx = 0;
+    const bannerPhotosGrid = document.getElementById('bannerPhotosGrid'), bannerFileInput = document.getElementById('bannerFileInput'), bannerTitleInput = document.getElementById('bannerTitle');
+    bannerTitleInput.value = marketing.bannerTitle || '';
+
+    function renderBannerSlots() {
+      bannerPhotosGrid.innerHTML = '';
+      bannerSlots.forEach((src, idx) => {
+        const box = document.createElement('div'); box.className = 'photo-slot' + (src ? ' has-img' : '');
+        if (src) {
+          box.innerHTML = `<img src="${src}" alt="Banner ${idx+1}" />`;
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'remove-img'; del.textContent = '×';
+          del.addEventListener('click', ev => { ev.stopPropagation(); if (bannerSlots.length===1) bannerSlots[0]=null; else bannerSlots.splice(idx,1); renderBannerSlots(); renderBannerSlider(); });
+          box.appendChild(del);
+        } else box.innerHTML = `<span>Banner ${idx+1}<br/>Tap</span>`;
+        box.addEventListener('click', () => { activeBannerIdx = idx; bannerFileInput.value = ''; bannerFileInput.click(); });
+        bannerPhotosGrid.appendChild(box);
+      });
+      const addBtn = document.createElement('button'); addBtn.type = 'button'; addBtn.className = 'photo-add-slot'; addBtn.textContent = '+';
+      addBtn.addEventListener('click', () => { bannerSlots.push(null); renderBannerSlots(); });
+      bannerPhotosGrid.appendChild(addBtn);
+    }
+    bannerFileInput.addEventListener('change', async () => {
+      const f = bannerFileInput.files?.[0]; if (!f || activeBannerIdx === null) return;
+      bannerSlots[activeBannerIdx] = await compressImage(f, 960, 0.72); renderBannerSlots(); renderBannerSlider();
+    });
+
+    const bannerSliderPreview = document.getElementById('bannerSliderPreview');
+    function renderBannerSlider() {
+      const imgs = (marketing.bannerPhotos?.length ? marketing.bannerPhotos : bannerSlots.filter(Boolean));
+      if (!imgs.length) { bannerSliderPreview.innerHTML = `<span class="hint">Banner photos యాడ్ చేస్తే ఇక్కడ auto-slide అవుతుంది.</span>`; return; }
+      slideIdx = slideIdx % imgs.length;
+      bannerSliderPreview.innerHTML = `<img src="${imgs[slideIdx]}" alt="Slide" /><div class="banner-caption"><span>${marketing.bannerTitle || 'KS Cart Promo'}</span><span>${slideIdx+1}/${imgs.length}</span></div>`;
+    }
+    setInterval(() => {
+      const imgs = marketing.bannerPhotos || [];
+      if (imgs.length > 1) { slideIdx = (slideIdx + 1) % imgs.length; renderBannerSlider(); }
+    }, 2800);
+
+    document.getElementById('saveBannerBtn').addEventListener('click', () => {
+      marketing.bannerPhotos = bannerSlots.filter(Boolean);
+      marketing.bannerTitle = bannerTitleInput.value.trim();
+      saveMarketing(marketing); slideIdx = 0; renderBannerSlider(); alert('Banner slides సేవ్ అయ్యాయి!');
+    });
+
+    function renderMarketingLists() {
+      const campList = document.getElementById('campList');
+      campList.innerHTML = (marketing.campaigns||[]).map((c,i) => `<div class="mkt-item"><div><strong>${c.name}</strong><small>${c.tag||''} • ${c.active?'Active':'Paused'}</small></div><button class="btn-sm del" type="button" data-del-camp="${i}">Delete</button></div>`).join('');
+      campList.querySelectorAll('[data-del-camp]').forEach(b => b.addEventListener('click', () => { marketing.campaigns.splice(+b.dataset.delCamp,1); saveMarketing(marketing); renderMarketingLists(); }));
+
+      const offerList = document.getElementById('offerList');
+      offerList.innerHTML = (marketing.offers||[]).map((o,i) => `<div class="mkt-item"><div><strong>${o.code} (${o.val}% OFF)</strong><small>Min Order: ₹${o.min||0}</small></div><button class="btn-sm del" type="button" data-del-offer="${i}">Delete</button></div>`).join('');
+      offerList.querySelectorAll('[data-del-offer]').forEach(b => b.addEventListener('click', () => { marketing.offers.splice(+b.dataset.delOffer,1); saveMarketing(marketing); renderMarketingLists(); }));
+
+      const annList = document.getElementById('annList');
+      annList.innerHTML = (marketing.announcements||[]).map((a,i) => `<div class="mkt-item"><div><strong>${a}</strong><small>Live Strip</small></div><button class="btn-sm del" type="button" data-del-ann="${i}">Delete</button></div>`).join('');
+      annList.querySelectorAll('[data-del-ann]').forEach(b => b.addEventListener('click', () => { marketing.announcements.splice(+b.dataset.delAnn,1); saveMarketing(marketing); renderMarketingLists(); }));
+    }
+
+    document.getElementById('addCampBtn').addEventListener('click', () => {
+      const name = document.getElementById('campName').value.trim(); if (!name) return;
+      marketing.campaigns.unshift({ name, tag: document.getElementById('campTag').value.trim(), active: true });
+      document.getElementById('campName').value = ''; document.getElementById('campTag').value = '';
+      saveMarketing(marketing); renderMarketingLists();
+    });
+    document.getElementById('addOfferBtn').addEventListener('click', () => {
+      const code = document.getElementById('offerCode').value.trim().toUpperCase(), val = parseInt(document.getElementById('offerVal').value||'0',10);
+      if (!code || !val) return;
+      marketing.offers.unshift({ code, val, min: parseInt(document.getElementById('offerMin').value||'0',10) });
+      document.getElementById('offerCode').value = ''; document.getElementById('offerVal').value = ''; document.getElementById('offerMin').value = '';
+      saveMarketing(marketing); renderMarketingLists();
+    });
+    document.getElementById('addAnnBtn').addEventListener('click', () => {
+      const txt = document.getElementById('annText').value.trim(); if (!txt) return;
+      marketing.announcements.unshift(txt); document.getElementById('annText').value = '';
+      saveMarketing(marketing); renderMarketingLists();
+    });
+
+    // ---------- INIT ----------
+    renderPhotoSlots(); renderCategories(); renderVariantsUI(); renderProducts(); renderOrders(); renderBannerSlots(); renderBannerSlider(); renderMarketingLists();
   </script>
 </body>
 </html>
