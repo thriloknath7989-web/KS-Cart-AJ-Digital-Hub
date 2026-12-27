@@ -17,6 +17,7 @@
       --border: #dbe4f0;
       --danger: #dc2626;
       --ok: #15803d;
+      --warn: #b45309;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -226,6 +227,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .card p.hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
@@ -278,13 +280,10 @@
       display: inline-grid; place-items: center; line-height: 1;
     }
 
-    /* Variants (Colors & Sizes) */
+    /* Variants */
     .variant-box {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: #f8fafc;
-      margin-bottom: 12px;
+      border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; background: #f8fafc; margin-bottom: 12px;
     }
     .variant-row { display: flex; gap: 8px; margin-top: 6px; }
     .variant-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -349,6 +348,65 @@
     .btn-sm.edit { color: var(--blue); border-color: #bfdbfe; background: #eff6ff; }
     .btn-sm.del { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
 
+    /* Orders Stats & Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .stat-box .num { font-size: 1.25rem; font-weight: 900; color: var(--blue-dark); }
+    .stat-box .lbl { font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .order-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      margin-top: 10px;
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .order-id { font-size: 0.88rem; font-weight: 900; color: var(--blue-dark); }
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .st-Pending { background: #fef3c7; color: var(--warn); border-color: #fde68a; }
+    .st-Packed { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .st-Shipped { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+    .st-Delivered { background: #dcfce7; color: var(--ok); border-color: #bbf7d0; }
+    .st-Cancelled { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .order-line { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
+    .order-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .order-controls select {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: #fff;
+    }
+
     .badge {
       display: inline-block; margin-top: 10px; background: var(--gold-soft);
       color: var(--blue-dark); border: 1px solid var(--gold); border-radius: 999px;
@@ -405,7 +463,7 @@
     </nav>
 
     <main class="wrap">
-      <!-- 1. PRODUCTS SECTION (Step B + 3 Updates) -->
+      <!-- 1. PRODUCTS SECTION (Step B) -->
       <section id="tab-products" class="panel active">
         <div class="card">
           <h2>
@@ -463,7 +521,6 @@
             <div id="catManageChips" class="cat-chips"></div>
           </div>
 
-          <!-- Variants: Colors & Sizes -->
           <div class="variant-box">
             <div class="field" style="margin-bottom:8px;">
               <label for="colorInput">8. Color Variants</label>
@@ -501,7 +558,6 @@
           <button id="saveProdBtn" class="btn-primary" type="button">Save Product</button>
         </div>
 
-        <!-- Product List & Filter -->
         <div class="card">
           <h2>Products List (<span id="prodCount">0</span>)</h2>
           <div id="catFilterBar" class="cat-chips"></div>
@@ -509,12 +565,37 @@
         </div>
       </section>
 
-      <!-- 2. Orders -->
+      <!-- 2. ORDERS SECTION (Step C) -->
       <section id="tab-orders" class="panel">
         <div class="card">
-          <h2>Orders Management</h2>
-          <p class="hint">Step C లో కస్టమర్ ఆర్డర్స్, అడ్రస్, స్టేటస్ అప్‌డేట్స్ యాడ్ చేస్తాము.</p>
-          <span class="badge">Step C • Coming Soon</span>
+          <h2>
+            <span>Orders Overview</span>
+            <button id="addDemoOrderBtn" class="btn-secondary" type="button">+ Test Order</button>
+          </h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="num" id="statTotalOrders">0</div>
+              <div class="lbl">Total Orders</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" id="statRevenue">₹0</div>
+              <div class="lbl">Total Value</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" id="statPending">0</div>
+              <div class="lbl">Pending</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" id="statDelivered">0</div>
+              <div class="lbl">Delivered</div>
+            </div>
+          </div>
+          <div id="orderFilterBar" class="cat-chips"></div>
+        </div>
+
+        <div class="card">
+          <h2>Customer Orders (<span id="orderCount">0</span>)</h2>
+          <div id="ordersList"></div>
         </div>
       </section>
 
@@ -636,28 +717,31 @@
     // ---------- STORAGE KEYS ----------
     const CATS_KEY = 'kscart_categories';
     const PRODS_KEY = 'kscart_products';
+    const ORDERS_KEY = 'kscart_orders';
 
     function loadCategories() {
       const saved = JSON.parse(localStorage.getItem(CATS_KEY) || 'null');
       if (saved && saved.length) return saved;
       const defaults = ['Clothes', 'Electronics', 'Shoes', 'Accessories'].map((name, i) => ({
-        name,
-        img: generate3DCategorySvg(name, i)
+        name, img: generate3DCategorySvg(name, i)
       }));
       localStorage.setItem(CATS_KEY, JSON.stringify(defaults));
       return defaults;
     }
-
     function saveCategories(list) { localStorage.setItem(CATS_KEY, JSON.stringify(list)); }
     function loadProducts() { return JSON.parse(localStorage.getItem(PRODS_KEY) || '[]'); }
     function saveProducts(list) { localStorage.setItem(PRODS_KEY, JSON.stringify(list)); }
+    function loadOrders() { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); }
+    function saveOrders(list) { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); }
 
     // ---------- STATE ----------
     let categories = loadCategories();
     let products = loadProducts();
+    let orders = loadOrders();
     let photoSlots = [null];
     let activeSlotIndex = null;
     let activeFilter = 'All';
+    let orderFilter = 'All';
     let editingId = null;
     let selectedColors = [];
     let selectedSizes = [];
@@ -741,10 +825,7 @@
     const catFilterBar = document.getElementById('catFilterBar');
 
     function removeCategory(name) {
-      if (categories.length <= 1) {
-        alert('కనీసం 1 కేటగిరీ ఉండాలి.');
-        return;
-      }
+      if (categories.length <= 1) { alert('కనీసం 1 కేటగిరీ ఉండాలి.'); return; }
       if (!confirm(`"${name}" కేటగిరీని రిమూవ్ చేయాలా?`)) return;
       categories = categories.filter(c => c.name !== name);
       saveCategories(categories);
@@ -758,23 +839,18 @@
       prodCategory.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
       if (categories.some(c => c.name === currentVal)) prodCategory.value = currentVal;
 
-      // Manage chips (with remove × button)
       catManageChips.innerHTML = '';
       categories.forEach(cat => {
         const chip = document.createElement('div');
         chip.className = 'cat-chip';
         chip.innerHTML = `<img src="${cat.img}" alt="${cat.name}" /><span>${cat.name}</span>`;
         const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'cat-del-btn';
-        del.title = 'Remove category';
-        del.textContent = '×';
+        del.type = 'button'; del.className = 'cat-del-btn'; del.textContent = '×';
         del.addEventListener('click', () => removeCategory(cat.name));
         chip.appendChild(del);
         catManageChips.appendChild(chip);
       });
 
-      // Filter chips
       catFilterBar.innerHTML = '';
       const allChip = document.createElement('button');
       allChip.type = 'button';
@@ -816,7 +892,6 @@
     const colorInput = document.getElementById('colorInput');
     const addColorBtn = document.getElementById('addColorBtn');
     const colorChips = document.getElementById('colorChips');
-
     const sizeInput = document.getElementById('sizeInput');
     const addSizeBtn = document.getElementById('addSizeBtn');
     const sizeChips = document.getElementById('sizeChips');
@@ -830,8 +905,7 @@
         chip.className = 'var-chip';
         chip.innerHTML = `${val} `;
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = '×';
+        btn.type = 'button'; btn.textContent = '×';
         btn.addEventListener('click', () => onRemove(i));
         chip.appendChild(btn);
         container.appendChild(chip);
@@ -846,11 +920,8 @@
         btn.className = 'size-preset' + (selectedSizes.includes(sz) ? ' selected' : '');
         btn.textContent = sz;
         btn.addEventListener('click', () => {
-          if (selectedSizes.includes(sz)) {
-            selectedSizes = selectedSizes.filter(x => x !== sz);
-          } else {
-            selectedSizes.push(sz);
-          }
+          if (selectedSizes.includes(sz)) selectedSizes = selectedSizes.filter(x => x !== sz);
+          else selectedSizes.push(sz);
           renderVariantsUI();
         });
         presetSizesEl.appendChild(btn);
@@ -858,20 +929,13 @@
     }
 
     function renderVariantsUI() {
-      renderVariantChips(colorChips, selectedColors, i => {
-        selectedColors.splice(i, 1);
-        renderVariantsUI();
-      });
-      renderVariantChips(sizeChips, selectedSizes, i => {
-        selectedSizes.splice(i, 1);
-        renderVariantsUI();
-      });
+      renderVariantChips(colorChips, selectedColors, i => { selectedColors.splice(i, 1); renderVariantsUI(); });
+      renderVariantChips(sizeChips, selectedSizes, i => { selectedSizes.splice(i, 1); renderVariantsUI(); });
       renderPresetSizes();
     }
 
     addColorBtn.addEventListener('click', () => {
-      const parts = colorInput.value.split(',').map(s => s.trim()).filter(Boolean);
-      parts.forEach(c => {
+      colorInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(c => {
         if (!selectedColors.some(x => x.toLowerCase() === c.toLowerCase())) selectedColors.push(c);
       });
       colorInput.value = '';
@@ -879,15 +943,14 @@
     });
 
     addSizeBtn.addEventListener('click', () => {
-      const parts = sizeInput.value.split(',').map(s => s.trim()).filter(Boolean);
-      parts.forEach(s => {
+      sizeInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(s => {
         if (!selectedSizes.some(x => x.toLowerCase() === s.toLowerCase())) selectedSizes.push(s);
       });
       sizeInput.value = '';
       renderVariantsUI();
     });
 
-    // ---------- AUTO DISCOUNT ----------
+    // ---------- AUTO DISCOUNT & PRODUCTS ----------
     const prodMrp = document.getElementById('prodMrp');
     const prodPrice = document.getElementById('prodPrice');
     const prodDiscount = document.getElementById('prodDiscount');
@@ -902,7 +965,6 @@
     prodMrp.addEventListener('input', updateDiscountAuto);
     prodPrice.addEventListener('input', updateDiscountAuto);
 
-    // ---------- SAVE / EDIT / DELETE PRODUCTS ----------
     const prodName = document.getElementById('prodName');
     const prodStock = document.getElementById('prodStock');
     const prodDesc = document.getElementById('prodDesc');
@@ -947,8 +1009,7 @@
       const item = {
         id: editingId || Date.now().toString(),
         name, photos, mrp, price, discount, stock, category, desc, inStock,
-        colors: [...selectedColors],
-        sizes: [...selectedSizes]
+        colors: [...selectedColors], sizes: [...selectedSizes]
       };
 
       if (editingId) products = products.map(p => p.id === editingId ? item : p);
@@ -972,9 +1033,10 @@
       prodList.innerHTML = filtered.map(p => {
         const thumb = (p.photos && p.photos[0]) || (categories.find(c => c.name === p.category)?.img || '');
         const photoBadge = p.photos && p.photos.length ? `${p.photos.length} Photo(s)` : 'No Photo';
-        const colorsText = p.colors && p.colors.length ? `Colors: ${p.colors.join(', ')}` : '';
-        const sizesText = p.sizes && p.sizes.length ? `Sizes: ${p.sizes.join(', ')}` : '';
-        const varsLine = [colorsText, sizesText].filter(Boolean).join(' • ');
+        const varsLine = [
+          p.colors && p.colors.length ? `Colors: ${p.colors.join(', ')}` : '',
+          p.sizes && p.sizes.length ? `Sizes: ${p.sizes.join(', ')}` : ''
+        ].filter(Boolean).join(' • ');
 
         return `
           <div class="prod-item">
@@ -1005,19 +1067,14 @@
           formTitle.textContent = 'Edit Product';
           saveProdBtn.textContent = 'Update Product';
           cancelEditBtn.style.display = 'inline-block';
-          prodName.value = item.name;
-          prodMrp.value = item.mrp || '';
-          prodPrice.value = item.price || '';
-          prodDiscount.value = item.discount || '';
-          prodStock.value = item.stock || 0;
-          prodCategory.value = item.category;
-          prodDesc.value = item.desc || '';
+          prodName.value = item.name; prodMrp.value = item.mrp || ''; prodPrice.value = item.price || '';
+          prodDiscount.value = item.discount || ''; prodStock.value = item.stock || 0;
+          prodCategory.value = item.category; prodDesc.value = item.desc || '';
           prodInStock.checked = !!item.inStock;
           selectedColors = Array.isArray(item.colors) ? [...item.colors] : [];
           selectedSizes = Array.isArray(item.sizes) ? [...item.sizes] : [];
           photoSlots = item.photos && item.photos.length ? [...item.photos] : [null];
-          renderPhotoSlots();
-          renderVariantsUI();
+          renderPhotoSlots(); renderVariantsUI();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
@@ -1027,17 +1084,110 @@
           if (!confirm('ఈ ప్రొడక్ట్ డిలీట్ చేయాలా?')) return;
           products = products.filter(p => p.id !== btn.dataset.del);
           saveProducts(products);
-          renderCategories();
-          renderProducts();
+          renderCategories(); renderProducts();
         });
       });
     }
+
+    // ---------- ORDERS SECTION (Step C) ----------
+    const ORDER_STATUSES = ['Pending', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
+    const orderFilterBar = document.getElementById('orderFilterBar');
+    const ordersList = document.getElementById('ordersList');
+    const orderCount = document.getElementById('orderCount');
+
+    function renderOrderStats() {
+      document.getElementById('statTotalOrders').textContent = orders.length;
+      const totalVal = orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+      document.getElementById('statRevenue').textContent = '₹' + totalVal.toLocaleString('en-IN');
+      document.getElementById('statPending').textContent = orders.filter(o => o.status === 'Pending').length;
+      document.getElementById('statDelivered').textContent = orders.filter(o => o.status === 'Delivered').length;
+    }
+
+    function renderOrders() {
+      renderOrderStats();
+      orderFilterBar.innerHTML = '';
+      ['All', ...ORDER_STATUSES].forEach(st => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-chip' + (orderFilter === st ? ' active' : '');
+        const cnt = st === 'All' ? orders.length : orders.filter(o => o.status === st).length;
+        btn.innerHTML = `<span>${st} (${cnt})</span>`;
+        btn.addEventListener('click', () => { orderFilter = st; renderOrders(); });
+        orderFilterBar.appendChild(btn);
+      });
+
+      const list = orderFilter === 'All' ? orders : orders.filter(o => o.status === orderFilter);
+      orderCount.textContent = list.length;
+
+      if (!list.length) {
+        ordersList.innerHTML = `<p class="hint">ఇక్కడ ఆర్డర్స్ ఏవీ లేవు. "+ Test Order" నొక్కి టెస్ట్ చేయవచ్చు.</p>`;
+        return;
+      }
+
+      ordersList.innerHTML = list.map(o => `
+        <div class="order-card">
+          <div class="order-top">
+            <span class="order-id">#${o.id}</span>
+            <span class="status-pill st-${o.status}">${o.status}</span>
+          </div>
+          <div class="order-line"><b>Customer:</b> ${o.customer} • ${o.phone}</div>
+          <div class="order-line"><b>Item:</b> ${o.item} (Qty: ${o.qty}) • <b>₹${o.total}</b></div>
+          <div class="order-line"><b>Variant:</b> ${o.variant || 'Standard'} • <b>Date:</b> ${o.date}</div>
+          <div class="order-line"><b>Address:</b> ${o.address}</div>
+          <div class="order-controls">
+            <select data-status-id="${o.id}">
+              ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+            <button class="btn-sm del" type="button" data-del-order="${o.id}">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      ordersList.querySelectorAll('[data-status-id]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          orders = orders.map(o => o.id === sel.dataset.statusId ? { ...o, status: sel.value } : o);
+          saveOrders(orders);
+          renderOrders();
+        });
+      });
+
+      ordersList.querySelectorAll('[data-del-order]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!confirm('ఈ ఆర్డర్ డిలీట్ చేయాలా?')) return;
+          orders = orders.filter(o => o.id !== btn.dataset.del-order && o.id !== btn.dataset.delOrder);
+          saveOrders(orders);
+          renderOrders();
+        });
+      });
+    }
+
+    document.getElementById('addDemoOrderBtn').addEventListener('click', () => {
+      const sampleProd = products[0];
+      const newOrder = {
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        customer: 'Ramesh Babu',
+        phone: '9876543210',
+        item: sampleProd ? sampleProd.name : 'Sample Product',
+        qty: 1,
+        total: sampleProd ? sampleProd.price : 699,
+        variant: sampleProd && sampleProd.colors && sampleProd.colors[0]
+          ? `${sampleProd.colors[0]}${sampleProd.sizes && sampleProd.sizes[0] ? ' / ' + sampleProd.sizes[0] : ''}`
+          : 'Blue / L',
+        address: 'Gorantla, Sri Sathya Sai Dist, AP',
+        date: new Date().toLocaleDateString('en-IN'),
+        status: 'Pending'
+      };
+      orders.unshift(newOrder);
+      saveOrders(orders);
+      renderOrders();
+    });
 
     // ---------- INIT ----------
     renderPhotoSlots();
     renderCategories();
     renderVariantsUI();
     renderProducts();
+    renderOrders();
   </script>
 </body>
 </html>
