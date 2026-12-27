@@ -25,33 +25,17 @@
 
     /* 2-Second Splash Screen with Brand Logo */
     #splash {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: linear-gradient(135deg, #07336e 0%, #0b4da2 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      color: #fff;
-      padding: 24px;
-      text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; color: #fff; padding: 24px; text-align: center;
       transition: opacity 0.4s ease, visibility 0.4s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; }
     .splash-logo-wrap {
-      width: 138px;
-      height: 138px;
-      border-radius: 28px;
-      background: #ffffff;
-      border: 4px solid var(--gold);
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
-      margin-bottom: 16px;
-      overflow: hidden;
+      width: 138px; height: 138px; border-radius: 28px; background: #ffffff;
+      border: 4px solid var(--gold); padding: 8px; display: flex; align-items: center;
+      justify-content: center; box-shadow: 0 14px 34px rgba(0,0,0,0.28); margin-bottom: 16px; overflow: hidden;
     }
     .splash-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
     #splash h1 { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; }
@@ -59,33 +43,15 @@
     #splash p { font-size: 0.85rem; color: #dbeafe; margin-top: 6px; font-weight: 600; }
 
     /* Login Screen */
-    #loginView {
-      min-height: 100vh;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+    #loginView { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 20px; }
     .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-top: 5px solid var(--gold);
-      border-radius: 18px;
-      padding: 24px 20px;
+      width: 100%; max-width: 390px; background: var(--card); border: 1.5px solid var(--border);
+      border-top: 5px solid var(--gold); border-radius: 18px; padding: 24px 20px;
       box-shadow: 0 14px 32px rgba(11, 77, 162, 0.1);
     }
     .login-logo {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 10px;
-      border-radius: 16px;
-      border: 2px solid var(--gold);
-      background: #fff;
-      padding: 4px;
+      width: 84px; height: 84px; object-fit: contain; display: block; margin: 0 auto 10px;
+      border-radius: 16px; border: 2px solid var(--gold); background: #fff; padding: 4px;
     }
     .login-card h2 { color: var(--blue-dark); font-size: 1.2rem; font-weight: 900; text-align: center; margin-bottom: 4px; }
     .login-card .sub { text-align: center; color: var(--muted); font-size: 0.82rem; font-weight: 600; margin-bottom: 18px; }
@@ -94,246 +60,139 @@
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 5px; }
     .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      font-size: 0.94rem;
-      outline: none;
-      background: #fff;
-      color: var(--ink);
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+      font-size: 0.94rem; outline: none; background: #fff; color: var(--ink);
     }
     .field textarea { min-height: 76px; resize: vertical; }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); }
-
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn-primary {
-      width: 100%;
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
+      width: 100%; background: var(--blue); color: #fff; border: none; border-radius: 10px;
+      padding: 12px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
     }
-    .btn-primary:active { transform: scale(0.99); }
     .btn-secondary {
-      background: var(--gold-soft);
-      color: var(--blue-dark);
-      border: 1.5px solid var(--gold);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
+      background: var(--gold-soft); color: var(--blue-dark); border: 1.5px solid var(--gold);
+      border-radius: 10px; padding: 9px 14px; font-size: 0.85rem; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .login-err {
-      color: var(--danger);
-      background: #fee2e2;
-      border: 1px solid #fca5a5;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-top: 10px;
-      display: none;
+      color: var(--danger); background: #fee2e2; border: 1px solid #fca5a5; border-radius: 8px;
+      padding: 8px 10px; font-size: 0.82rem; font-weight: 700; margin-top: 10px; display: none;
     }
 
     /* Dashboard */
     #appView { display: none; min-height: 100vh; }
-
     header {
-      background: #ffffff;
-      border-bottom: 3px solid var(--gold);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      background: #ffffff; border-bottom: 3px solid var(--gold); padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50;
     }
     .brand-left { display: flex; align-items: center; gap: 9px; }
     .brand-left img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; border: 1.5px solid var(--gold); background: #fff; }
     header h1 { font-size: 0.98rem; font-weight: 900; color: var(--blue-dark); }
     header span { color: var(--gold); }
     .logout-btn {
-      background: var(--gold-soft);
-      color: var(--blue-dark);
-      border: 1.5px solid var(--gold);
-      border-radius: 9px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
+      background: var(--gold-soft); color: var(--blue-dark); border: 1.5px solid var(--gold);
+      border-radius: 9px; padding: 6px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
     }
 
-    /* Side-by-Side 4 Tabs */
     .tabs-bar {
-      background: #ffffff;
-      border-bottom: 1.5px solid var(--border);
-      padding: 8px 10px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      position: sticky;
-      top: 56px;
-      z-index: 40;
+      background: #ffffff; border-bottom: 1.5px solid var(--border); padding: 8px 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: sticky; top: 56px; z-index: 40;
     }
     .tab-btn {
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 9px 4px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      line-height: 1.2;
-      transition: all 0.2s ease;
+      border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); border-radius: 10px;
+      padding: 9px 4px; font-size: 0.72rem; font-weight: 800; cursor: pointer; text-align: center; line-height: 1.2;
     }
-    .tab-btn.active {
-      background: var(--blue);
-      color: #ffffff;
-      border-color: var(--blue);
-      box-shadow: 0 4px 10px rgba(11, 77, 162, 0.22);
-    }
+    .tab-btn.active { background: var(--blue); color: #ffffff; border-color: var(--blue); }
 
-    /* Content Area */
     .wrap { max-width: 820px; margin: 14px auto; padding: 0 12px 40px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
     .card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 14px;
-      box-shadow: 0 6px 18px rgba(11, 77, 162, 0.05);
-      margin-bottom: 14px;
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 16px 14px; box-shadow: 0 6px 18px rgba(11, 77, 162, 0.05); margin-bottom: 14px;
     }
     .card h2 {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--blue-dark);
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--gold-soft);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      font-size: 1.02rem; font-weight: 900; color: var(--blue-dark); margin-bottom: 12px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--gold-soft);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .card p.hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
-    /* Multiple Photo Grid */
+    /* Photos & Categories */
     .photos-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
     .photo-slot {
-      width: 86px; height: 86px; border: 2px dashed #94a3b8; border-radius: 12px;
-      background: #f8fafc; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; cursor: pointer; position: relative; overflow: hidden;
-      font-size: 0.72rem; font-weight: 700; color: var(--muted); text-align: center; padding: 4px;
+      width: 86px; height: 86px; border: 2px dashed #94a3b8; border-radius: 12px; background: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; position: relative; overflow: hidden; font-size: 0.72rem; font-weight: 700; color: var(--muted);
     }
-    .photo-slot.has-img { border: 2px solid var(--blue); padding: 0; }
+    .photo-slot.has-img { border: 2px solid var(--blue); }
     .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
     .photo-slot .remove-img {
       position: absolute; top: 3px; right: 3px; background: rgba(220,38,38,0.92); color: #fff;
-      border: none; width: 20px; height: 20px; border-radius: 50%; font-size: 0.75rem;
-      font-weight: 900; line-height: 1; cursor: pointer; display: grid; place-items: center;
+      border: none; width: 20px; height: 20px; border-radius: 50%; font-size: 0.75rem; font-weight: 900; cursor: pointer;
     }
     .photo-add-slot {
       width: 86px; height: 86px; border: 2px solid var(--gold); border-radius: 12px;
-      background: var(--gold-soft); color: var(--blue-dark); font-size: 1.8rem; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      background: var(--gold-soft); color: var(--blue-dark); font-size: 1.8rem; font-weight: 900; cursor: pointer;
     }
-
-    /* Category Row + Add/Remove Box */
     .cat-row { display: flex; gap: 8px; align-items: center; }
     .cat-row select { flex: 1; }
     .cat-add-btn {
       width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--gold);
-      background: var(--gold-soft); color: var(--blue-dark); font-size: 1.4rem; font-weight: 900;
-      cursor: pointer; flex-shrink: 0;
+      background: var(--gold-soft); color: var(--blue-dark); font-size: 1.4rem; font-weight: 900; cursor: pointer;
     }
-    .new-cat-box {
-      display: none; margin-top: 8px; background: #f8fafc;
-      border: 1.5px dashed var(--gold); border-radius: 12px; padding: 10px;
-    }
+    .new-cat-box { display: none; margin-top: 8px; background: #f8fafc; border: 1.5px dashed var(--gold); border-radius: 12px; padding: 10px; }
     .new-cat-box.show { display: block; }
     .new-cat-row { display: flex; gap: 8px; }
     .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .cat-chip {
-      display: inline-flex; align-items: center; gap: 6px; background: #fff;
-      border: 1.5px solid var(--border); border-radius: 999px; padding: 4px 8px 4px 4px;
-      font-size: 0.78rem; font-weight: 800; color: var(--blue-dark); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--border);
+      border-radius: 999px; padding: 4px 8px 4px 4px; font-size: 0.78rem; font-weight: 800; color: var(--blue-dark); cursor: pointer;
     }
     .cat-chip.active { border-color: var(--blue); background: #eff6ff; }
     .cat-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
     .cat-del-btn {
       border: none; background: #fee2e2; color: var(--danger); width: 18px; height: 18px;
       border-radius: 50%; font-size: 0.74rem; font-weight: 900; cursor: pointer;
-      display: inline-grid; place-items: center; line-height: 1;
     }
 
     /* Variants */
-    .variant-box {
-      border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; background: #f8fafc; margin-bottom: 12px;
-    }
+    .variant-box { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #f8fafc; margin-bottom: 12px; }
     .variant-row { display: flex; gap: 8px; margin-top: 6px; }
     .variant-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .var-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #eff6ff; color: var(--blue-dark); border: 1px solid #bfdbfe;
-      border-radius: 999px; padding: 4px 9px; font-size: 0.76rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: var(--blue-dark);
+      border: 1px solid #bfdbfe; border-radius: 999px; padding: 4px 9px; font-size: 0.76rem; font-weight: 800;
     }
-    .var-chip button {
-      border: none; background: transparent; color: var(--danger);
-      font-weight: 900; cursor: pointer; font-size: 0.85rem; line-height: 1;
-    }
+    .var-chip button { border: none; background: transparent; color: var(--danger); font-weight: 900; cursor: pointer; }
     .preset-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .size-preset {
-      border: 1.5px solid var(--border); background: #fff; color: var(--muted);
-      border-radius: 8px; padding: 4px 9px; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted); border-radius: 8px;
+      padding: 4px 9px; font-size: 0.75rem; font-weight: 800; cursor: pointer;
     }
     .size-preset.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
 
-    /* In-Stock Toggle */
+    /* Toggle & Products */
     .toggle-row {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; background: #f8fafc;
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
     }
     .toggle-row span { font-size: 0.86rem; font-weight: 800; color: var(--blue-dark); }
     .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; inset: 0;
-      background: #cbd5e1; border-radius: 999px; transition: 0.25s;
-    }
-    .slider:before {
-      content: ""; position: absolute; height: 20px; width: 20px;
-      left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s;
-    }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 999px; transition: 0.25s; }
+    .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
     input:checked + .slider { background: var(--ok); }
     input:checked + .slider:before { transform: translateX(20px); }
 
-    /* Product Cards List */
     .prod-list { display: grid; gap: 10px; margin-top: 12px; }
     .prod-item {
-      display: grid; grid-template-columns: 72px 1fr; gap: 12px;
-      border: 1.5px solid var(--border); border-radius: 14px; padding: 10px;
-      background: #fff; align-items: start;
+      display: grid; grid-template-columns: 72px 1fr; gap: 12px; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 10px; background: #fff; align-items: start;
     }
-    .prod-thumb {
-      width: 72px; height: 72px; border-radius: 10px; object-fit: cover;
-      background: #f1f5f9; border: 1px solid var(--border);
-    }
+    .prod-thumb { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: #f1f5f9; border: 1px solid var(--border); }
     .prod-info h3 { font-size: 0.94rem; font-weight: 900; color: var(--blue-dark); margin-bottom: 3px; }
     .prod-meta { font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
     .prod-vars { font-size: 0.74rem; color: var(--blue-dark); font-weight: 700; margin-top: 3px; }
@@ -341,77 +200,39 @@
     .prod-mrp { font-size: 0.76rem; color: #94a3b8; text-decoration: line-through; margin-left: 5px; }
     .prod-off { font-size: 0.74rem; color: var(--blue); background: #eff6ff; padding: 2px 6px; border-radius: 6px; margin-left: 5px; font-weight: 800; }
     .prod-actions { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-sm {
-      padding: 5px 10px; border-radius: 8px; border: 1.5px solid var(--border);
-      background: #f8fafc; font-size: 0.76rem; font-weight: 800; cursor: pointer;
-    }
+    .btn-sm { padding: 5px 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #f8fafc; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
     .btn-sm.edit { color: var(--blue); border-color: #bfdbfe; background: #eff6ff; }
     .btn-sm.del { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+    .btn-sm.ok { color: var(--ok); border-color: #bbf7d0; background: #dcfce7; }
 
-    /* Orders Stats & Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .stat-box {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #f8fafc;
-    }
+    /* Orders */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .stat-box { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; }
     .stat-box .num { font-size: 1.25rem; font-weight: 900; color: var(--blue-dark); }
     .stat-box .lbl { font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
-    .order-card {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      background: #fff;
-      margin-top: 10px;
-    }
-    .order-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
+    .order-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; background: #fff; margin-top: 10px; }
+    .order-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .order-id { font-size: 0.88rem; font-weight: 900; color: var(--blue-dark); }
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
+    .pill-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .pay-pill { font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--gold-soft); color: var(--blue-dark); border: 1px solid var(--gold); }
+    .status-pill { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; }
     .st-Pending { background: #fef3c7; color: var(--warn); border-color: #fde68a; }
+    .st-Accepted { background: #dbeafe; color: var(--blue-dark); border-color: #93c5fd; }
     .st-Packed { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
     .st-Shipped { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
     .st-Delivered { background: #dcfce7; color: var(--ok); border-color: #bbf7d0; }
-    .st-Cancelled { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .st-Rejected, .st-Cancelled { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
     .order-line { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
-    .order-controls {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 10px;
-    }
-    .order-controls select {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1.5px solid var(--border);
-      font-size: 0.82rem;
-      font-weight: 800;
-      background: #fff;
+    .utr-box { margin-top: 8px; background: #f8fafc; border: 1px dashed var(--border); border-radius: 10px; padding: 8px; display: flex; gap: 8px; align-items: center; }
+    .utr-box input { flex: 1; padding: 7px 10px; border-radius: 8px; border: 1.5px solid var(--border); font-size: 0.8rem; }
+    .order-controls { display: flex; gap: 6px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+    .order-controls select { flex: 1; min-width: 130px; padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border); font-size: 0.82rem; font-weight: 800; background: #fff; }
+    .upi-link {
+      display: inline-block; margin-top: 8px; background: #eff6ff; color: var(--blue-dark);
+      border: 1px solid #93c5fd; border-radius: 8px; padding: 6px 10px; font-size: 0.78rem; font-weight: 800; text-decoration: none;
     }
 
-    .badge {
-      display: inline-block; margin-top: 10px; background: var(--gold-soft);
-      color: var(--blue-dark); border: 1px solid var(--gold); border-radius: 999px;
-      padding: 4px 10px; font-size: 0.75rem; font-weight: 800;
-    }
+    .badge { display: inline-block; margin-top: 10px; background: var(--gold-soft); color: var(--blue-dark); border: 1px solid var(--gold); border-radius: 999px; padding: 4px 10px; font-size: 0.75rem; font-weight: 800; }
   </style>
 </head>
 <body>
@@ -454,7 +275,6 @@
       <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
     </header>
 
-    <!-- 4 Side-by-Side Tabs -->
     <nav class="tabs-bar" aria-label="Admin Sections">
       <button class="tab-btn active" type="button" data-tab="products">Products</button>
       <button class="tab-btn" type="button" data-tab="orders">Orders</button>
@@ -463,64 +283,45 @@
     </nav>
 
     <main class="wrap">
-      <!-- 1. PRODUCTS SECTION (Step B) -->
+      <!-- 1. PRODUCTS SECTION -->
       <section id="tab-products" class="panel active">
         <div class="card">
           <h2>
             <span id="formTitle">Add New Product</span>
             <button id="cancelEditBtn" class="btn-sm" type="button" style="display:none;">Cancel Edit</button>
           </h2>
-
           <div class="field">
             <label for="prodName">1. Product Name</label>
             <input id="prodName" type="text" placeholder="Ex: Cotton Shirt / Fast Charger" />
           </div>
-
           <div class="field">
             <label>2. Product Photos (Auto-Compress Gallery Upload)</label>
             <div id="photosGrid" class="photos-grid"></div>
             <p class="hint">ఎంటీ బాక్స్ నొక్కితే గ్యాలరీ ఓపెన్ అవుతుంది. ఇంకొన్ని ఫోటోలు కావాలంటే <b>+</b> నొక్కండి.</p>
             <input id="hiddenFileInput" type="file" accept="image/*" style="display:none;" />
           </div>
-
           <div class="row-2">
-            <div class="field">
-              <label for="prodMrp">3. MRP (₹)</label>
-              <input id="prodMrp" type="number" min="0" placeholder="999" />
-            </div>
-            <div class="field">
-              <label for="prodPrice">4. Selling Price (₹)</label>
-              <input id="prodPrice" type="number" min="0" placeholder="699" />
-            </div>
+            <div class="field"><label for="prodMrp">3. MRP (₹)</label><input id="prodMrp" type="number" min="0" placeholder="999" /></div>
+            <div class="field"><label for="prodPrice">4. Selling Price (₹)</label><input id="prodPrice" type="number" min="0" placeholder="699" /></div>
           </div>
-
           <div class="row-2">
-            <div class="field">
-              <label for="prodDiscount">5. Discount (%)</label>
-              <input id="prodDiscount" type="number" min="0" max="100" placeholder="Auto" />
-            </div>
-            <div class="field">
-              <label for="prodStock">6. Stock Count</label>
-              <input id="prodStock" type="number" min="0" placeholder="10" />
-            </div>
+            <div class="field"><label for="prodDiscount">5. Discount (%)</label><input id="prodDiscount" type="number" min="0" max="100" placeholder="Auto" /></div>
+            <div class="field"><label for="prodStock">6. Stock Count</label><input id="prodStock" type="number" min="0" placeholder="10" /></div>
           </div>
-
           <div class="field">
             <label for="prodCategory">7. Category</label>
             <div class="cat-row">
               <select id="prodCategory"></select>
-              <button id="toggleAddCatBtn" class="cat-add-btn" type="button" title="Add New Category">+</button>
+              <button id="toggleAddCatBtn" class="cat-add-btn" type="button">+</button>
             </div>
             <div id="newCatBox" class="new-cat-box">
               <div class="new-cat-row">
                 <input id="newCatName" type="text" placeholder="New Category Name (Ex: Toys & Games)" />
                 <button id="saveNewCatBtn" class="btn-secondary" type="button">Add 3D</button>
               </div>
-              <p class="hint">కొత్త కేటగిరీ పేరు ఇస్తే 3D SVG బ్యాడ్జ్ ఆటోమేటిక్‌గా జనరేట్ అవుతుంది.</p>
             </div>
             <div id="catManageChips" class="cat-chips"></div>
           </div>
-
           <div class="variant-box">
             <div class="field" style="margin-bottom:8px;">
               <label for="colorInput">8. Color Variants</label>
@@ -530,7 +331,6 @@
               </div>
               <div id="colorChips" class="variant-chips"></div>
             </div>
-
             <div class="field" style="margin-bottom:0;">
               <label for="sizeInput">9. Size Variants</label>
               <div class="preset-sizes" id="presetSizes"></div>
@@ -541,20 +341,14 @@
               <div id="sizeChips" class="variant-chips"></div>
             </div>
           </div>
-
           <div class="field">
             <label for="prodDesc">10. Description / Usage</label>
             <textarea id="prodDesc" placeholder="ప్రొడక్ట్ వివరాలు, సైజ్, యూసేజ్ ఇక్కడ రాయండి..."></textarea>
           </div>
-
           <div class="toggle-row">
             <span>11. In Stock (Available)</span>
-            <label class="switch">
-              <input id="prodInStock" type="checkbox" checked />
-              <span class="slider"></span>
-            </label>
+            <label class="switch"><input id="prodInStock" type="checkbox" checked /><span class="slider"></span></label>
           </div>
-
           <button id="saveProdBtn" class="btn-primary" type="button">Save Product</button>
         </div>
 
@@ -565,7 +359,7 @@
         </div>
       </section>
 
-      <!-- 2. ORDERS SECTION (Step C) -->
+      <!-- 2. ORDERS SECTION -->
       <section id="tab-orders" class="panel">
         <div class="card">
           <h2>
@@ -573,22 +367,10 @@
             <button id="addDemoOrderBtn" class="btn-secondary" type="button">+ Test Order</button>
           </h2>
           <div class="stats-grid">
-            <div class="stat-box">
-              <div class="num" id="statTotalOrders">0</div>
-              <div class="lbl">Total Orders</div>
-            </div>
-            <div class="stat-box">
-              <div class="num" id="statRevenue">₹0</div>
-              <div class="lbl">Total Value</div>
-            </div>
-            <div class="stat-box">
-              <div class="num" id="statPending">0</div>
-              <div class="lbl">Pending</div>
-            </div>
-            <div class="stat-box">
-              <div class="num" id="statDelivered">0</div>
-              <div class="lbl">Delivered</div>
-            </div>
+            <div class="stat-box"><div class="num" id="statTotalOrders">0</div><div class="lbl">Total Orders</div></div>
+            <div class="stat-box"><div class="num" id="statRevenue">₹0</div><div class="lbl">Total Value</div></div>
+            <div class="stat-box"><div class="num" id="statPending">0</div><div class="lbl">Pending</div></div>
+            <div class="stat-box"><div class="num" id="statDelivered">0</div><div class="lbl">Delivered</div></div>
           </div>
           <div id="orderFilterBar" class="cat-chips"></div>
         </div>
@@ -599,21 +381,25 @@
         </div>
       </section>
 
-      <!-- 3. Marketing & Promotions -->
+      <!-- 3. Marketing -->
       <section id="tab-marketing" class="panel">
         <div class="card">
           <h2>Marketing &amp; Promotions</h2>
-          <p class="hint">Step D లో బ్యానర్లు, ఆఫర్లు, కూపన్స్ / ప్రమోషన్స్ యాడ్ చేస్తాము.</p>
+          <p class="hint">Step D లో బ్యానర్లు, ఆఫర్లు, కూపన్స్ యాడ్ చేస్తాము.</p>
           <span class="badge">Step D • Coming Soon</span>
         </div>
       </section>
 
-      <!-- 4. Settings -->
+      <!-- 4. Settings (UPI ID for Online Payments) -->
       <section id="tab-settings" class="panel">
         <div class="card">
-          <h2>Settings</h2>
-          <p class="hint">Step E లో యూజర్ నేమ్ / పాస్‌వర్డ్ మార్చుకోవడం, స్టోర్ సెట్టింగ్స్ యాడ్ చేస్తాము.</p>
-          <span class="badge">Step E • Coming Soon</span>
+          <h2>Payment &amp; Store Settings</h2>
+          <div class="field">
+            <label for="upiIdInput">Merchant UPI ID (for Online UPI Deep Link)</label>
+            <input id="upiIdInput" type="text" placeholder="Ex: kscart@okicici" />
+          </div>
+          <button id="saveSettingsBtn" class="btn-primary" type="button">Save Settings</button>
+          <p class="hint" id="settingsMsg"></p>
         </div>
       </section>
     </main>
@@ -624,6 +410,7 @@
     const DEFAULT_USER = 'admin';
     const DEFAULT_PASS = 'admin@123';
     const SESSION_KEY = 'kscart_admin_logged_in';
+    const UPI_KEY = 'kscart_upi_id';
 
     const splash = document.getElementById('splash');
     const loginView = document.getElementById('loginView');
@@ -632,35 +419,23 @@
 
     function showInitialView() {
       if (localStorage.getItem(SESSION_KEY) === 'yes') {
-        loginView.style.display = 'none';
-        appView.style.display = 'block';
+        loginView.style.display = 'none'; appView.style.display = 'block';
       } else {
-        appView.style.display = 'none';
-        loginView.style.display = 'flex';
+        appView.style.display = 'none'; loginView.style.display = 'flex';
       }
     }
-
-    setTimeout(() => {
-      splash.classList.add('hide');
-      showInitialView();
-    }, 2000);
+    setTimeout(() => { splash.classList.add('hide'); showInitialView(); }, 2000);
 
     document.getElementById('loginBtn').addEventListener('click', () => {
       const u = document.getElementById('username').value.trim();
       const p = document.getElementById('password').value;
       if (u === DEFAULT_USER && p === DEFAULT_PASS) {
-        localStorage.setItem(SESSION_KEY, 'yes');
-        loginErr.style.display = 'none';
-        showInitialView();
-      } else {
-        loginErr.style.display = 'block';
-      }
+        localStorage.setItem(SESSION_KEY, 'yes'); loginErr.style.display = 'none'; showInitialView();
+      } else { loginErr.style.display = 'block'; }
     });
 
     document.getElementById('logoutBtn').addEventListener('click', () => {
-      localStorage.removeItem(SESSION_KEY);
-      document.getElementById('password').value = '';
-      showInitialView();
+      localStorage.removeItem(SESSION_KEY); document.getElementById('password').value = ''; showInitialView();
     });
 
     // ---------- TABS ----------
@@ -676,75 +451,45 @@
       });
     });
 
-    // ---------- 3D SVG CATEGORY BADGE GENERATOR ----------
-    const PALETTE = [
-      ['#2563eb', '#1e3a8a', '#93c5fd'],
-      ['#d97706', '#92400e', '#fde68a'],
-      ['#059669', '#064e3b', '#6ee7b7'],
-      ['#7c3aed', '#4c1d95', '#c4b5fd'],
-      ['#e11d48', '#881337', '#fda4af'],
-      ['#0891b2', '#164e63', '#67e8f9']
-    ];
+    // Settings UPI ID
+    const upiIdInput = document.getElementById('upiIdInput');
+    upiIdInput.value = localStorage.getItem(UPI_KEY) || 'kscart@upi';
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      localStorage.setItem(UPI_KEY, upiIdInput.value.trim() || 'kscart@upi');
+      document.getElementById('settingsMsg').textContent = 'UPI ID సేవ్ అయింది!';
+      renderOrders();
+    });
 
+    // ---------- 3D SVG CATEGORY BADGE ----------
+    const PALETTE = [
+      ['#2563eb', '#1e3a8a', '#93c5fd'], ['#d97706', '#92400e', '#fde68a'],
+      ['#059669', '#064e3b', '#6ee7b7'], ['#7c3aed', '#4c1d95', '#c4b5fd'],
+      ['#e11d48', '#881337', '#fda4af'], ['#0891b2', '#164e63', '#67e8f9']
+    ];
     function generate3DCategorySvg(name, colorIndex = 0) {
       const [c1, c2, glow] = PALETTE[colorIndex % PALETTE.length];
       const letter = (name.trim()[0] || 'C').toUpperCase();
-      const svg = `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <defs>
-    <radialGradient id="bg3d" cx="35%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="${glow}"/>
-      <stop offset="35%" stop-color="${c1}"/>
-      <stop offset="100%" stop-color="${c2}"/>
-    </radialGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.35"/>
-    </filter>
-  </defs>
-  <rect width="120" height="120" rx="28" fill="#f1f5f9"/>
-  <circle cx="60" cy="60" r="46" fill="url(#bg3d)" filter="url(#shadow)"/>
-  <ellipse cx="48" cy="34" rx="26" ry="13" fill="url(#shine)" transform="rotate(-18 48 34)"/>
-  <text x="60" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="900" fill="#ffffff" filter="url(#shadow)">${letter}</text>
-  <circle cx="60" cy="60" r="45" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
-</svg>`.trim();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><radialGradient id="bg3d" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="${glow}"/><stop offset="35%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="#f1f5f9"/><circle cx="60" cy="60" r="46" fill="url(#bg3d)"/><text x="60" y="75" text-anchor="middle" font-family="system-ui,sans-serif" font-size="44" font-weight="900" fill="#fff">${letter}</text></svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
-    // ---------- STORAGE KEYS ----------
-    const CATS_KEY = 'kscart_categories';
-    const PRODS_KEY = 'kscart_products';
-    const ORDERS_KEY = 'kscart_orders';
-
+    // ---------- STORAGE ----------
+    const CATS_KEY = 'kscart_categories', PRODS_KEY = 'kscart_products', ORDERS_KEY = 'kscart_orders';
     function loadCategories() {
       const saved = JSON.parse(localStorage.getItem(CATS_KEY) || 'null');
       if (saved && saved.length) return saved;
-      const defaults = ['Clothes', 'Electronics', 'Shoes', 'Accessories'].map((name, i) => ({
-        name, img: generate3DCategorySvg(name, i)
-      }));
-      localStorage.setItem(CATS_KEY, JSON.stringify(defaults));
-      return defaults;
+      const d = ['Clothes', 'Electronics', 'Shoes', 'Accessories'].map((name, i) => ({ name, img: generate3DCategorySvg(name, i) }));
+      localStorage.setItem(CATS_KEY, JSON.stringify(d)); return d;
     }
-    function saveCategories(list) { localStorage.setItem(CATS_KEY, JSON.stringify(list)); }
-    function loadProducts() { return JSON.parse(localStorage.getItem(PRODS_KEY) || '[]'); }
-    function saveProducts(list) { localStorage.setItem(PRODS_KEY, JSON.stringify(list)); }
-    function loadOrders() { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); }
-    function saveOrders(list) { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); }
+    const saveCategories = l => localStorage.setItem(CATS_KEY, JSON.stringify(l));
+    const loadProducts = () => JSON.parse(localStorage.getItem(PRODS_KEY) || '[]');
+    const saveProducts = l => localStorage.setItem(PRODS_KEY, JSON.stringify(l));
+    const loadOrders = () => JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+    const saveOrders = l => localStorage.setItem(ORDERS_KEY, JSON.stringify(l));
 
-    // ---------- STATE ----------
-    let categories = loadCategories();
-    let products = loadProducts();
-    let orders = loadOrders();
-    let photoSlots = [null];
-    let activeSlotIndex = null;
-    let activeFilter = 'All';
-    let orderFilter = 'All';
-    let editingId = null;
-    let selectedColors = [];
-    let selectedSizes = [];
+    let categories = loadCategories(), products = loadProducts(), orders = loadOrders();
+    let photoSlots = [null], activeSlotIndex = null, activeFilter = 'All', orderFilter = 'All', editingId = null;
+    let selectedColors = [], selectedSizes = [];
 
     // ---------- PHOTO AUTO-COMPRESS ----------
     function compressImage(file, maxWidth = 800, quality = 0.72) {
@@ -753,24 +498,20 @@
         reader.onload = e => {
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement('canvas');
+            const c = document.createElement('canvas');
             let w = img.width, h = img.height;
             if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', quality));
           };
-          img.onerror = reject;
-          img.src = e.target.result;
+          img.onerror = reject; img.src = e.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
-    const photosGrid = document.getElementById('photosGrid');
-    const hiddenFileInput = document.getElementById('hiddenFileInput');
-
+    const photosGrid = document.getElementById('photosGrid'), hiddenFileInput = document.getElementById('hiddenFileInput');
     function renderPhotoSlots() {
       photosGrid.innerHTML = '';
       photoSlots.forEach((src, idx) => {
@@ -780,49 +521,28 @@
           box.innerHTML = `<img src="${src}" alt="Photo ${idx + 1}" />`;
           const del = document.createElement('button');
           del.type = 'button'; del.className = 'remove-img'; del.textContent = '×';
-          del.addEventListener('click', ev => {
-            ev.stopPropagation();
-            if (photoSlots.length === 1) photoSlots[0] = null;
-            else photoSlots.splice(idx, 1);
-            renderPhotoSlots();
-          });
+          del.addEventListener('click', ev => { ev.stopPropagation(); if (photoSlots.length === 1) photoSlots[0] = null; else photoSlots.splice(idx, 1); renderPhotoSlots(); });
           box.appendChild(del);
-        } else {
-          box.innerHTML = `<span>Photo ${idx + 1}<br/>Tap</span>`;
-        }
-        box.addEventListener('click', () => {
-          activeSlotIndex = idx;
-          hiddenFileInput.value = '';
-          hiddenFileInput.click();
-        });
+        } else { box.innerHTML = `<span>Photo ${idx + 1}<br/>Tap</span>`; }
+        box.addEventListener('click', () => { activeSlotIndex = idx; hiddenFileInput.value = ''; hiddenFileInput.click(); });
         photosGrid.appendChild(box);
       });
-
       const addBtn = document.createElement('button');
       addBtn.type = 'button'; addBtn.className = 'photo-add-slot'; addBtn.textContent = '+';
       addBtn.addEventListener('click', () => { photoSlots.push(null); renderPhotoSlots(); });
       photosGrid.appendChild(addBtn);
     }
-
     hiddenFileInput.addEventListener('change', async () => {
-      const file = hiddenFileInput.files && hiddenFileInput.files[0];
-      if (!file || activeSlotIndex === null) return;
-      try {
-        photoSlots[activeSlotIndex] = await compressImage(file, 800, 0.72);
-        renderPhotoSlots();
-      } catch {
-        alert('ఫోటో లోడ్ అవ్వలేదు, మళ్ళీ ట్రై చేయండి.');
-      }
+      const f = hiddenFileInput.files && hiddenFileInput.files[0];
+      if (!f || activeSlotIndex === null) return;
+      photoSlots[activeSlotIndex] = await compressImage(f, 800, 0.72);
+      renderPhotoSlots();
     });
 
-    // ---------- CATEGORY DROPDOWN, ADD 3D & REMOVE ----------
-    const prodCategory = document.getElementById('prodCategory');
-    const toggleAddCatBtn = document.getElementById('toggleAddCatBtn');
-    const newCatBox = document.getElementById('newCatBox');
-    const newCatName = document.getElementById('newCatName');
-    const saveNewCatBtn = document.getElementById('saveNewCatBtn');
-    const catManageChips = document.getElementById('catManageChips');
-    const catFilterBar = document.getElementById('catFilterBar');
+    // ---------- CATEGORIES ----------
+    const prodCategory = document.getElementById('prodCategory'), toggleAddCatBtn = document.getElementById('toggleAddCatBtn');
+    const newCatBox = document.getElementById('newCatBox'), newCatName = document.getElementById('newCatName');
+    const saveNewCatBtn = document.getElementById('saveNewCatBtn'), catManageChips = document.getElementById('catManageChips'), catFilterBar = document.getElementById('catFilterBar');
 
     function removeCategory(name) {
       if (categories.length <= 1) { alert('కనీసం 1 కేటగిరీ ఉండాలి.'); return; }
@@ -830,14 +550,13 @@
       categories = categories.filter(c => c.name !== name);
       saveCategories(categories);
       if (activeFilter === name) activeFilter = 'All';
-      renderCategories();
-      renderProducts();
+      renderCategories(); renderProducts();
     }
 
     function renderCategories() {
-      const currentVal = prodCategory.value;
+      const cur = prodCategory.value;
       prodCategory.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
-      if (categories.some(c => c.name === currentVal)) prodCategory.value = currentVal;
+      if (categories.some(c => c.name === cur)) prodCategory.value = cur;
 
       catManageChips.innerHTML = '';
       categories.forEach(cat => {
@@ -847,34 +566,26 @@
         const del = document.createElement('button');
         del.type = 'button'; del.className = 'cat-del-btn'; del.textContent = '×';
         del.addEventListener('click', () => removeCategory(cat.name));
-        chip.appendChild(del);
-        catManageChips.appendChild(chip);
+        chip.appendChild(del); catManageChips.appendChild(chip);
       });
 
       catFilterBar.innerHTML = '';
       const allChip = document.createElement('button');
-      allChip.type = 'button';
-      allChip.className = 'cat-chip' + (activeFilter === 'All' ? ' active' : '');
+      allChip.type = 'button'; allChip.className = 'cat-chip' + (activeFilter === 'All' ? ' active' : '');
       allChip.innerHTML = `<span>All (${products.length})</span>`;
       allChip.addEventListener('click', () => { activeFilter = 'All'; renderCategories(); renderProducts(); });
       catFilterBar.appendChild(allChip);
 
       categories.forEach(cat => {
-        const count = products.filter(p => p.category === cat.name).length;
+        const cnt = products.filter(p => p.category === cat.name).length;
         const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'cat-chip' + (activeFilter === cat.name ? ' active' : '');
-        chip.innerHTML = `<img src="${cat.img}" alt="${cat.name}" /><span>${cat.name} (${count})</span>`;
+        chip.type = 'button'; chip.className = 'cat-chip' + (activeFilter === cat.name ? ' active' : '');
+        chip.innerHTML = `<img src="${cat.img}" alt="${cat.name}" /><span>${cat.name} (${cnt})</span>`;
         chip.addEventListener('click', () => { activeFilter = cat.name; renderCategories(); renderProducts(); });
         catFilterBar.appendChild(chip);
       });
     }
-
-    toggleAddCatBtn.addEventListener('click', () => {
-      newCatBox.classList.toggle('show');
-      if (newCatBox.classList.contains('show')) newCatName.focus();
-    });
-
+    toggleAddCatBtn.addEventListener('click', () => { newCatBox.classList.toggle('show'); newCatName.focus(); });
     saveNewCatBtn.addEventListener('click', () => {
       const name = newCatName.value.trim();
       if (!name) return;
@@ -882,218 +593,114 @@
         categories.push({ name, img: generate3DCategorySvg(name, categories.length) });
         saveCategories(categories);
       }
-      renderCategories();
-      prodCategory.value = name;
-      newCatName.value = '';
-      newCatBox.classList.remove('show');
+      renderCategories(); prodCategory.value = name; newCatName.value = ''; newCatBox.classList.remove('show');
     });
 
-    // ---------- COLOR & SIZE VARIANTS ----------
-    const colorInput = document.getElementById('colorInput');
-    const addColorBtn = document.getElementById('addColorBtn');
-    const colorChips = document.getElementById('colorChips');
-    const sizeInput = document.getElementById('sizeInput');
-    const addSizeBtn = document.getElementById('addSizeBtn');
-    const sizeChips = document.getElementById('sizeChips');
-    const presetSizesEl = document.getElementById('presetSizes');
-    const PRESET_SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'Free Size'];
+    // ---------- VARIANTS ----------
+    const colorInput = document.getElementById('colorInput'), addColorBtn = document.getElementById('addColorBtn'), colorChips = document.getElementById('colorChips');
+    const sizeInput = document.getElementById('sizeInput'), addSizeBtn = document.getElementById('addSizeBtn'), sizeChips = document.getElementById('sizeChips');
+    const presetSizesEl = document.getElementById('presetSizes'), PRESET_SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'Free Size'];
 
     function renderVariantChips(container, list, onRemove) {
       container.innerHTML = '';
       list.forEach((val, i) => {
-        const chip = document.createElement('span');
-        chip.className = 'var-chip';
-        chip.innerHTML = `${val} `;
-        const btn = document.createElement('button');
-        btn.type = 'button'; btn.textContent = '×';
+        const chip = document.createElement('span'); chip.className = 'var-chip'; chip.innerHTML = `${val} `;
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = '×';
         btn.addEventListener('click', () => onRemove(i));
-        chip.appendChild(btn);
-        container.appendChild(chip);
+        chip.appendChild(btn); container.appendChild(chip);
       });
     }
-
     function renderPresetSizes() {
       presetSizesEl.innerHTML = '';
       PRESET_SIZES.forEach(sz => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'size-preset' + (selectedSizes.includes(sz) ? ' selected' : '');
-        btn.textContent = sz;
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'size-preset' + (selectedSizes.includes(sz) ? ' selected' : ''); btn.textContent = sz;
         btn.addEventListener('click', () => {
-          if (selectedSizes.includes(sz)) selectedSizes = selectedSizes.filter(x => x !== sz);
-          else selectedSizes.push(sz);
+          selectedSizes = selectedSizes.includes(sz) ? selectedSizes.filter(x => x !== sz) : [...selectedSizes, sz];
           renderVariantsUI();
         });
         presetSizesEl.appendChild(btn);
       });
     }
-
     function renderVariantsUI() {
       renderVariantChips(colorChips, selectedColors, i => { selectedColors.splice(i, 1); renderVariantsUI(); });
       renderVariantChips(sizeChips, selectedSizes, i => { selectedSizes.splice(i, 1); renderVariantsUI(); });
       renderPresetSizes();
     }
-
     addColorBtn.addEventListener('click', () => {
       colorInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(c => {
         if (!selectedColors.some(x => x.toLowerCase() === c.toLowerCase())) selectedColors.push(c);
       });
-      colorInput.value = '';
-      renderVariantsUI();
+      colorInput.value = ''; renderVariantsUI();
     });
-
     addSizeBtn.addEventListener('click', () => {
       sizeInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(s => {
         if (!selectedSizes.some(x => x.toLowerCase() === s.toLowerCase())) selectedSizes.push(s);
       });
-      sizeInput.value = '';
-      renderVariantsUI();
+      sizeInput.value = ''; renderVariantsUI();
     });
 
-    // ---------- AUTO DISCOUNT & PRODUCTS ----------
-    const prodMrp = document.getElementById('prodMrp');
-    const prodPrice = document.getElementById('prodPrice');
-    const prodDiscount = document.getElementById('prodDiscount');
-
+    // ---------- PRODUCTS ----------
+    const prodMrp = document.getElementById('prodMrp'), prodPrice = document.getElementById('prodPrice'), prodDiscount = document.getElementById('prodDiscount');
     function updateDiscountAuto() {
-      const mrp = parseFloat(prodMrp.value);
-      const price = parseFloat(prodPrice.value);
-      if (mrp > 0 && price >= 0 && price <= mrp) {
-        prodDiscount.value = Math.round(((mrp - price) / mrp) * 100);
-      }
+      const mrp = parseFloat(prodMrp.value), price = parseFloat(prodPrice.value);
+      if (mrp > 0 && price >= 0 && price <= mrp) prodDiscount.value = Math.round(((mrp - price) / mrp) * 100);
     }
-    prodMrp.addEventListener('input', updateDiscountAuto);
-    prodPrice.addEventListener('input', updateDiscountAuto);
+    prodMrp.addEventListener('input', updateDiscountAuto); prodPrice.addEventListener('input', updateDiscountAuto);
 
-    const prodName = document.getElementById('prodName');
-    const prodStock = document.getElementById('prodStock');
-    const prodDesc = document.getElementById('prodDesc');
-    const prodInStock = document.getElementById('prodInStock');
-    const saveProdBtn = document.getElementById('saveProdBtn');
-    const cancelEditBtn = document.getElementById('cancelEditBtn');
-    const formTitle = document.getElementById('formTitle');
-    const prodList = document.getElementById('prodList');
-    const prodCount = document.getElementById('prodCount');
+    const prodName = document.getElementById('prodName'), prodStock = document.getElementById('prodStock'), prodDesc = document.getElementById('prodDesc');
+    const prodInStock = document.getElementById('prodInStock'), saveProdBtn = document.getElementById('saveProdBtn'), cancelEditBtn = document.getElementById('cancelEditBtn');
+    const formTitle = document.getElementById('formTitle'), prodList = document.getElementById('prodList'), prodCount = document.getElementById('prodCount');
 
     function resetForm() {
-      editingId = null;
-      formTitle.textContent = 'Add New Product';
-      saveProdBtn.textContent = 'Save Product';
-      cancelEditBtn.style.display = 'none';
-      prodName.value = ''; prodMrp.value = ''; prodPrice.value = '';
-      prodDiscount.value = ''; prodStock.value = ''; prodDesc.value = '';
-      colorInput.value = ''; sizeInput.value = '';
-      selectedColors = []; selectedSizes = [];
-      prodInStock.checked = true;
-      photoSlots = [null];
-      renderPhotoSlots();
-      renderVariantsUI();
+      editingId = null; formTitle.textContent = 'Add New Product'; saveProdBtn.textContent = 'Save Product'; cancelEditBtn.style.display = 'none';
+      prodName.value = ''; prodMrp.value = ''; prodPrice.value = ''; prodDiscount.value = ''; prodStock.value = ''; prodDesc.value = '';
+      colorInput.value = ''; sizeInput.value = ''; selectedColors = []; selectedSizes = []; prodInStock.checked = true;
+      photoSlots = [null]; renderPhotoSlots(); renderVariantsUI();
     }
-
     cancelEditBtn.addEventListener('click', resetForm);
 
     saveProdBtn.addEventListener('click', () => {
-      const name = prodName.value.trim();
-      const photos = photoSlots.filter(Boolean);
-      const mrp = parseFloat(prodMrp.value) || 0;
-      const price = parseFloat(prodPrice.value) || 0;
+      const name = prodName.value.trim(), photos = photoSlots.filter(Boolean);
+      const mrp = parseFloat(prodMrp.value) || 0, price = parseFloat(prodPrice.value) || 0;
       const discount = parseFloat(prodDiscount.value) || (mrp > 0 ? Math.round(((mrp - price) / mrp) * 100) : 0);
-      const stock = parseInt(prodStock.value || '0', 10);
-      const category = prodCategory.value || 'Clothes';
-      const desc = prodDesc.value.trim();
-      const inStock = prodInStock.checked;
-
-      if (!name) { alert('దయచేసి Product Name ఎంటర్ చేయండి.'); return; }
-      if (!price) { alert('దయచేసి Selling Price ఎంటర్ చేయండి.'); return; }
-
-      const item = {
-        id: editingId || Date.now().toString(),
-        name, photos, mrp, price, discount, stock, category, desc, inStock,
-        colors: [...selectedColors], sizes: [...selectedSizes]
-      };
-
-      if (editingId) products = products.map(p => p.id === editingId ? item : p);
-      else products.unshift(item);
-
-      saveProducts(products);
-      renderCategories();
-      renderProducts();
-      resetForm();
-      alert('ప్రొడక్ట్ సేవ్ అయింది!');
+      const stock = parseInt(prodStock.value || '0', 10), category = prodCategory.value || 'Clothes';
+      const desc = prodDesc.value.trim(), inStock = prodInStock.checked;
+      if (!name) { alert('Product Name ఎంటర్ చేయండి.'); return; }
+      if (!price) { alert('Selling Price ఎంటర్ చేయండి.'); return; }
+      const item = { id: editingId || Date.now().toString(), name, photos, mrp, price, discount, stock, category, desc, inStock, colors: [...selectedColors], sizes: [...selectedSizes] };
+      products = editingId ? products.map(p => p.id === editingId ? item : p) : [item, ...products];
+      saveProducts(products); renderCategories(); renderProducts(); resetForm(); alert('ప్రొడక్ట్ సేవ్ అయింది!');
     });
 
     function renderProducts() {
       const filtered = activeFilter === 'All' ? products : products.filter(p => p.category === activeFilter);
       prodCount.textContent = products.length;
-      if (!filtered.length) {
-        prodList.innerHTML = `<p class="hint">ఈ కేటగిరీలో ఇంకా ప్రొడక్ట్స్ లేవు.</p>`;
-        return;
-      }
-
+      if (!filtered.length) { prodList.innerHTML = `<p class="hint">ఈ కేటగిరీలో ఇంకా ప్రొడక్ట్స్ లేవు.</p>`; return; }
       prodList.innerHTML = filtered.map(p => {
         const thumb = (p.photos && p.photos[0]) || (categories.find(c => c.name === p.category)?.img || '');
-        const photoBadge = p.photos && p.photos.length ? `${p.photos.length} Photo(s)` : 'No Photo';
-        const varsLine = [
-          p.colors && p.colors.length ? `Colors: ${p.colors.join(', ')}` : '',
-          p.sizes && p.sizes.length ? `Sizes: ${p.sizes.join(', ')}` : ''
-        ].filter(Boolean).join(' • ');
-
-        return `
-          <div class="prod-item">
-            <img class="prod-thumb" src="${thumb}" alt="${p.name}" />
-            <div class="prod-info">
-              <h3>${p.name}</h3>
-              <div class="prod-meta">${p.category} • Stock: ${p.stock} • ${p.inStock ? 'In Stock' : 'Out of Stock'} • ${photoBadge}</div>
-              <div>
-                <span class="prod-price">₹${p.price}</span>
-                ${p.mrp > p.price ? `<span class="prod-mrp">₹${p.mrp}</span>` : ''}
-                ${p.discount > 0 ? `<span class="prod-off">${p.discount}% OFF</span>` : ''}
-              </div>
-              ${varsLine ? `<div class="prod-vars">${varsLine}</div>` : ''}
-              <div class="prod-actions">
-                <button class="btn-sm edit" type="button" data-edit="${p.id}">Edit</button>
-                <button class="btn-sm del" type="button" data-del="${p.id}">Delete</button>
-              </div>
-            </div>
-          </div>
-        `;
+        const varsLine = [p.colors?.length ? `Colors: ${p.colors.join(', ')}` : '', p.sizes?.length ? `Sizes: ${p.sizes.join(', ')}` : ''].filter(Boolean).join(' • ');
+        return `<div class="prod-item"><img class="prod-thumb" src="${thumb}" alt="${p.name}" /><div class="prod-info"><h3>${p.name}</h3><div class="prod-meta">${p.category} • Stock: ${p.stock} • ${p.inStock ? 'In Stock' : 'Out of Stock'}</div><div><span class="prod-price">₹${p.price}</span>${p.mrp > p.price ? `<span class="prod-mrp">₹${p.mrp}</span>` : ''}${p.discount > 0 ? `<span class="prod-off">${p.discount}% OFF</span>` : ''}</div>${varsLine ? `<div class="prod-vars">${varsLine}</div>` : ''}<div class="prod-actions"><button class="btn-sm edit" type="button" data-edit="${p.id}">Edit</button><button class="btn-sm del" type="button" data-del="${p.id}">Delete</button></div></div></div>`;
       }).join('');
 
-      prodList.querySelectorAll('[data-edit]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = products.find(p => p.id === btn.dataset.edit);
-          if (!item) return;
-          editingId = item.id;
-          formTitle.textContent = 'Edit Product';
-          saveProdBtn.textContent = 'Update Product';
-          cancelEditBtn.style.display = 'inline-block';
-          prodName.value = item.name; prodMrp.value = item.mrp || ''; prodPrice.value = item.price || '';
-          prodDiscount.value = item.discount || ''; prodStock.value = item.stock || 0;
-          prodCategory.value = item.category; prodDesc.value = item.desc || '';
-          prodInStock.checked = !!item.inStock;
-          selectedColors = Array.isArray(item.colors) ? [...item.colors] : [];
-          selectedSizes = Array.isArray(item.sizes) ? [...item.sizes] : [];
-          photoSlots = item.photos && item.photos.length ? [...item.photos] : [null];
-          renderPhotoSlots(); renderVariantsUI();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-
-      prodList.querySelectorAll('[data-del]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (!confirm('ఈ ప్రొడక్ట్ డిలీట్ చేయాలా?')) return;
-          products = products.filter(p => p.id !== btn.dataset.del);
-          saveProducts(products);
-          renderCategories(); renderProducts();
-        });
-      });
+      prodList.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
+        const item = products.find(p => p.id === btn.dataset.edit); if (!item) return;
+        editingId = item.id; formTitle.textContent = 'Edit Product'; saveProdBtn.textContent = 'Update Product'; cancelEditBtn.style.display = 'inline-block';
+        prodName.value = item.name; prodMrp.value = item.mrp || ''; prodPrice.value = item.price || ''; prodDiscount.value = item.discount || '';
+        prodStock.value = item.stock || 0; prodCategory.value = item.category; prodDesc.value = item.desc || ''; prodInStock.checked = !!item.inStock;
+        selectedColors = [...(item.colors || [])]; selectedSizes = [...(item.sizes || [])]; photoSlots = item.photos?.length ? [...item.photos] : [null];
+        renderPhotoSlots(); renderVariantsUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+      prodList.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+        if (!confirm('ఈ ప్రొడక్ట్ డిలీట్ చేయాలా?')) return;
+        products = products.filter(p => p.id !== btn.dataset.del);
+        saveProducts(products); renderCategories(); renderProducts();
+      }));
     }
 
-    // ---------- ORDERS SECTION (Step C) ----------
-    const ORDER_STATUSES = ['Pending', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
-    const orderFilterBar = document.getElementById('orderFilterBar');
-    const ordersList = document.getElementById('ordersList');
-    const orderCount = document.getElementById('orderCount');
+    // ---------- ORDERS SECTION (Fixed Delete + COD/Online + UTR + Accept/Reject) ----------
+    const ORDER_STATUSES = ['Pending', 'Accepted', 'Rejected', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
+    const orderFilterBar = document.getElementById('orderFilterBar'), ordersList = document.getElementById('ordersList'), orderCount = document.getElementById('orderCount');
 
     function renderOrderStats() {
       document.getElementById('statTotalOrders').textContent = orders.length;
@@ -1103,12 +710,19 @@
       document.getElementById('statDelivered').textContent = orders.filter(o => o.status === 'Delivered').length;
     }
 
+    function buildUpiUrl(order) {
+      const upi = encodeURIComponent(localStorage.getItem(UPI_KEY) || 'kscart@upi');
+      const name = encodeURIComponent('KS Cart & AJ Digital Hub');
+      const amt = encodeURIComponent(Number(order.total) || 0);
+      const tn = encodeURIComponent(order.id);
+      return `upi://pay?pa=${upi}&pn=${name}&am=${amt}&cu=INR&tn=${tn}`;
+    }
+
     function renderOrders() {
       renderOrderStats();
       orderFilterBar.innerHTML = '';
       ['All', ...ORDER_STATUSES].forEach(st => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
+        const btn = document.createElement('button'); btn.type = 'button';
         btn.className = 'cat-chip' + (orderFilter === st ? ' active' : '');
         const cnt = st === 'All' ? orders.length : orders.filter(o => o.status === st).length;
         btn.innerHTML = `<span>${st} (${cnt})</span>`;
@@ -1118,76 +732,91 @@
 
       const list = orderFilter === 'All' ? orders : orders.filter(o => o.status === orderFilter);
       orderCount.textContent = list.length;
+      if (!list.length) { ordersList.innerHTML = `<p class="hint">ఇక్కడ ఆర్డర్స్ ఏవీ లేవు.</p>`; return; }
 
-      if (!list.length) {
-        ordersList.innerHTML = `<p class="hint">ఇక్కడ ఆర్డర్స్ ఏవీ లేవు. "+ Test Order" నొక్కి టెస్ట్ చేయవచ్చు.</p>`;
-        return;
-      }
-
-      ordersList.innerHTML = list.map(o => `
-        <div class="order-card">
-          <div class="order-top">
-            <span class="order-id">#${o.id}</span>
-            <span class="status-pill st-${o.status}">${o.status}</span>
+      ordersList.innerHTML = list.map(o => {
+        const isOnline = o.paymentMethod === 'Online';
+        const upiHref = buildUpiUrl(o);
+        return `
+          <div class="order-card">
+            <div class="order-top">
+              <span class="order-id">#${o.id}</span>
+              <div class="pill-row">
+                <span class="pay-pill">${isOnline ? 'ONLINE UPI' : 'COD'}</span>
+                <span class="status-pill st-${o.status}">${o.status}</span>
+              </div>
+            </div>
+            <div class="order-line"><b>Customer:</b> ${o.customer} • ${o.phone}</div>
+            <div class="order-line"><b>Item:</b> ${o.item} • Qty: ${o.qty} × ₹${o.unitPrice || o.total} = <b>₹${o.total}</b></div>
+            <div class="order-line"><b>Variant:</b> ${o.variant || 'Standard'} • <b>Date:</b> ${o.date}</div>
+            <div class="order-line"><b>Address:</b> ${o.address}</div>
+            ${isOnline ? `
+              <a class="upi-link" href="${upiHref}">Pay ₹${o.total} via UPI Apps</a>
+              <div class="utr-box">
+                <input type="text" placeholder="UTR / Ref No" value="${o.utr || ''}" data-utr-input="${o.id}" />
+                <button class="btn-sm ok" type="button" data-utr-save="${o.id}">Verify UTR</button>
+              </div>
+            ` : ''}
+            <div class="order-controls">
+              <button class="btn-sm ok" type="button" data-quick-status="${o.id}" data-val="Accepted">Accept</button>
+              <button class="btn-sm del" type="button" data-quick-status="${o.id}" data-val="Rejected">Reject</button>
+              <select data-status-id="${o.id}">
+                ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+              <button class="btn-sm del" type="button" data-del-order="${o.id}">Delete</button>
+            </div>
           </div>
-          <div class="order-line"><b>Customer:</b> ${o.customer} • ${o.phone}</div>
-          <div class="order-line"><b>Item:</b> ${o.item} (Qty: ${o.qty}) • <b>₹${o.total}</b></div>
-          <div class="order-line"><b>Variant:</b> ${o.variant || 'Standard'} • <b>Date:</b> ${o.date}</div>
-          <div class="order-line"><b>Address:</b> ${o.address}</div>
-          <div class="order-controls">
-            <select data-status-id="${o.id}">
-              ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-            </select>
-            <button class="btn-sm del" type="button" data-del-order="${o.id}">Delete</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
-      ordersList.querySelectorAll('[data-status-id]').forEach(sel => {
-        sel.addEventListener('change', () => {
-          orders = orders.map(o => o.id === sel.dataset.statusId ? { ...o, status: sel.value } : o);
-          saveOrders(orders);
-          renderOrders();
-        });
-      });
+      ordersList.querySelectorAll('[data-quick-status]').forEach(btn => btn.addEventListener('click', () => {
+        orders = orders.map(o => o.id === btn.dataset.quickStatus ? { ...o, status: btn.dataset.val } : o);
+        saveOrders(orders); renderOrders();
+      }));
 
-      ordersList.querySelectorAll('[data-del-order]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (!confirm('ఈ ఆర్డర్ డిలీట్ చేయాలా?')) return;
-          orders = orders.filter(o => o.id !== btn.dataset.del-order && o.id !== btn.dataset.delOrder);
-          saveOrders(orders);
-          renderOrders();
-        });
-      });
+      ordersList.querySelectorAll('[data-status-id]').forEach(sel => sel.addEventListener('change', () => {
+        orders = orders.map(o => o.id === sel.dataset.statusId ? { ...o, status: sel.value } : o);
+        saveOrders(orders); renderOrders();
+      }));
+
+      ordersList.querySelectorAll('[data-utr-save]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.dataset.utrSave;
+        const inp = ordersList.querySelector(`[data-utr-input="${id}"]`);
+        const utr = (inp?.value || '').trim();
+        orders = orders.map(o => o.id === id ? { ...o, utr, status: utr ? 'Accepted' : o.status } : o);
+        saveOrders(orders); renderOrders();
+      }));
+
+      ordersList.querySelectorAll('[data-del-order]').forEach(btn => btn.addEventListener('click', () => {
+        if (!confirm('ఈ ఆర్డర్ డిలీట్ చేయాలా?')) return;
+        orders = orders.filter(o => o.id !== btn.dataset.delOrder);
+        saveOrders(orders); renderOrders();
+      }));
     }
 
     document.getElementById('addDemoOrderBtn').addEventListener('click', () => {
       const sampleProd = products[0];
+      const unitPrice = sampleProd ? Number(sampleProd.price) : 699;
+      const qty = 2;
+      const isOnline = orders.length % 2 === 1;
       const newOrder = {
         id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
         customer: 'Ramesh Babu',
         phone: '9876543210',
         item: sampleProd ? sampleProd.name : 'Sample Product',
-        qty: 1,
-        total: sampleProd ? sampleProd.price : 699,
-        variant: sampleProd && sampleProd.colors && sampleProd.colors[0]
-          ? `${sampleProd.colors[0]}${sampleProd.sizes && sampleProd.sizes[0] ? ' / ' + sampleProd.sizes[0] : ''}`
-          : 'Blue / L',
+        qty, unitPrice, total: qty * unitPrice,
+        paymentMethod: isOnline ? 'Online' : 'COD',
+        utr: '',
+        variant: sampleProd?.colors?.[0] ? `${sampleProd.colors[0]}${sampleProd.sizes?.[0] ? ' / ' + sampleProd.sizes[0] : ''}` : 'Blue / L',
         address: 'Gorantla, Sri Sathya Sai Dist, AP',
         date: new Date().toLocaleDateString('en-IN'),
         status: 'Pending'
       };
-      orders.unshift(newOrder);
-      saveOrders(orders);
-      renderOrders();
+      orders = [newOrder, ...orders];
+      saveOrders(orders); renderOrders();
     });
 
-    // ---------- INIT ----------
-    renderPhotoSlots();
-    renderCategories();
-    renderVariantsUI();
-    renderProducts();
-    renderOrders();
+    renderPhotoSlots(); renderCategories(); renderVariantsUI(); renderProducts(); renderOrders();
   </script>
 </body>
 </html>
