@@ -6,48 +6,37 @@
   <title>Admin Panel - KS Cart & AJ Digital Hub</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --blue: #0b4da2;
-      --blue-dark: #07336e;
-      --gold: #d49b27;
-      --gold-soft: #fdf6e7;
-      --border: #dbe4f0;
-      --danger: #dc2626;
-      --ok: #15803d;
-      --warn: #b45309;
+      --bg: #f4f7fb; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+      --blue: #0b4da2; --blue-dark: #07336e; --gold: #d49b27; --gold-soft: #fdf6e7;
+      --border: #dbe4f0; --danger: #dc2626; --ok: #15803d; --warn: #b45309;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--ink); min-height: 100vh; }
 
-    /* 2-Second Splash Screen with Brand Logo */
+    /* Splash */
     #splash {
-      position: fixed; inset: 0;
-      background: linear-gradient(135deg, #07336e 0%, #0b4da2 100%);
+      position: fixed; inset: 0; background: linear-gradient(135deg, #07336e 0%, #0b4da2 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       z-index: 9999; color: #fff; padding: 24px; text-align: center;
       transition: opacity 0.4s ease, visibility 0.4s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; }
     .splash-logo-wrap {
-      width: 138px; height: 138px; border-radius: 28px; background: #ffffff;
-      border: 4px solid var(--gold); padding: 8px; display: flex; align-items: center;
-      justify-content: center; box-shadow: 0 14px 34px rgba(0,0,0,0.28); margin-bottom: 16px; overflow: hidden;
+      width: 138px; height: 138px; border-radius: 28px; background: #fff; border: 4px solid var(--gold);
+      padding: 8px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28); margin-bottom: 16px; overflow: hidden;
     }
     .splash-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
     #splash h1 { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; }
     #splash h1 span { color: var(--gold); }
     #splash p { font-size: 0.85rem; color: #dbeafe; margin-top: 6px; font-weight: 600; }
 
-    /* Login Screen */
+    /* Login */
     #loginView { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 20px; }
     .login-card {
       width: 100%; max-width: 390px; background: var(--card); border: 1.5px solid var(--border);
       border-top: 5px solid var(--gold); border-radius: 18px; padding: 24px 20px;
-      box-shadow: 0 14px 32px rgba(11, 77, 162, 0.1);
+      box-shadow: 0 14px 32px rgba(11,77,162,0.1);
     }
     .login-logo {
       width: 84px; height: 84px; object-fit: contain; display: block; margin: 0 auto 10px;
@@ -83,7 +72,7 @@
     /* Dashboard */
     #appView { display: none; min-height: 100vh; }
     header {
-      background: #ffffff; border-bottom: 3px solid var(--gold); padding: 10px 14px;
+      background: #fff; border-bottom: 3px solid var(--gold); padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50;
     }
     .brand-left { display: flex; align-items: center; gap: 9px; }
@@ -96,14 +85,14 @@
     }
 
     .tabs-bar {
-      background: #ffffff; border-bottom: 1.5px solid var(--border); padding: 8px 10px;
+      background: #fff; border-bottom: 1.5px solid var(--border); padding: 8px 10px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: sticky; top: 56px; z-index: 40;
     }
     .tab-btn {
       border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); border-radius: 10px;
       padding: 9px 4px; font-size: 0.72rem; font-weight: 800; cursor: pointer; text-align: center; line-height: 1.2;
     }
-    .tab-btn.active { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
     .wrap { max-width: 820px; margin: 14px auto; padding: 0 12px 40px; }
     .panel { display: none; }
@@ -111,7 +100,7 @@
 
     .card {
       background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 16px 14px; box-shadow: 0 6px 18px rgba(11, 77, 162, 0.05); margin-bottom: 14px;
+      padding: 16px 14px; box-shadow: 0 6px 18px rgba(11,77,162,0.05); margin-bottom: 14px;
     }
     .card h2 {
       font-size: 1.02rem; font-weight: 900; color: var(--blue-dark); margin-bottom: 12px;
@@ -120,18 +109,16 @@
     }
     .card p.hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
-    /* Sub-tabs inside Marketing */
+    /* Marketing Sub-tabs & Banner */
     .sub-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 600px) { .sub-tabs { grid-template-columns: repeat(4, 1fr); } }
     .sub-tab-btn {
       border: 1.5px solid var(--border); background: #f8fafc; color: var(--blue-dark);
       border-radius: 10px; padding: 9px 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
     }
-    .sub-tab-btn.active { background: var(--gold-soft); border-color: var(--gold); box-shadow: 0 3px 8px rgba(212,155,39,0.2); }
+    .sub-tab-btn.active { background: var(--gold-soft); border-color: var(--gold); }
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
-
-    /* Banner Auto-Slide Preview */
     .banner-slider {
       position: relative; width: 100%; height: 175px; border-radius: 14px; overflow: hidden;
       border: 1.5px solid var(--border); background: #e2e8f0; margin-top: 12px;
@@ -144,7 +131,7 @@
       font-size: 0.82rem; font-weight: 800; display: flex; justify-content: space-between;
     }
 
-    /* Photos & Categories */
+    /* Photos, Categories, Variants, Products */
     .photos-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
     .photo-slot {
       width: 86px; height: 86px; border: 2px dashed #94a3b8; border-radius: 12px; background: #f8fafc;
@@ -177,12 +164,8 @@
     }
     .cat-chip.active { border-color: var(--blue); background: #eff6ff; }
     .cat-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
-    .cat-del-btn {
-      border: none; background: #fee2e2; color: var(--danger); width: 18px; height: 18px;
-      border-radius: 50%; font-size: 0.74rem; font-weight: 900; cursor: pointer;
-    }
+    .cat-del-btn { border: none; background: #fee2e2; color: var(--danger); width: 18px; height: 18px; border-radius: 50%; font-size: 0.74rem; font-weight: 900; cursor: pointer; }
 
-    /* Variants */
     .variant-box { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #f8fafc; margin-bottom: 12px; }
     .variant-row { display: flex; gap: 8px; margin-top: 6px; }
     .variant-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -198,7 +181,6 @@
     }
     .size-preset.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
 
-    /* Toggle & Products */
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between; background: #f8fafc;
       border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
@@ -263,20 +245,41 @@
     .mkt-item strong { font-size: 0.88rem; color: var(--blue-dark); display: block; }
     .mkt-item small { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
     .row-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+    /* Settings */
+    .brand-hero {
+      text-align: center; padding: 12px 8px 16px; border-bottom: 2px solid var(--gold-soft); margin-bottom: 14px;
+    }
+    .brand-hero img {
+      width: 112px; height: 112px; object-fit: contain; border-radius: 22px;
+      border: 3px solid var(--gold); background: #fff; padding: 6px; margin-bottom: 8px;
+    }
+    .brand-hero h3 { font-size: 1.15rem; font-weight: 900; color: var(--blue-dark); }
+    .emp-row {
+      display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 8px; align-items: center;
+      margin-bottom: 8px; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px;
+    }
+    .emp-row input { padding: 9px 10px; border-radius: 8px; border: 1.5px solid var(--border); font-size: 0.85rem; width: 100%; }
+    .emp-id-fixed { font-size: 0.82rem; font-weight: 900; color: var(--blue-dark); padding: 0 4px; word-break: break-all; }
+    .add-emp-box {
+      display: none; margin-top: 10px; background: var(--gold-soft); border: 1.5px dashed var(--gold);
+      border-radius: 12px; padding: 10px;
+    }
+    .add-emp-box.show { display: block; }
+    .msg-ok { font-size: 0.8rem; font-weight: 800; color: var(--ok); margin-top: 8px; }
+    .msg-err { font-size: 0.8rem; font-weight: 800; color: var(--danger); margin-top: 8px; }
   </style>
 </head>
 <body>
 
-  <!-- 2-Second Splash Screen -->
+  <!-- Splash -->
   <div id="splash">
-    <div class="splash-logo-wrap">
-      <img src="../logo.png" alt="KS Cart & AJ Digital Hub Logo" onerror="this.src='./logo.png'" />
-    </div>
+    <div class="splash-logo-wrap"><img src="../logo.png" alt="Logo" onerror="this.src='./logo.png'" /></div>
     <h1>KS CART &amp; AJ <span>DIGITAL HUB</span></h1>
     <p>Admin Control Panel</p>
   </div>
 
-  <!-- Login View -->
+  <!-- Login -->
   <div id="loginView">
     <div class="login-card">
       <img class="login-logo" src="../logo.png" alt="Logo" onerror="this.src='./logo.png'" />
@@ -289,7 +292,7 @@
     </div>
   </div>
 
-  <!-- Main Admin Dashboard -->
+  <!-- Dashboard -->
   <div id="appView">
     <header>
       <div class="brand-left">
@@ -299,7 +302,7 @@
       <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
     </header>
 
-    <nav class="tabs-bar" aria-label="Admin Sections">
+    <nav class="tabs-bar">
       <button class="tab-btn active" type="button" data-tab="products">Products</button>
       <button class="tab-btn" type="button" data-tab="orders">Orders</button>
       <button class="tab-btn" type="button" data-tab="marketing">Marketing &amp; Promotions</button>
@@ -307,7 +310,7 @@
     </nav>
 
     <main class="wrap">
-      <!-- 1. PRODUCTS SECTION -->
+      <!-- 1. PRODUCTS -->
       <section id="tab-products" class="panel active">
         <div class="card">
           <h2><span id="formTitle">Add New Product</span><button id="cancelEditBtn" class="btn-sm" type="button" style="display:none;">Cancel Edit</button></h2>
@@ -364,7 +367,7 @@
         </div>
       </section>
 
-      <!-- 2. ORDERS SECTION -->
+      <!-- 2. ORDERS -->
       <section id="tab-orders" class="panel">
         <div class="card">
           <h2><span>Orders Overview</span><button id="addDemoOrderBtn" class="btn-secondary" type="button">+ Test Order</button></h2>
@@ -382,7 +385,7 @@
         </div>
       </section>
 
-      <!-- 3. MARKETING & PROMOTIONS SECTION -->
+      <!-- 3. MARKETING -->
       <section id="tab-marketing" class="panel">
         <div class="card">
           <h2>Marketing &amp; Promotions</h2>
@@ -392,8 +395,6 @@
             <button class="sub-tab-btn" type="button" data-sub="offers">3. Offers &amp; Discounts</button>
             <button class="sub-tab-btn" type="button" data-sub="announcements">4. Announcements</button>
           </div>
-
-          <!-- 1. Banner Management -->
           <div id="sub-banners" class="sub-panel active">
             <div class="field">
               <label>Banner Photos (Auto-Compress + Auto-Slide)</label>
@@ -401,28 +402,19 @@
               <p class="hint">మొదట 1 ఎంటీ బాక్స్ ఉంటుంది. <b>+</b> నొక్కి ఫోటోలు యాడ్ చేయండి. <b>×</b> నొక్కితే వెంటనే రిమూవ్ అవుతుంది.</p>
               <input id="bannerFileInput" type="file" accept="image/*" style="display:none;" />
             </div>
-            <div class="field">
-              <label for="bannerTitle">Banner Title / Tag</label>
-              <input id="bannerTitle" type="text" placeholder="Ex: Mega Festive Sale" />
-            </div>
+            <div class="field"><label for="bannerTitle">Banner Title / Tag</label><input id="bannerTitle" type="text" placeholder="Ex: Mega Festive Sale" /></div>
             <div class="row-actions">
               <button id="saveBannerBtn" class="btn-primary" type="button">Save Banner Slides</button>
               <button id="clearAllBannersBtn" class="btn-sm del" type="button">Clear All</button>
             </div>
-            <div id="bannerSliderPreview" class="banner-slider">
-              <span class="hint">Banner photos యాడ్ చేస్తే ఇక్కడ auto-slide అవుతుంది.</span>
-            </div>
+            <div id="bannerSliderPreview" class="banner-slider"><span class="hint">Banner photos యాడ్ చేస్తే ఇక్కడ auto-slide అవుతుంది.</span></div>
           </div>
-
-          <!-- 2. Promotional Campaigns -->
           <div id="sub-campaigns" class="sub-panel">
             <div class="field"><label for="campName">Campaign Name</label><input id="campName" type="text" placeholder="Ex: Sankranti Combo Drop" /></div>
             <div class="field"><label for="campTag">Badge / Note</label><input id="campTag" type="text" placeholder="Ex: Up to 40% OFF on Electronics" /></div>
             <button id="addCampBtn" class="btn-primary" type="button">Add Campaign</button>
             <div id="campList"></div>
           </div>
-
-          <!-- 3. Offers & Discounts -->
           <div id="sub-offers" class="sub-panel">
             <div class="row-2">
               <div class="field"><label for="offerCode">Coupon Code</label><input id="offerCode" type="text" placeholder="KSCART10" /></div>
@@ -432,10 +424,8 @@
             <button id="addOfferBtn" class="btn-primary" type="button">Save Coupon Offer</button>
             <div id="offerList"></div>
           </div>
-
-          <!-- 4. Announcements -->
           <div id="sub-announcements" class="sub-panel">
-            <div class="field"><label for="annText">Top Announcement Message</label><input id="annText" type="text" placeholder="Ex: Free Delivery above ₹999 • COD & UPI Verified" /></div>
+            <div class="field"><label for="annText">Top Announcement Message</label><input id="annText" type="text" placeholder="Ex: Free Delivery above ₹999" /></div>
             <button id="addAnnBtn" class="btn-primary" type="button">Add Announcement</button>
             <div id="annList"></div>
           </div>
@@ -445,26 +435,71 @@
       <!-- 4. SETTINGS -->
       <section id="tab-settings" class="panel">
         <div class="card">
-          <h2>Payment &amp; Store Settings</h2>
-          <div class="field"><label for="upiIdInput">Merchant UPI ID (for Online UPI Deep Link)</label><input id="upiIdInput" type="text" placeholder="Ex: kscart@okicici" /></div>
-          <button id="saveSettingsBtn" class="btn-primary" type="button">Save Settings</button>
-          <p class="hint" id="settingsMsg"></p>
+          <div class="brand-hero">
+            <img src="../logo.png" alt="KS Cart & AJ Digital Hub Logo" onerror="this.src='./logo.png'" />
+            <h3>KS Cart &amp; AJ Digital Hub</h3>
+          </div>
+
+          <div class="field">
+            <label for="upiIdInput">1. UPI ID (Online Payments Receiver)</label>
+            <input id="upiIdInput" type="text" placeholder="" />
+            <button id="saveUpiBtn" class="btn-secondary" type="button" style="margin-top:8px;">Save UPI ID</button>
+            <div id="upiMsg" class="msg-ok"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Change Login Details</h2>
+          <div class="field"><label for="newAdminUser">New Username</label><input id="newAdminUser" type="text" placeholder="Enter new username" /></div>
+          <div class="field"><label for="newAdminPass">New Password</label><input id="newAdminPass" type="password" placeholder="Enter new password" /></div>
+          <div class="field"><label for="confirmAdminPass">Confirm New Password</label><input id="confirmAdminPass" type="password" placeholder="Re-enter new password" /></div>
+          <button id="saveCredsBtn" class="btn-primary" type="button">Change Login Details</button>
+          <div id="credsMsg"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>3. Employee IDs &amp; Names</span>
+            <button id="toggleAddEmpBtn" class="btn-secondary" type="button">+ Add</button>
+          </h2>
+          <div id="empList"></div>
+
+          <div id="addEmpBox" class="add-emp-box">
+            <div class="field"><label for="newEmpId">New Employee ID</label><input id="newEmpId" type="text" placeholder="Ex: KSC-SA-2026-009" /></div>
+            <div class="field"><label for="newEmpName">Employee Name</label><input id="newEmpName" type="text" placeholder="Enter employee name" /></div>
+            <button id="saveNewEmpBtn" class="btn-primary" type="button">Save New Employee</button>
+          </div>
+
+          <button id="saveEmpNamesBtn" class="btn-primary" type="button" style="margin-top:10px;">Save All Employee Names</button>
+          <div id="empMsg" class="msg-ok"></div>
         </div>
       </section>
     </main>
   </div>
 
   <script>
-    // ---------- AUTH & SPLASH ----------
-    const DEFAULT_USER = 'admin', DEFAULT_PASS = 'admin@123', SESSION_KEY = 'kscart_admin_logged_in', UPI_KEY = 'kscart_upi_id';
-    const splash = document.getElementById('splash'), loginView = document.getElementById('loginView'), appView = document.getElementById('appView'), loginErr = document.getElementById('loginErr');
+    // ---------- AUTH & CREDENTIALS ----------
+    const DEFAULT_CREDS = { user: 'admin', pass: 'admin@123' };
+    const CREDS_KEY = 'kscart_admin_creds';
+    const SESSION_KEY = 'kscart_admin_logged_in';
+    const UPI_KEY = 'kscart_upi_id';
+    const EMP_KEY = 'kscart_employees';
+
+    function getCreds() {
+      return JSON.parse(localStorage.getItem(CREDS_KEY) || 'null') || { ...DEFAULT_CREDS };
+    }
+
+    const splash = document.getElementById('splash'), loginView = document.getElementById('loginView'), appView = document.getElementById('appView');
+    const loginErr = document.getElementById('loginErr');
     function showInitialView() {
       if (localStorage.getItem(SESSION_KEY) === 'yes') { loginView.style.display = 'none'; appView.style.display = 'block'; }
       else { appView.style.display = 'none'; loginView.style.display = 'flex'; }
     }
     setTimeout(() => { splash.classList.add('hide'); showInitialView(); }, 2000);
+
     document.getElementById('loginBtn').addEventListener('click', () => {
-      if (document.getElementById('username').value.trim() === DEFAULT_USER && document.getElementById('password').value === DEFAULT_PASS) {
+      const creds = getCreds();
+      if (document.getElementById('username').value.trim() === creds.user && document.getElementById('password').value === creds.pass) {
         localStorage.setItem(SESSION_KEY, 'yes'); loginErr.style.display = 'none'; showInitialView();
       } else { loginErr.style.display = 'block'; }
     });
@@ -477,12 +512,73 @@
       btn.classList.add('active'); document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     }));
 
-    // Settings UPI
+    // ---------- SETTINGS: UPI, CREDS, EMPLOYEES ----------
     const upiIdInput = document.getElementById('upiIdInput');
-    upiIdInput.value = localStorage.getItem(UPI_KEY) || 'kscart@upi';
-    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-      localStorage.setItem(UPI_KEY, upiIdInput.value.trim() || 'kscart@upi');
-      document.getElementById('settingsMsg').textContent = 'UPI ID సేవ్ అయింది!'; renderOrders();
+    upiIdInput.value = localStorage.getItem(UPI_KEY) || '';
+    document.getElementById('saveUpiBtn').addEventListener('click', () => {
+      localStorage.setItem(UPI_KEY, upiIdInput.value.trim());
+      document.getElementById('upiMsg').textContent = 'UPI ID సేవ్ అయింది!';
+      renderOrders();
+    });
+
+    document.getElementById('saveCredsBtn').addEventListener('click', () => {
+      const u = document.getElementById('newAdminUser').value.trim();
+      const p = document.getElementById('newAdminPass').value;
+      const c = document.getElementById('confirmAdminPass').value;
+      const msg = document.getElementById('credsMsg');
+      if (!u || !p) { msg.className = 'msg-err'; msg.textContent = 'Username మరియు Password రెండూ ఇవ్వండి.'; return; }
+      if (p !== c) { msg.className = 'msg-err'; msg.textContent = 'Passwords match అవ్వలేదు.'; return; }
+      localStorage.setItem(CREDS_KEY, JSON.stringify({ user: u, pass: p }));
+      document.getElementById('newAdminUser').value = ''; document.getElementById('newAdminPass').value = ''; document.getElementById('confirmAdminPass').value = '';
+      msg.className = 'msg-ok'; msg.textContent = 'Login details మారాయి! Next login నుంచి కొత్తవే వాడండి.';
+    });
+
+    function defaultEmployees() {
+      return Array.from({ length: 8 }, (_, i) => ({
+        id: `KSC-SA-2026-${String(i + 1).padStart(3, '0')}`,
+        name: ''
+      }));
+    }
+    function loadEmployees() {
+      const saved = JSON.parse(localStorage.getItem(EMP_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length) return saved;
+      const d = defaultEmployees();
+      localStorage.setItem(EMP_KEY, JSON.stringify(d));
+      return d;
+    }
+    let employees = loadEmployees();
+    const empListEl = document.getElementById('empList');
+
+    function renderEmployees() {
+      empListEl.innerHTML = '';
+      employees.forEach((emp, idx) => {
+        const row = document.createElement('div');
+        row.className = 'emp-row';
+        row.innerHTML = `<div class="emp-id-fixed">${emp.id}</div>`;
+        const nameInp = document.createElement('input');
+        nameInp.type = 'text'; nameInp.placeholder = 'Employee Name'; nameInp.value = emp.name || '';
+        nameInp.addEventListener('input', () => { employees[idx].name = nameInp.value; });
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button'; delBtn.className = 'btn-sm del'; delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', () => {
+          if (!confirm(`${emp.id} డిలీట్ చేయాలా?`)) return;
+          employees.splice(idx, 1); localStorage.setItem(EMP_KEY, JSON.stringify(employees)); renderEmployees();
+        });
+        row.appendChild(nameInp); row.appendChild(delBtn); empListEl.appendChild(row);
+      });
+    }
+    document.getElementById('toggleAddEmpBtn').addEventListener('click', () => { document.getElementById('addEmpBox').classList.toggle('show'); });
+    document.getElementById('saveNewEmpBtn').addEventListener('click', () => {
+      const id = document.getElementById('newEmpId').value.trim(), name = document.getElementById('newEmpName').value.trim();
+      if (!id) { alert('Employee ID ఎంటర్ చేయండి.'); return; }
+      employees.push({ id, name }); localStorage.setItem(EMP_KEY, JSON.stringify(employees));
+      document.getElementById('newEmpId').value = ''; document.getElementById('newEmpName').value = '';
+      document.getElementById('addEmpBox').classList.remove('show'); renderEmployees();
+      document.getElementById('empMsg').textContent = 'కొత్త Employee ID యాడ్ అయింది!';
+    });
+    document.getElementById('saveEmpNamesBtn').addEventListener('click', () => {
+      localStorage.setItem(EMP_KEY, JSON.stringify(employees));
+      document.getElementById('empMsg').textContent = 'అన్ని Employee Names సేవ్ అయ్యాయి!';
     });
 
     // ---------- 3D SVG CATEGORY BADGE ----------
@@ -514,7 +610,6 @@
     let photoSlots = [null], activeSlotIndex = null, activeFilter = 'All', orderFilter = 'All', editingId = null;
     let selectedColors = [], selectedSizes = [];
 
-    // ---------- AUTO-COMPRESS ----------
     function compressImage(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -524,8 +619,7 @@
             const c = document.createElement('canvas');
             let w = img.width, h = img.height;
             if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            c.width = w; c.height = h;
-            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(c.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject; img.src = e.target.result;
@@ -676,7 +770,9 @@
       document.getElementById('statDelivered').textContent = orders.filter(o => o.status === 'Delivered').length;
     }
     function buildUpiUrl(o) {
-      return `upi://pay?pa=${encodeURIComponent(localStorage.getItem(UPI_KEY)||'kscart@upi')}&pn=${encodeURIComponent('KS Cart & AJ Digital Hub')}&am=${encodeURIComponent(Number(o.total)||0)}&cu=INR&tn=${encodeURIComponent(o.id)}`;
+      const upi = localStorage.getItem(UPI_KEY) || '';
+      if (!upi) return '#tab-settings';
+      return `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent('KS Cart & AJ Digital Hub')}&am=${encodeURIComponent(Number(o.total)||0)}&cu=INR&tn=${encodeURIComponent(o.id)}`;
     }
     function renderOrders() {
       renderOrderStats(); orderFilterBar.innerHTML = '';
@@ -709,7 +805,7 @@
       saveOrders(orders); renderOrders();
     });
 
-    // ---------- MARKETING (Fixed Banner Delete Sync) ----------
+    // ---------- MARKETING ----------
     document.querySelectorAll('.sub-tab-btn').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
@@ -721,13 +817,7 @@
     const bannerPhotosGrid = document.getElementById('bannerPhotosGrid'), bannerFileInput = document.getElementById('bannerFileInput'), bannerTitleInput = document.getElementById('bannerTitle');
     bannerTitleInput.value = marketing.bannerTitle || '';
 
-    function syncBannersFromSlots() {
-      marketing.bannerPhotos = bannerSlots.filter(Boolean);
-      saveMarketing(marketing);
-      slideIdx = 0;
-      renderBannerSlider();
-    }
-
+    function syncBannersFromSlots() { marketing.bannerPhotos = bannerSlots.filter(Boolean); saveMarketing(marketing); slideIdx = 0; renderBannerSlider(); }
     function renderBannerSlots() {
       bannerPhotosGrid.innerHTML = '';
       bannerSlots.forEach((src, idx) => {
@@ -735,13 +825,7 @@
         if (src) {
           box.innerHTML = `<img src="${src}" alt="Banner ${idx+1}" />`;
           const del = document.createElement('button'); del.type = 'button'; del.className = 'remove-img'; del.textContent = '×';
-          del.addEventListener('click', ev => {
-            ev.stopPropagation();
-            if (bannerSlots.length === 1) bannerSlots[0] = null;
-            else bannerSlots.splice(idx, 1);
-            renderBannerSlots();
-            syncBannersFromSlots();
-          });
+          del.addEventListener('click', ev => { ev.stopPropagation(); if (bannerSlots.length===1) bannerSlots[0]=null; else bannerSlots.splice(idx,1); renderBannerSlots(); syncBannersFromSlots(); });
           box.appendChild(del);
         } else box.innerHTML = `<span>Banner ${idx+1}<br/>Tap</span>`;
         box.addEventListener('click', () => { activeBannerIdx = idx; bannerFileInput.value = ''; bannerFileInput.click(); });
@@ -753,9 +837,7 @@
     }
     bannerFileInput.addEventListener('change', async () => {
       const f = bannerFileInput.files?.[0]; if (!f || activeBannerIdx === null) return;
-      bannerSlots[activeBannerIdx] = await compressImage(f, 960, 0.72);
-      renderBannerSlots();
-      syncBannersFromSlots();
+      bannerSlots[activeBannerIdx] = await compressImage(f, 960, 0.72); renderBannerSlots(); syncBannersFromSlots();
     });
 
     const bannerSliderPreview = document.getElementById('bannerSliderPreview');
@@ -765,30 +847,17 @@
       slideIdx = slideIdx % imgs.length;
       bannerSliderPreview.innerHTML = `<img src="${imgs[slideIdx]}" alt="Slide" /><div class="banner-caption"><span>${marketing.bannerTitle || 'KS Cart Promo'}</span><span>${slideIdx+1}/${imgs.length}</span></div>`;
     }
-    setInterval(() => {
-      const imgs = marketing.bannerPhotos || [];
-      if (imgs.length > 1) { slideIdx = (slideIdx + 1) % imgs.length; renderBannerSlider(); }
-    }, 2800);
+    setInterval(() => { const imgs = marketing.bannerPhotos || []; if (imgs.length > 1) { slideIdx = (slideIdx + 1) % imgs.length; renderBannerSlider(); } }, 2800);
 
-    document.getElementById('saveBannerBtn').addEventListener('click', () => {
-      marketing.bannerTitle = bannerTitleInput.value.trim();
-      syncBannersFromSlots();
-      alert('Banner slides సేవ్ అయ్యాయి!');
-    });
-
+    document.getElementById('saveBannerBtn').addEventListener('click', () => { marketing.bannerTitle = bannerTitleInput.value.trim(); syncBannersFromSlots(); alert('Banner slides సేవ్ అయ్యాయి!'); });
     document.getElementById('clearAllBannersBtn').addEventListener('click', () => {
       if (!confirm('అన్ని Banner ఫోటోలను డిలీట్ చేయాలా?')) return;
-      bannerSlots = [null];
-      marketing.bannerPhotos = [];
-      saveMarketing(marketing);
-      slideIdx = 0;
-      renderBannerSlots();
-      renderBannerSlider();
+      bannerSlots = [null]; marketing.bannerPhotos = []; saveMarketing(marketing); slideIdx = 0; renderBannerSlots(); renderBannerSlider();
     });
 
     function renderMarketingLists() {
       const campList = document.getElementById('campList');
-      campList.innerHTML = (marketing.campaigns||[]).map((c,i) => `<div class="mkt-item"><div><strong>${c.name}</strong><small>${c.tag||''} • ${c.active?'Active':'Paused'}</small></div><button class="btn-sm del" type="button" data-del-camp="${i}">Delete</button></div>`).join('');
+      campList.innerHTML = (marketing.campaigns||[]).map((c,i) => `<div class="mkt-item"><div><strong>${c.name}</strong><small>${c.tag||''}</small></div><button class="btn-sm del" type="button" data-del-camp="${i}">Delete</button></div>`).join('');
       campList.querySelectorAll('[data-del-camp]').forEach(b => b.addEventListener('click', () => { marketing.campaigns.splice(+b.dataset.delCamp,1); saveMarketing(marketing); renderMarketingLists(); }));
 
       const offerList = document.getElementById('offerList');
@@ -803,24 +872,21 @@
     document.getElementById('addCampBtn').addEventListener('click', () => {
       const name = document.getElementById('campName').value.trim(); if (!name) return;
       marketing.campaigns.unshift({ name, tag: document.getElementById('campTag').value.trim(), active: true });
-      document.getElementById('campName').value = ''; document.getElementById('campTag').value = '';
-      saveMarketing(marketing); renderMarketingLists();
+      document.getElementById('campName').value = ''; document.getElementById('campTag').value = ''; saveMarketing(marketing); renderMarketingLists();
     });
     document.getElementById('addOfferBtn').addEventListener('click', () => {
       const code = document.getElementById('offerCode').value.trim().toUpperCase(), val = parseInt(document.getElementById('offerVal').value||'0',10);
       if (!code || !val) return;
       marketing.offers.unshift({ code, val, min: parseInt(document.getElementById('offerMin').value||'0',10) });
-      document.getElementById('offerCode').value = ''; document.getElementById('offerVal').value = ''; document.getElementById('offerMin').value = '';
-      saveMarketing(marketing); renderMarketingLists();
+      document.getElementById('offerCode').value = ''; document.getElementById('offerVal').value = ''; document.getElementById('offerMin').value = ''; saveMarketing(marketing); renderMarketingLists();
     });
     document.getElementById('addAnnBtn').addEventListener('click', () => {
       const txt = document.getElementById('annText').value.trim(); if (!txt) return;
-      marketing.announcements.unshift(txt); document.getElementById('annText').value = '';
-      saveMarketing(marketing); renderMarketingLists();
+      marketing.announcements.unshift(txt); document.getElementById('annText').value = ''; saveMarketing(marketing); renderMarketingLists();
     });
 
     // ---------- INIT ----------
-    renderPhotoSlots(); renderCategories(); renderVariantsUI(); renderProducts(); renderOrders(); renderBannerSlots(); renderBannerSlider(); renderMarketingLists();
+    renderPhotoSlots(); renderCategories(); renderVariantsUI(); renderProducts(); renderOrders(); renderBannerSlots(); renderBannerSlider(); renderMarketingLists(); renderEmployees();
   </script>
 </body>
 </html>
