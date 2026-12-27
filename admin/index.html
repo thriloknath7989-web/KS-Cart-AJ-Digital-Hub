@@ -121,9 +121,7 @@
     .card p.hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
     /* Sub-tabs inside Marketing */
-    .sub-tabs {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
-    }
+    .sub-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 600px) { .sub-tabs { grid-template-columns: repeat(4, 1fr); } }
     .sub-tab-btn {
       border: 1.5px solid var(--border); background: #f8fafc; color: var(--blue-dark);
@@ -156,8 +154,8 @@
     .photo-slot.has-img { border: 2px solid var(--blue); }
     .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
     .photo-slot .remove-img {
-      position: absolute; top: 3px; right: 3px; background: rgba(220,38,38,0.92); color: #fff;
-      border: none; width: 20px; height: 20px; border-radius: 50%; font-size: 0.75rem; font-weight: 900; cursor: pointer;
+      position: absolute; top: 3px; right: 3px; background: rgba(220,38,38,0.95); color: #fff;
+      border: none; width: 22px; height: 22px; border-radius: 50%; font-size: 0.82rem; font-weight: 900; cursor: pointer; z-index: 5;
     }
     .photo-add-slot {
       width: 86px; height: 86px; border: 2px solid var(--gold); border-radius: 12px;
@@ -264,6 +262,7 @@
     }
     .mkt-item strong { font-size: 0.88rem; color: var(--blue-dark); display: block; }
     .mkt-item small { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .row-actions { display: flex; gap: 8px; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -383,7 +382,7 @@
         </div>
       </section>
 
-      <!-- 3. MARKETING & PROMOTIONS SECTION (4 Sub-Sections, No Push) -->
+      <!-- 3. MARKETING & PROMOTIONS SECTION -->
       <section id="tab-marketing" class="panel">
         <div class="card">
           <h2>Marketing &amp; Promotions</h2>
@@ -399,14 +398,17 @@
             <div class="field">
               <label>Banner Photos (Auto-Compress + Auto-Slide)</label>
               <div id="bannerPhotosGrid" class="photos-grid"></div>
-              <p class="hint">మొదట 1 ఎంటీ బాక్స్ ఉంటుంది. <b>+</b> నొక్కి ఎన్ని ఫోటోలైనా యాడ్ చేయండి.</p>
+              <p class="hint">మొదట 1 ఎంటీ బాక్స్ ఉంటుంది. <b>+</b> నొక్కి ఫోటోలు యాడ్ చేయండి. <b>×</b> నొక్కితే వెంటనే రిమూవ్ అవుతుంది.</p>
               <input id="bannerFileInput" type="file" accept="image/*" style="display:none;" />
             </div>
             <div class="field">
               <label for="bannerTitle">Banner Title / Tag</label>
               <input id="bannerTitle" type="text" placeholder="Ex: Mega Festive Sale" />
             </div>
-            <button id="saveBannerBtn" class="btn-primary" type="button">Save Banner Slides</button>
+            <div class="row-actions">
+              <button id="saveBannerBtn" class="btn-primary" type="button">Save Banner Slides</button>
+              <button id="clearAllBannersBtn" class="btn-sm del" type="button">Clear All</button>
+            </div>
             <div id="bannerSliderPreview" class="banner-slider">
               <span class="hint">Banner photos యాడ్ చేస్తే ఇక్కడ auto-slide అవుతుంది.</span>
             </div>
@@ -522,7 +524,8 @@
             const c = document.createElement('canvas');
             let w = img.width, h = img.height;
             if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(c.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject; img.src = e.target.result;
@@ -706,7 +709,7 @@
       saveOrders(orders); renderOrders();
     });
 
-    // ---------- MARKETING (Banners + Campaigns + Offers + Announcements) ----------
+    // ---------- MARKETING (Fixed Banner Delete Sync) ----------
     document.querySelectorAll('.sub-tab-btn').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
@@ -718,6 +721,13 @@
     const bannerPhotosGrid = document.getElementById('bannerPhotosGrid'), bannerFileInput = document.getElementById('bannerFileInput'), bannerTitleInput = document.getElementById('bannerTitle');
     bannerTitleInput.value = marketing.bannerTitle || '';
 
+    function syncBannersFromSlots() {
+      marketing.bannerPhotos = bannerSlots.filter(Boolean);
+      saveMarketing(marketing);
+      slideIdx = 0;
+      renderBannerSlider();
+    }
+
     function renderBannerSlots() {
       bannerPhotosGrid.innerHTML = '';
       bannerSlots.forEach((src, idx) => {
@@ -725,7 +735,13 @@
         if (src) {
           box.innerHTML = `<img src="${src}" alt="Banner ${idx+1}" />`;
           const del = document.createElement('button'); del.type = 'button'; del.className = 'remove-img'; del.textContent = '×';
-          del.addEventListener('click', ev => { ev.stopPropagation(); if (bannerSlots.length===1) bannerSlots[0]=null; else bannerSlots.splice(idx,1); renderBannerSlots(); renderBannerSlider(); });
+          del.addEventListener('click', ev => {
+            ev.stopPropagation();
+            if (bannerSlots.length === 1) bannerSlots[0] = null;
+            else bannerSlots.splice(idx, 1);
+            renderBannerSlots();
+            syncBannersFromSlots();
+          });
           box.appendChild(del);
         } else box.innerHTML = `<span>Banner ${idx+1}<br/>Tap</span>`;
         box.addEventListener('click', () => { activeBannerIdx = idx; bannerFileInput.value = ''; bannerFileInput.click(); });
@@ -737,12 +753,14 @@
     }
     bannerFileInput.addEventListener('change', async () => {
       const f = bannerFileInput.files?.[0]; if (!f || activeBannerIdx === null) return;
-      bannerSlots[activeBannerIdx] = await compressImage(f, 960, 0.72); renderBannerSlots(); renderBannerSlider();
+      bannerSlots[activeBannerIdx] = await compressImage(f, 960, 0.72);
+      renderBannerSlots();
+      syncBannersFromSlots();
     });
 
     const bannerSliderPreview = document.getElementById('bannerSliderPreview');
     function renderBannerSlider() {
-      const imgs = (marketing.bannerPhotos?.length ? marketing.bannerPhotos : bannerSlots.filter(Boolean));
+      const imgs = marketing.bannerPhotos || [];
       if (!imgs.length) { bannerSliderPreview.innerHTML = `<span class="hint">Banner photos యాడ్ చేస్తే ఇక్కడ auto-slide అవుతుంది.</span>`; return; }
       slideIdx = slideIdx % imgs.length;
       bannerSliderPreview.innerHTML = `<img src="${imgs[slideIdx]}" alt="Slide" /><div class="banner-caption"><span>${marketing.bannerTitle || 'KS Cart Promo'}</span><span>${slideIdx+1}/${imgs.length}</span></div>`;
@@ -753,9 +771,19 @@
     }, 2800);
 
     document.getElementById('saveBannerBtn').addEventListener('click', () => {
-      marketing.bannerPhotos = bannerSlots.filter(Boolean);
       marketing.bannerTitle = bannerTitleInput.value.trim();
-      saveMarketing(marketing); slideIdx = 0; renderBannerSlider(); alert('Banner slides సేవ్ అయ్యాయి!');
+      syncBannersFromSlots();
+      alert('Banner slides సేవ్ అయ్యాయి!');
+    });
+
+    document.getElementById('clearAllBannersBtn').addEventListener('click', () => {
+      if (!confirm('అన్ని Banner ఫోటోలను డిలీట్ చేయాలా?')) return;
+      bannerSlots = [null];
+      marketing.bannerPhotos = [];
+      saveMarketing(marketing);
+      slideIdx = 0;
+      renderBannerSlots();
+      renderBannerSlider();
     });
 
     function renderMarketingLists() {
