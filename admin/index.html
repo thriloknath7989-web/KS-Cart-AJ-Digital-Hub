@@ -128,6 +128,7 @@
       font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
     .login-err {
       color: var(--danger);
@@ -229,122 +230,85 @@
     .card p.hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
     /* Multiple Photo Grid */
-    .photos-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
-    }
+    .photos-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
     .photo-slot {
-      width: 86px;
-      height: 86px;
-      border: 2px dashed #94a3b8;
-      border-radius: 12px;
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-align: center;
-      padding: 4px;
+      width: 86px; height: 86px; border: 2px dashed #94a3b8; border-radius: 12px;
+      background: #f8fafc; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; cursor: pointer; position: relative; overflow: hidden;
+      font-size: 0.72rem; font-weight: 700; color: var(--muted); text-align: center; padding: 4px;
     }
     .photo-slot.has-img { border: 2px solid var(--blue); padding: 0; }
     .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
     .photo-slot .remove-img {
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      background: rgba(220,38,38,0.92);
-      color: #fff;
-      border: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      font-size: 0.75rem;
-      font-weight: 900;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+      position: absolute; top: 3px; right: 3px; background: rgba(220,38,38,0.92); color: #fff;
+      border: none; width: 20px; height: 20px; border-radius: 50%; font-size: 0.75rem;
+      font-weight: 900; line-height: 1; cursor: pointer; display: grid; place-items: center;
     }
     .photo-add-slot {
-      width: 86px;
-      height: 86px;
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      background: var(--gold-soft);
-      color: var(--blue-dark);
-      font-size: 1.8rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 86px; height: 86px; border: 2px solid var(--gold); border-radius: 12px;
+      background: var(--gold-soft); color: var(--blue-dark); font-size: 1.8rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    /* Category Row + Add Category Box */
+    /* Category Row + Add/Remove Box */
     .cat-row { display: flex; gap: 8px; align-items: center; }
     .cat-row select { flex: 1; }
     .cat-add-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1.5px solid var(--gold);
-      background: var(--gold-soft);
-      color: var(--blue-dark);
-      font-size: 1.4rem;
-      font-weight: 900;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--gold);
+      background: var(--gold-soft); color: var(--blue-dark); font-size: 1.4rem; font-weight: 900;
+      cursor: pointer; flex-shrink: 0;
     }
     .new-cat-box {
-      display: none;
-      margin-top: 8px;
-      background: #f8fafc;
-      border: 1.5px dashed var(--gold);
-      border-radius: 12px;
-      padding: 10px;
+      display: none; margin-top: 8px; background: #f8fafc;
+      border: 1.5px dashed var(--gold); border-radius: 12px; padding: 10px;
     }
     .new-cat-box.show { display: block; }
     .new-cat-row { display: flex; gap: 8px; }
-    .cat-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .cat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px 4px 4px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--blue-dark);
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; background: #fff;
+      border: 1.5px solid var(--border); border-radius: 999px; padding: 4px 8px 4px 4px;
+      font-size: 0.78rem; font-weight: 800; color: var(--blue-dark); cursor: pointer;
     }
     .cat-chip.active { border-color: var(--blue); background: #eff6ff; }
-    .cat-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+    .cat-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+    .cat-del-btn {
+      border: none; background: #fee2e2; color: var(--danger); width: 18px; height: 18px;
+      border-radius: 50%; font-size: 0.74rem; font-weight: 900; cursor: pointer;
+      display: inline-grid; place-items: center; line-height: 1;
+    }
+
+    /* Variants (Colors & Sizes) */
+    .variant-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .variant-row { display: flex; gap: 8px; margin-top: 6px; }
+    .variant-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .var-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eff6ff; color: var(--blue-dark); border: 1px solid #bfdbfe;
+      border-radius: 999px; padding: 4px 9px; font-size: 0.76rem; font-weight: 800;
+    }
+    .var-chip button {
+      border: none; background: transparent; color: var(--danger);
+      font-weight: 900; cursor: pointer; font-size: 0.85rem; line-height: 1;
+    }
+    .preset-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .size-preset {
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 8px; padding: 4px 9px; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+    }
+    .size-preset.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
 
     /* In-Stock Toggle */
     .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px;
     }
     .toggle-row span { font-size: 0.86rem; font-weight: 800; color: var(--blue-dark); }
     .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
@@ -363,51 +327,32 @@
     /* Product Cards List */
     .prod-list { display: grid; gap: 10px; margin-top: 12px; }
     .prod-item {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      background: #fff;
-      align-items: start;
+      display: grid; grid-template-columns: 72px 1fr; gap: 12px;
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 10px;
+      background: #fff; align-items: start;
     }
     .prod-thumb {
-      width: 72px;
-      height: 72px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #f1f5f9;
-      border: 1px solid var(--border);
+      width: 72px; height: 72px; border-radius: 10px; object-fit: cover;
+      background: #f1f5f9; border: 1px solid var(--border);
     }
     .prod-info h3 { font-size: 0.94rem; font-weight: 900; color: var(--blue-dark); margin-bottom: 3px; }
     .prod-meta { font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .prod-vars { font-size: 0.74rem; color: var(--blue-dark); font-weight: 700; margin-top: 3px; }
     .prod-price { font-size: 0.9rem; font-weight: 900; color: var(--ok); }
     .prod-mrp { font-size: 0.76rem; color: #94a3b8; text-decoration: line-through; margin-left: 5px; }
     .prod-off { font-size: 0.74rem; color: var(--blue); background: #eff6ff; padding: 2px 6px; border-radius: 6px; margin-left: 5px; font-weight: 800; }
     .prod-actions { display: flex; gap: 8px; margin-top: 8px; }
     .btn-sm {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
+      padding: 5px 10px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: #f8fafc; font-size: 0.76rem; font-weight: 800; cursor: pointer;
     }
     .btn-sm.edit { color: var(--blue); border-color: #bfdbfe; background: #eff6ff; }
     .btn-sm.del { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
 
     .badge {
-      display: inline-block;
-      margin-top: 10px;
-      background: var(--gold-soft);
-      color: var(--blue-dark);
-      border: 1px solid var(--gold);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.75rem;
-      font-weight: 800;
+      display: inline-block; margin-top: 10px; background: var(--gold-soft);
+      color: var(--blue-dark); border: 1px solid var(--gold); border-radius: 999px;
+      padding: 4px 10px; font-size: 0.75rem; font-weight: 800;
     }
   </style>
 </head>
@@ -460,7 +405,7 @@
     </nav>
 
     <main class="wrap">
-      <!-- 1. PRODUCTS SECTION (Step B) -->
+      <!-- 1. PRODUCTS SECTION (Step B + 3 Updates) -->
       <section id="tab-products" class="panel active">
         <div class="card">
           <h2>
@@ -510,20 +455,43 @@
             </div>
             <div id="newCatBox" class="new-cat-box">
               <div class="new-cat-row">
-                <input id="newCatName" type="text" placeholder="New Category Name (Ex: Watches)" />
+                <input id="newCatName" type="text" placeholder="New Category Name (Ex: Toys & Games)" />
                 <button id="saveNewCatBtn" class="btn-secondary" type="button">Add 3D</button>
               </div>
               <p class="hint">కొత్త కేటగిరీ పేరు ఇస్తే 3D SVG బ్యాడ్జ్ ఆటోమేటిక్‌గా జనరేట్ అవుతుంది.</p>
             </div>
+            <div id="catManageChips" class="cat-chips"></div>
+          </div>
+
+          <!-- Variants: Colors & Sizes -->
+          <div class="variant-box">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="colorInput">8. Color Variants</label>
+              <div class="variant-row">
+                <input id="colorInput" type="text" placeholder="Ex: Royal Blue, Gold, Black" />
+                <button id="addColorBtn" class="btn-secondary" type="button">Add Color</button>
+              </div>
+              <div id="colorChips" class="variant-chips"></div>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label for="sizeInput">9. Size Variants</label>
+              <div class="preset-sizes" id="presetSizes"></div>
+              <div class="variant-row">
+                <input id="sizeInput" type="text" placeholder="Custom size (Ex: 42, 128GB, Free Size)" />
+                <button id="addSizeBtn" class="btn-secondary" type="button">Add Size</button>
+              </div>
+              <div id="sizeChips" class="variant-chips"></div>
+            </div>
           </div>
 
           <div class="field">
-            <label for="prodDesc">8. Description / Usage</label>
+            <label for="prodDesc">10. Description / Usage</label>
             <textarea id="prodDesc" placeholder="ప్రొడక్ట్ వివరాలు, సైజ్, యూసేజ్ ఇక్కడ రాయండి..."></textarea>
           </div>
 
           <div class="toggle-row">
-            <span>9. In Stock (Available)</span>
+            <span>11. In Stock (Available)</span>
             <label class="switch">
               <input id="prodInStock" type="checkbox" checked />
               <span class="slider"></span>
@@ -627,7 +595,7 @@
       });
     });
 
-    // ---------- 3D SVG CATEGORY BADGE GENERATOR (No API needed) ----------
+    // ---------- 3D SVG CATEGORY BADGE GENERATOR ----------
     const PALETTE = [
       ['#2563eb', '#1e3a8a', '#93c5fd'],
       ['#d97706', '#92400e', '#fde68a'],
@@ -680,25 +648,19 @@
       return defaults;
     }
 
-    function saveCategories(list) {
-      localStorage.setItem(CATS_KEY, JSON.stringify(list));
-    }
-
-    function loadProducts() {
-      return JSON.parse(localStorage.getItem(PRODS_KEY) || '[]');
-    }
-
-    function saveProducts(list) {
-      localStorage.setItem(PRODS_KEY, JSON.stringify(list));
-    }
+    function saveCategories(list) { localStorage.setItem(CATS_KEY, JSON.stringify(list)); }
+    function loadProducts() { return JSON.parse(localStorage.getItem(PRODS_KEY) || '[]'); }
+    function saveProducts(list) { localStorage.setItem(PRODS_KEY, JSON.stringify(list)); }
 
     // ---------- STATE ----------
     let categories = loadCategories();
     let products = loadProducts();
-    let photoSlots = [null]; // Start with 1 empty slot
+    let photoSlots = [null];
     let activeSlotIndex = null;
     let activeFilter = 'All';
     let editingId = null;
+    let selectedColors = [];
+    let selectedSizes = [];
 
     // ---------- PHOTO AUTO-COMPRESS ----------
     function compressImage(file, maxWidth = 800, quality = 0.72) {
@@ -708,16 +670,10 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject;
@@ -739,16 +695,11 @@
         if (src) {
           box.innerHTML = `<img src="${src}" alt="Photo ${idx + 1}" />`;
           const del = document.createElement('button');
-          del.type = 'button';
-          del.className = 'remove-img';
-          del.textContent = '×';
+          del.type = 'button'; del.className = 'remove-img'; del.textContent = '×';
           del.addEventListener('click', ev => {
             ev.stopPropagation();
-            if (photoSlots.length === 1) {
-              photoSlots[0] = null;
-            } else {
-              photoSlots.splice(idx, 1);
-            }
+            if (photoSlots.length === 1) photoSlots[0] = null;
+            else photoSlots.splice(idx, 1);
             renderPhotoSlots();
           });
           box.appendChild(del);
@@ -764,14 +715,8 @@
       });
 
       const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'photo-add-slot';
-      addBtn.textContent = '+';
-      addBtn.title = 'Add another photo';
-      addBtn.addEventListener('click', () => {
-        photoSlots.push(null);
-        renderPhotoSlots();
-      });
+      addBtn.type = 'button'; addBtn.className = 'photo-add-slot'; addBtn.textContent = '+';
+      addBtn.addEventListener('click', () => { photoSlots.push(null); renderPhotoSlots(); });
       photosGrid.appendChild(addBtn);
     }
 
@@ -779,32 +724,62 @@
       const file = hiddenFileInput.files && hiddenFileInput.files[0];
       if (!file || activeSlotIndex === null) return;
       try {
-        const compressed = await compressImage(file, 800, 0.72);
-        photoSlots[activeSlotIndex] = compressed;
+        photoSlots[activeSlotIndex] = await compressImage(file, 800, 0.72);
         renderPhotoSlots();
-      } catch (err) {
+      } catch {
         alert('ఫోటో లోడ్ అవ్వలేదు, మళ్ళీ ట్రై చేయండి.');
       }
     });
 
-    // ---------- CATEGORY DROPDOWN & 3D ADD ----------
+    // ---------- CATEGORY DROPDOWN, ADD 3D & REMOVE ----------
     const prodCategory = document.getElementById('prodCategory');
     const toggleAddCatBtn = document.getElementById('toggleAddCatBtn');
     const newCatBox = document.getElementById('newCatBox');
     const newCatName = document.getElementById('newCatName');
     const saveNewCatBtn = document.getElementById('saveNewCatBtn');
+    const catManageChips = document.getElementById('catManageChips');
     const catFilterBar = document.getElementById('catFilterBar');
+
+    function removeCategory(name) {
+      if (categories.length <= 1) {
+        alert('కనీసం 1 కేటగిరీ ఉండాలి.');
+        return;
+      }
+      if (!confirm(`"${name}" కేటగిరీని రిమూవ్ చేయాలా?`)) return;
+      categories = categories.filter(c => c.name !== name);
+      saveCategories(categories);
+      if (activeFilter === name) activeFilter = 'All';
+      renderCategories();
+      renderProducts();
+    }
 
     function renderCategories() {
       const currentVal = prodCategory.value;
       prodCategory.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
       if (categories.some(c => c.name === currentVal)) prodCategory.value = currentVal;
 
+      // Manage chips (with remove × button)
+      catManageChips.innerHTML = '';
+      categories.forEach(cat => {
+        const chip = document.createElement('div');
+        chip.className = 'cat-chip';
+        chip.innerHTML = `<img src="${cat.img}" alt="${cat.name}" /><span>${cat.name}</span>`;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'cat-del-btn';
+        del.title = 'Remove category';
+        del.textContent = '×';
+        del.addEventListener('click', () => removeCategory(cat.name));
+        chip.appendChild(del);
+        catManageChips.appendChild(chip);
+      });
+
+      // Filter chips
       catFilterBar.innerHTML = '';
       const allChip = document.createElement('button');
       allChip.type = 'button';
       allChip.className = 'cat-chip' + (activeFilter === 'All' ? ' active' : '');
-      allChip.innerHTML = `<span>&nbsp;All (${products.length})</span>`;
+      allChip.innerHTML = `<span>All (${products.length})</span>`;
       allChip.addEventListener('click', () => { activeFilter = 'All'; renderCategories(); renderProducts(); });
       catFilterBar.appendChild(allChip);
 
@@ -835,6 +810,81 @@
       prodCategory.value = name;
       newCatName.value = '';
       newCatBox.classList.remove('show');
+    });
+
+    // ---------- COLOR & SIZE VARIANTS ----------
+    const colorInput = document.getElementById('colorInput');
+    const addColorBtn = document.getElementById('addColorBtn');
+    const colorChips = document.getElementById('colorChips');
+
+    const sizeInput = document.getElementById('sizeInput');
+    const addSizeBtn = document.getElementById('addSizeBtn');
+    const sizeChips = document.getElementById('sizeChips');
+    const presetSizesEl = document.getElementById('presetSizes');
+    const PRESET_SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'Free Size'];
+
+    function renderVariantChips(container, list, onRemove) {
+      container.innerHTML = '';
+      list.forEach((val, i) => {
+        const chip = document.createElement('span');
+        chip.className = 'var-chip';
+        chip.innerHTML = `${val} `;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = '×';
+        btn.addEventListener('click', () => onRemove(i));
+        chip.appendChild(btn);
+        container.appendChild(chip);
+      });
+    }
+
+    function renderPresetSizes() {
+      presetSizesEl.innerHTML = '';
+      PRESET_SIZES.forEach(sz => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'size-preset' + (selectedSizes.includes(sz) ? ' selected' : '');
+        btn.textContent = sz;
+        btn.addEventListener('click', () => {
+          if (selectedSizes.includes(sz)) {
+            selectedSizes = selectedSizes.filter(x => x !== sz);
+          } else {
+            selectedSizes.push(sz);
+          }
+          renderVariantsUI();
+        });
+        presetSizesEl.appendChild(btn);
+      });
+    }
+
+    function renderVariantsUI() {
+      renderVariantChips(colorChips, selectedColors, i => {
+        selectedColors.splice(i, 1);
+        renderVariantsUI();
+      });
+      renderVariantChips(sizeChips, selectedSizes, i => {
+        selectedSizes.splice(i, 1);
+        renderVariantsUI();
+      });
+      renderPresetSizes();
+    }
+
+    addColorBtn.addEventListener('click', () => {
+      const parts = colorInput.value.split(',').map(s => s.trim()).filter(Boolean);
+      parts.forEach(c => {
+        if (!selectedColors.some(x => x.toLowerCase() === c.toLowerCase())) selectedColors.push(c);
+      });
+      colorInput.value = '';
+      renderVariantsUI();
+    });
+
+    addSizeBtn.addEventListener('click', () => {
+      const parts = sizeInput.value.split(',').map(s => s.trim()).filter(Boolean);
+      parts.forEach(s => {
+        if (!selectedSizes.some(x => x.toLowerCase() === s.toLowerCase())) selectedSizes.push(s);
+      });
+      sizeInput.value = '';
+      renderVariantsUI();
     });
 
     // ---------- AUTO DISCOUNT ----------
@@ -868,15 +918,14 @@
       formTitle.textContent = 'Add New Product';
       saveProdBtn.textContent = 'Save Product';
       cancelEditBtn.style.display = 'none';
-      prodName.value = '';
-      prodMrp.value = '';
-      prodPrice.value = '';
-      prodDiscount.value = '';
-      prodStock.value = '';
-      prodDesc.value = '';
+      prodName.value = ''; prodMrp.value = ''; prodPrice.value = '';
+      prodDiscount.value = ''; prodStock.value = ''; prodDesc.value = '';
+      colorInput.value = ''; sizeInput.value = '';
+      selectedColors = []; selectedSizes = [];
       prodInStock.checked = true;
       photoSlots = [null];
       renderPhotoSlots();
+      renderVariantsUI();
     }
 
     cancelEditBtn.addEventListener('click', resetForm);
@@ -897,22 +946,13 @@
 
       const item = {
         id: editingId || Date.now().toString(),
-        name,
-        photos,
-        mrp,
-        price,
-        discount,
-        stock,
-        category,
-        desc,
-        inStock
+        name, photos, mrp, price, discount, stock, category, desc, inStock,
+        colors: [...selectedColors],
+        sizes: [...selectedSizes]
       };
 
-      if (editingId) {
-        products = products.map(p => p.id === editingId ? item : p);
-      } else {
-        products.unshift(item);
-      }
+      if (editingId) products = products.map(p => p.id === editingId ? item : p);
+      else products.unshift(item);
 
       saveProducts(products);
       renderCategories();
@@ -922,9 +962,7 @@
     });
 
     function renderProducts() {
-      const filtered = activeFilter === 'All'
-        ? products
-        : products.filter(p => p.category === activeFilter);
+      const filtered = activeFilter === 'All' ? products : products.filter(p => p.category === activeFilter);
       prodCount.textContent = products.length;
       if (!filtered.length) {
         prodList.innerHTML = `<p class="hint">ఈ కేటగిరీలో ఇంకా ప్రొడక్ట్స్ లేవు.</p>`;
@@ -932,10 +970,12 @@
       }
 
       prodList.innerHTML = filtered.map(p => {
-        const thumb = p.photos && p.photos[0]
-          ? p.photos[0]
-          : (categories.find(c => c.name === p.category)?.img || '');
+        const thumb = (p.photos && p.photos[0]) || (categories.find(c => c.name === p.category)?.img || '');
         const photoBadge = p.photos && p.photos.length ? `${p.photos.length} Photo(s)` : 'No Photo';
+        const colorsText = p.colors && p.colors.length ? `Colors: ${p.colors.join(', ')}` : '';
+        const sizesText = p.sizes && p.sizes.length ? `Sizes: ${p.sizes.join(', ')}` : '';
+        const varsLine = [colorsText, sizesText].filter(Boolean).join(' • ');
+
         return `
           <div class="prod-item">
             <img class="prod-thumb" src="${thumb}" alt="${p.name}" />
@@ -947,6 +987,7 @@
                 ${p.mrp > p.price ? `<span class="prod-mrp">₹${p.mrp}</span>` : ''}
                 ${p.discount > 0 ? `<span class="prod-off">${p.discount}% OFF</span>` : ''}
               </div>
+              ${varsLine ? `<div class="prod-vars">${varsLine}</div>` : ''}
               <div class="prod-actions">
                 <button class="btn-sm edit" type="button" data-edit="${p.id}">Edit</button>
                 <button class="btn-sm del" type="button" data-del="${p.id}">Delete</button>
@@ -972,8 +1013,11 @@
           prodCategory.value = item.category;
           prodDesc.value = item.desc || '';
           prodInStock.checked = !!item.inStock;
+          selectedColors = Array.isArray(item.colors) ? [...item.colors] : [];
+          selectedSizes = Array.isArray(item.sizes) ? [...item.sizes] : [];
           photoSlots = item.photos && item.photos.length ? [...item.photos] : [null];
           renderPhotoSlots();
+          renderVariantsUI();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
@@ -992,6 +1036,7 @@
     // ---------- INIT ----------
     renderPhotoSlots();
     renderCategories();
+    renderVariantsUI();
     renderProducts();
   </script>
 </body>
