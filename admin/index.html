@@ -79,6 +79,11 @@
     .brand-left img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; border: 1.5px solid var(--gold); background: #fff; }
     header h1 { font-size: 0.98rem; font-weight: 900; color: var(--blue-dark); }
     header span { color: var(--gold); }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .sync-badge {
+      font-size: 0.72rem; font-weight: 800; padding: 5px 8px; border-radius: 999px;
+      background: #eff6ff; color: var(--blue-dark); border: 1px solid #bfdbfe;
+    }
     .logout-btn {
       background: var(--gold-soft); color: var(--blue-dark); border: 1.5px solid var(--gold);
       border-radius: 9px; padding: 6px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
@@ -105,7 +110,7 @@
     .card h2 {
       font-size: 1.02rem; font-weight: 900; color: var(--blue-dark); margin-bottom: 12px;
       padding-bottom: 8px; border-bottom: 2px solid var(--gold-soft);
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     .card p.hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
@@ -173,6 +178,7 @@
       display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: var(--blue-dark);
       border: 1px solid #bfdbfe; border-radius: 999px; padding: 4px 9px; font-size: 0.76rem; font-weight: 800;
     }
+    .var-chip.kw { background: var(--gold-soft); border-color: var(--gold); }
     .var-chip button { border: none; background: transparent; color: var(--danger); font-weight: 900; cursor: pointer; }
     .preset-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .size-preset {
@@ -244,7 +250,7 @@
     }
     .mkt-item strong { font-size: 0.88rem; color: var(--blue-dark); display: block; }
     .mkt-item small { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .row-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .row-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
     /* Settings */
     .brand-hero {
@@ -299,7 +305,10 @@
         <img src="../logo.png" alt="Logo" onerror="this.src='./logo.png'" />
         <h1>KS CART <span>ADMIN</span></h1>
       </div>
-      <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+      <div class="header-actions">
+        <span id="workerBadge" class="sync-badge">Local</span>
+        <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+      </div>
     </header>
 
     <nav class="tabs-bar">
@@ -349,11 +358,20 @@
               <div class="variant-row"><input id="colorInput" type="text" placeholder="Ex: Royal Blue, Gold, Black" /><button id="addColorBtn" class="btn-secondary" type="button">Add Color</button></div>
               <div id="colorChips" class="variant-chips"></div>
             </div>
-            <div class="field" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:8px;">
               <label for="sizeInput">9. Size Variants</label>
               <div class="preset-sizes" id="presetSizes"></div>
               <div class="variant-row"><input id="sizeInput" type="text" placeholder="Custom size (Ex: 42, 128GB)" /><button id="addSizeBtn" class="btn-secondary" type="button">Add Size</button></div>
               <div id="sizeChips" class="variant-chips"></div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="keywordInput">9B. SEO Search Keywords (Customers Search Tags)</label>
+              <div class="variant-row">
+                <input id="keywordInput" type="text" placeholder="Ex: womens kurti, white kurti, red kurti" />
+                <button id="addKeywordBtn" class="btn-secondary" type="button">+</button>
+              </div>
+              <p class="hint">ప్రొడక్ట్ పేరు కాకుండా కస్టమర్లు ఏ పేర్లతో సెర్చ్ చేసినా కనిపించడానికి keywords యాడ్ చేయండి (<b>+</b> లేదా Enter).</p>
+              <div id="keywordChips" class="variant-chips"></div>
             </div>
           </div>
           <div class="field"><label for="prodDesc">10. Description / Usage</label><textarea id="prodDesc" placeholder="ప్రొడక్ట్ వివరాలు..."></textarea></div>
@@ -370,7 +388,13 @@
       <!-- 2. ORDERS -->
       <section id="tab-orders" class="panel">
         <div class="card">
-          <h2><span>Orders Overview</span><button id="addDemoOrderBtn" class="btn-secondary" type="button">+ Test Order</button></h2>
+          <h2>
+            <span>Orders Overview</span>
+            <div class="row-actions" style="margin-top:0;">
+              <button id="pullOrdersBtn" class="btn-secondary" type="button">Sync Orders</button>
+              <button id="addDemoOrderBtn" class="btn-secondary" type="button">+ Test Order</button>
+            </div>
+          </h2>
           <div class="stats-grid">
             <div class="stat-box"><div class="num" id="statTotalOrders">0</div><div class="lbl">Total Orders</div></div>
             <div class="stat-box"><div class="num" id="statRevenue">₹0</div><div class="lbl">Total Value</div></div>
@@ -449,6 +473,24 @@
         </div>
 
         <div class="card">
+          <h2>1B. Cloudflare Worker Backend Sync</h2>
+          <div class="field">
+            <label for="workerUrlInput">Worker URL (still-water-9616kscartapi)</label>
+            <input id="workerUrlInput" type="url" placeholder="https://still-water-9616kscartapi.your-subdomain.workers.dev" />
+          </div>
+          <div class="field">
+            <label for="workerAdminKeyInput">Worker ADMIN_KEY</label>
+            <input id="workerAdminKeyInput" type="password" placeholder="Exact ADMIN_KEY from Cloudflare" />
+          </div>
+          <div class="row-actions">
+            <button id="saveWorkerBtn" class="btn-secondary" type="button">Save Worker Config</button>
+            <button id="pushCatalogBtn" class="btn-primary" type="button" style="width:auto;flex:1;">Push Catalog to D1</button>
+            <button id="pullAllBtn" class="btn-secondary" type="button">Pull Orders &amp; Catalog</button>
+          </div>
+          <div id="workerMsg" class="msg-ok"></div>
+        </div>
+
+        <div class="card">
           <h2>2. Change Login Details</h2>
           <div class="field"><label for="newAdminUser">New Username</label><input id="newAdminUser" type="text" placeholder="Enter new username" /></div>
           <div class="field"><label for="newAdminPass">New Password</label><input id="newAdminPass" type="password" placeholder="Enter new password" /></div>
@@ -484,16 +526,47 @@
     const SESSION_KEY = 'kscart_admin_logged_in';
     const UPI_KEY = 'kscart_upi_id';
     const EMP_KEY = 'kscart_employees';
+    const WORKER_URL_KEY = 'kscart_worker_url';
+    const WORKER_KEY_STORAGE = 'kscart_worker_admin_key';
 
     function getCreds() {
       return JSON.parse(localStorage.getItem(CREDS_KEY) || 'null') || { ...DEFAULT_CREDS };
     }
+    function getWorkerUrl() {
+      return (localStorage.getItem(WORKER_URL_KEY) || '').trim().replace(/\/+$/, '');
+    }
+    function getWorkerAdminKey() {
+      return (localStorage.getItem(WORKER_KEY_STORAGE) || '').trim();
+    }
 
     const splash = document.getElementById('splash'), loginView = document.getElementById('loginView'), appView = document.getElementById('appView');
-    const loginErr = document.getElementById('loginErr');
+    const loginErr = document.getElementById('loginErr'), workerBadge = document.getElementById('workerBadge');
+
+    function updateWorkerBadge() {
+      if (getWorkerUrl() && getWorkerAdminKey()) {
+        workerBadge.textContent = 'D1 Synced';
+        workerBadge.style.background = '#dcfce7';
+        workerBadge.style.color = '#15803d';
+        workerBadge.style.borderColor = '#bbf7d0';
+      } else if (getWorkerUrl()) {
+        workerBadge.textContent = 'URL Set';
+      } else {
+        workerBadge.textContent = 'Local';
+      }
+    }
+
     function showInitialView() {
-      if (localStorage.getItem(SESSION_KEY) === 'yes') { loginView.style.display = 'none'; appView.style.display = 'block'; }
-      else { appView.style.display = 'none'; loginView.style.display = 'flex'; }
+      if (localStorage.getItem(SESSION_KEY) === 'yes') {
+        loginView.style.display = 'none';
+        appView.style.display = 'block';
+        updateWorkerBadge();
+        if (getWorkerUrl() && getWorkerAdminKey()) {
+          pullOrdersFromWorker(true);
+        }
+      } else {
+        appView.style.display = 'none';
+        loginView.style.display = 'flex';
+      }
     }
     setTimeout(() => { splash.classList.add('hide'); showInitialView(); }, 2000);
 
@@ -512,13 +585,98 @@
       btn.classList.add('active'); document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     }));
 
-    // ---------- SETTINGS: UPI, CREDS, EMPLOYEES ----------
+    // ---------- WORKER API HELPERS ----------
+    async function workerFetch(path, options = {}, requiresAdmin = false) {
+      const base = getWorkerUrl();
+      if (!base) throw new Error('Worker URL set cheyaledu');
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (requiresAdmin) {
+        const key = getWorkerAdminKey();
+        if (!key) throw new Error('Worker ADMIN_KEY set cheyaledu');
+        headers['X-Admin-Key'] = key;
+      }
+      const res = await fetch(base + path, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    async function pushCatalogToWorker(silent = false) {
+      const workerMsg = document.getElementById('workerMsg');
+      try {
+        await workerFetch('/api/catalog', {
+          method: 'POST',
+          body: JSON.stringify({
+            categories,
+            products,
+            marketing,
+            upiId: localStorage.getItem(UPI_KEY) || ''
+          })
+        }, true);
+        updateWorkerBadge();
+        if (!silent) { workerMsg.className = 'msg-ok'; workerMsg.textContent = 'Catalog & Marketing D1 లోకి Sync అయ్యాయి!'; }
+      } catch (err) {
+        if (!silent) { workerMsg.className = 'msg-err'; workerMsg.textContent = 'Sync failed: ' + err.message; }
+      }
+    }
+
+    async function pullOrdersFromWorker(silent = false) {
+      const workerMsg = document.getElementById('workerMsg');
+      try {
+        const data = await workerFetch('/api/orders', { method: 'GET' }, true);
+        if (Array.isArray(data.orders)) {
+          orders = data.orders;
+          saveOrders(orders);
+          renderOrders();
+        }
+        updateWorkerBadge();
+        if (!silent) { workerMsg.className = 'msg-ok'; workerMsg.textContent = `Orders synced (${orders.length})`; }
+      } catch (err) {
+        if (!silent) { workerMsg.className = 'msg-err'; workerMsg.textContent = 'Orders sync failed: ' + err.message; }
+      }
+    }
+
+    // ---------- SETTINGS: UPI, WORKER, CREDS, EMPLOYEES ----------
     const upiIdInput = document.getElementById('upiIdInput');
     upiIdInput.value = localStorage.getItem(UPI_KEY) || '';
-    document.getElementById('saveUpiBtn').addEventListener('click', () => {
+    document.getElementById('saveUpiBtn').addEventListener('click', async () => {
       localStorage.setItem(UPI_KEY, upiIdInput.value.trim());
       document.getElementById('upiMsg').textContent = 'UPI ID సేవ్ అయింది!';
       renderOrders();
+      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+    });
+
+    const workerUrlInput = document.getElementById('workerUrlInput');
+    const workerAdminKeyInput = document.getElementById('workerAdminKeyInput');
+    workerUrlInput.value = getWorkerUrl();
+    workerAdminKeyInput.value = getWorkerAdminKey();
+
+    document.getElementById('saveWorkerBtn').addEventListener('click', () => {
+      localStorage.setItem(WORKER_URL_KEY, workerUrlInput.value.trim().replace(/\/+$/, ''));
+      localStorage.setItem(WORKER_KEY_STORAGE, workerAdminKeyInput.value.trim());
+      updateWorkerBadge();
+      const workerMsg = document.getElementById('workerMsg');
+      workerMsg.className = 'msg-ok';
+      workerMsg.textContent = 'Worker URL & ADMIN_KEY సేవ్ అయ్యాయి!';
+    });
+    document.getElementById('pushCatalogBtn').addEventListener('click', () => pushCatalogToWorker(false));
+    document.getElementById('pullAllBtn').addEventListener('click', async () => {
+      await pullOrdersFromWorker(false);
+      try {
+        const cat = await workerFetch('/api/catalog', { method: 'GET' }, false);
+        if (Array.isArray(cat.categories) && cat.categories.length) { categories = cat.categories; saveCategories(categories); }
+        if (Array.isArray(cat.products)) { products = cat.products; saveProducts(products); }
+        if (cat.marketing && typeof cat.marketing === 'object') {
+          marketing = { bannerTitle: '', bannerPhotos: [], campaigns: [], offers: [], announcements: [], ...cat.marketing };
+          saveMarketing(marketing);
+          bannerSlots = marketing.bannerPhotos?.length ? [...marketing.bannerPhotos] : [null];
+          bannerTitleInput.value = marketing.bannerTitle || '';
+        }
+        if (typeof cat.upiId === 'string') { localStorage.setItem(UPI_KEY, cat.upiId); upiIdInput.value = cat.upiId; }
+        renderCategories(); renderProducts(); renderBannerSlots(); renderBannerSlider(); renderMarketingLists(); renderOrders();
+      } catch {}
     });
 
     document.getElementById('saveCredsBtn').addEventListener('click', () => {
@@ -608,7 +766,7 @@
 
     let categories = loadCategories(), products = loadProducts(), orders = loadOrders(), marketing = loadMarketing();
     let photoSlots = [null], activeSlotIndex = null, activeFilter = 'All', orderFilter = 'All', editingId = null;
-    let selectedColors = [], selectedSizes = [];
+    let selectedColors = [], selectedSizes = [], selectedKeywords = [];
 
     function compressImage(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
@@ -659,6 +817,7 @@
       if (!confirm(`"${name}" కేటగిరీని రిమూవ్ చేయాలా?`)) return;
       categories = categories.filter(c => c.name !== name); saveCategories(categories);
       if (activeFilter === name) activeFilter = 'All'; renderCategories(); renderProducts();
+      if (getWorkerUrl() && getWorkerAdminKey()) pushCatalogToWorker(true);
     }
     function renderCategories() {
       const cur = prodCategory.value;
@@ -683,19 +842,22 @@
       });
     }
     toggleAddCatBtn.addEventListener('click', () => { newCatBox.classList.toggle('show'); newCatName.focus(); });
-    saveNewCatBtn.addEventListener('click', () => {
+    saveNewCatBtn.addEventListener('click', async () => {
       const name = newCatName.value.trim(); if (!name) return;
       if (!categories.some(c => c.name.toLowerCase() === name.toLowerCase())) { categories.push({ name, img: generate3DCategorySvg(name, categories.length) }); saveCategories(categories); }
       renderCategories(); prodCategory.value = name; newCatName.value = ''; newCatBox.classList.remove('show');
+      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
 
     const colorInput = document.getElementById('colorInput'), addColorBtn = document.getElementById('addColorBtn'), colorChips = document.getElementById('colorChips');
     const sizeInput = document.getElementById('sizeInput'), addSizeBtn = document.getElementById('addSizeBtn'), sizeChips = document.getElementById('sizeChips'), presetSizesEl = document.getElementById('presetSizes');
+    const keywordInput = document.getElementById('keywordInput'), addKeywordBtn = document.getElementById('addKeywordBtn'), keywordChips = document.getElementById('keywordChips');
     const PRESET_SIZES = ['S','M','L','XL','XXL','Free Size'];
-    function renderVariantChips(container, list, onRemove) {
+
+    function renderVariantChips(container, list, onRemove, extraClass = '') {
       container.innerHTML = '';
       list.forEach((val, i) => {
-        const chip = document.createElement('span'); chip.className = 'var-chip'; chip.innerHTML = `${val} `;
+        const chip = document.createElement('span'); chip.className = 'var-chip ' + extraClass; chip.innerHTML = `${val} `;
         const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = '×'; btn.addEventListener('click', () => onRemove(i));
         chip.appendChild(btn); container.appendChild(chip);
       });
@@ -711,10 +873,21 @@
     function renderVariantsUI() {
       renderVariantChips(colorChips, selectedColors, i => { selectedColors.splice(i,1); renderVariantsUI(); });
       renderVariantChips(sizeChips, selectedSizes, i => { selectedSizes.splice(i,1); renderVariantsUI(); });
+      renderVariantChips(keywordChips, selectedKeywords, i => { selectedKeywords.splice(i,1); renderVariantsUI(); }, 'kw');
       renderPresetSizes();
     }
     addColorBtn.addEventListener('click', () => { colorInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(c => { if (!selectedColors.some(x => x.toLowerCase() === c.toLowerCase())) selectedColors.push(c); }); colorInput.value = ''; renderVariantsUI(); });
     addSizeBtn.addEventListener('click', () => { sizeInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(s => { if (!selectedSizes.some(x => x.toLowerCase() === s.toLowerCase())) selectedSizes.push(s); }); sizeInput.value = ''; renderVariantsUI(); });
+
+    function addKeywordsFromInput() {
+      keywordInput.value.split(',').map(s => s.trim()).filter(Boolean).forEach(k => {
+        if (!selectedKeywords.some(x => x.toLowerCase() === k.toLowerCase())) selectedKeywords.push(k);
+      });
+      keywordInput.value = '';
+      renderVariantsUI();
+    }
+    addKeywordBtn.addEventListener('click', addKeywordsFromInput);
+    keywordInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addKeywordsFromInput(); } });
 
     const prodMrp = document.getElementById('prodMrp'), prodPrice = document.getElementById('prodPrice'), prodDiscount = document.getElementById('prodDiscount');
     function updateDiscountAuto() { const mrp = parseFloat(prodMrp.value), price = parseFloat(prodPrice.value); if (mrp > 0 && price >= 0 && price <= mrp) prodDiscount.value = Math.round(((mrp - price) / mrp) * 100); }
@@ -725,17 +898,27 @@
     function resetForm() {
       editingId = null; formTitle.textContent = 'Add New Product'; saveProdBtn.textContent = 'Save Product'; cancelEditBtn.style.display = 'none';
       prodName.value = ''; prodMrp.value = ''; prodPrice.value = ''; prodDiscount.value = ''; prodStock.value = ''; prodDesc.value = '';
-      colorInput.value = ''; sizeInput.value = ''; selectedColors = []; selectedSizes = []; prodInStock.checked = true; photoSlots = [null];
+      colorInput.value = ''; sizeInput.value = ''; keywordInput.value = '';
+      selectedColors = []; selectedSizes = []; selectedKeywords = [];
+      prodInStock.checked = true; photoSlots = [null];
       renderPhotoSlots(); renderVariantsUI();
     }
     cancelEditBtn.addEventListener('click', resetForm);
-    saveProdBtn.addEventListener('click', () => {
+    saveProdBtn.addEventListener('click', async () => {
+      if (keywordInput.value.trim()) addKeywordsFromInput();
       const name = prodName.value.trim(), photos = photoSlots.filter(Boolean), mrp = parseFloat(prodMrp.value) || 0, price = parseFloat(prodPrice.value) || 0;
       const discount = parseFloat(prodDiscount.value) || (mrp > 0 ? Math.round(((mrp - price) / mrp) * 100) : 0);
       if (!name || !price) { alert('Name & Selling Price అవసరం.'); return; }
-      const item = { id: editingId || Date.now().toString(), name, photos, mrp, price, discount, stock: parseInt(prodStock.value||'0',10), category: prodCategory.value||'Clothes', desc: prodDesc.value.trim(), inStock: prodInStock.checked, colors:[...selectedColors], sizes:[...selectedSizes] };
+      const item = {
+        id: editingId || Date.now().toString(), name, photos, mrp, price, discount,
+        stock: parseInt(prodStock.value||'0',10), category: prodCategory.value||'Clothes',
+        desc: prodDesc.value.trim(), inStock: prodInStock.checked,
+        colors:[...selectedColors], sizes:[...selectedSizes], keywords:[...selectedKeywords]
+      };
       products = editingId ? products.map(p => p.id === editingId ? item : p) : [item, ...products];
-      saveProducts(products); renderCategories(); renderProducts(); resetForm(); alert('ప్రొడక్ట్ సేవ్ అయింది!');
+      saveProducts(products); renderCategories(); renderProducts(); resetForm();
+      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      alert('ప్రొడక్ట్ సేవ్ అయింది!');
     });
     function renderProducts() {
       const filtered = activeFilter === 'All' ? products : products.filter(p => p.category === activeFilter);
@@ -744,19 +927,22 @@
       prodList.innerHTML = filtered.map(p => {
         const thumb = p.photos?.[0] || categories.find(c => c.name === p.category)?.img || '';
         const varsLine = [p.colors?.length ? `Colors: ${p.colors.join(', ')}` : '', p.sizes?.length ? `Sizes: ${p.sizes.join(', ')}` : ''].filter(Boolean).join(' • ');
-        return `<div class="prod-item"><img class="prod-thumb" src="${thumb}" alt="${p.name}" /><div class="prod-info"><h3>${p.name}</h3><div class="prod-meta">${p.category} • Stock: ${p.stock} • ${p.inStock?'In Stock':'Out'}</div><div><span class="prod-price">₹${p.price}</span>${p.mrp>p.price?`<span class="prod-mrp">₹${p.mrp}</span>`:''}${p.discount>0?`<span class="prod-off">${p.discount}% OFF</span>`:''}</div>${varsLine?`<div class="prod-vars">${varsLine}</div>`:''}<div class="prod-actions"><button class="btn-sm edit" type="button" data-edit="${p.id}">Edit</button><button class="btn-sm del" type="button" data-del="${p.id}">Delete</button></div></div></div>`;
+        const kwLine = p.keywords?.length ? `Keywords: ${p.keywords.join(', ')}` : '';
+        return `<div class="prod-item"><img class="prod-thumb" src="${thumb}" alt="${p.name}" /><div class="prod-info"><h3>${p.name}</h3><div class="prod-meta">${p.category} • Stock: ${p.stock} • ${p.inStock?'In Stock':'Out'}</div><div><span class="prod-price">₹${p.price}</span>${p.mrp>p.price?`<span class="prod-mrp">₹${p.mrp}</span>`:''}${p.discount>0?`<span class="prod-off">${p.discount}% OFF</span>`:''}</div>${varsLine?`<div class="prod-vars">${varsLine}</div>`:''}${kwLine?`<div class="prod-vars" style="color:#92400e;">${kwLine}</div>`:''}<div class="prod-actions"><button class="btn-sm edit" type="button" data-edit="${p.id}">Edit</button><button class="btn-sm del" type="button" data-del="${p.id}">Delete</button></div></div></div>`;
       }).join('');
       prodList.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
         const item = products.find(p => p.id === btn.dataset.edit); if (!item) return;
         editingId = item.id; formTitle.textContent = 'Edit Product'; saveProdBtn.textContent = 'Update Product'; cancelEditBtn.style.display = 'inline-block';
         prodName.value = item.name; prodMrp.value = item.mrp||''; prodPrice.value = item.price||''; prodDiscount.value = item.discount||''; prodStock.value = item.stock||0;
         prodCategory.value = item.category; prodDesc.value = item.desc||''; prodInStock.checked = !!item.inStock;
-        selectedColors = [...(item.colors||[])]; selectedSizes = [...(item.sizes||[])]; photoSlots = item.photos?.length ? [...item.photos] : [null];
+        selectedColors = [...(item.colors||[])]; selectedSizes = [...(item.sizes||[])]; selectedKeywords = [...(item.keywords||[])];
+        photoSlots = item.photos?.length ? [...item.photos] : [null];
         renderPhotoSlots(); renderVariantsUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
-      prodList.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+      prodList.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', async () => {
         if (!confirm('ఈ ప్రొడక్ట్ డిలీట్ చేయాలా?')) return;
         products = products.filter(p => p.id !== btn.dataset.del); saveProducts(products); renderCategories(); renderProducts();
+        if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
       }));
     }
 
@@ -774,6 +960,10 @@
       if (!upi) return '#tab-settings';
       return `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent('KS Cart & AJ Digital Hub')}&am=${encodeURIComponent(Number(o.total)||0)}&cu=INR&tn=${encodeURIComponent(o.id)}`;
     }
+    async function syncOrderPatch(id, patch) {
+      if (!getWorkerUrl() || !getWorkerAdminKey()) return;
+      try { await workerFetch(`/api/orders/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(patch) }, true); } catch {}
+    }
     function renderOrders() {
       renderOrderStats(); orderFilterBar.innerHTML = '';
       ['All',...ORDER_STATUSES].forEach(st => {
@@ -788,21 +978,40 @@
         const isOnline = o.paymentMethod === 'Online';
         return `<div class="order-card"><div class="order-top"><span class="order-id">#${o.id}</span><div class="pill-row"><span class="pay-pill">${isOnline?'ONLINE UPI':'COD'}</span><span class="status-pill st-${o.status}">${o.status}</span></div></div><div class="order-line"><b>Customer:</b> ${o.customer} • ${o.phone}</div><div class="order-line"><b>Item:</b> ${o.item} • Qty: ${o.qty} × ₹${o.unitPrice||o.total} = <b>₹${o.total}</b></div><div class="order-line"><b>Variant:</b> ${o.variant||'Standard'} • <b>Date:</b> ${o.date}</div><div class="order-line"><b>Address:</b> ${o.address}</div>${isOnline?`<a class="upi-link" href="${buildUpiUrl(o)}">Pay ₹${o.total} via UPI Apps</a><div class="utr-box"><input type="text" placeholder="UTR / Ref No" value="${o.utr||''}" data-utr-input="${o.id}" /><button class="btn-sm ok" type="button" data-utr-save="${o.id}">Verify UTR</button></div>`:''}<div class="order-controls"><button class="btn-sm ok" type="button" data-quick-status="${o.id}" data-val="Accepted">Accept</button><button class="btn-sm del" type="button" data-quick-status="${o.id}" data-val="Rejected">Reject</button><select data-status-id="${o.id}">${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}</select><button class="btn-sm del" type="button" data-del-order="${o.id}">Delete</button></div></div>`;
       }).join('');
-      ordersList.querySelectorAll('[data-quick-status]').forEach(btn => btn.addEventListener('click', () => { orders = orders.map(o => o.id===btn.dataset.quickStatus?{...o,status:btn.dataset.val}:o); saveOrders(orders); renderOrders(); }));
-      ordersList.querySelectorAll('[data-status-id]').forEach(sel => sel.addEventListener('change', () => { orders = orders.map(o => o.id===sel.dataset.statusId?{...o,status:sel.value}:o); saveOrders(orders); renderOrders(); }));
-      ordersList.querySelectorAll('[data-utr-save]').forEach(btn => btn.addEventListener('click', () => {
-        const id = btn.dataset.utrSave, utr = (ordersList.querySelector(`[data-utr-input="${id}"]`)?.value||'').trim();
-        orders = orders.map(o => o.id===id?{...o,utr,status:utr?'Accepted':o.status}:o); saveOrders(orders); renderOrders();
+      ordersList.querySelectorAll('[data-quick-status]').forEach(btn => btn.addEventListener('click', async () => {
+        const id = btn.dataset.quickStatus, val = btn.dataset.val;
+        orders = orders.map(o => o.id===id?{...o,status:val}:o); saveOrders(orders); renderOrders();
+        await syncOrderPatch(id, { status: val });
       }));
-      ordersList.querySelectorAll('[data-del-order]').forEach(btn => btn.addEventListener('click', () => {
+      ordersList.querySelectorAll('[data-status-id]').forEach(sel => sel.addEventListener('change', async () => {
+        const id = sel.dataset.statusId, val = sel.value;
+        orders = orders.map(o => o.id===id?{...o,status:val}:o); saveOrders(orders); renderOrders();
+        await syncOrderPatch(id, { status: val });
+      }));
+      ordersList.querySelectorAll('[data-utr-save]').forEach(btn => btn.addEventListener('click', async () => {
+        const id = btn.dataset.utrSave, utr = (ordersList.querySelector(`[data-utr-input="${id}"]`)?.value||'').trim();
+        const nextStatus = utr ? 'Accepted' : undefined;
+        orders = orders.map(o => o.id===id?{...o,utr,status:nextStatus||o.status}:o); saveOrders(orders); renderOrders();
+        await syncOrderPatch(id, { utr, ...(nextStatus ? { status: nextStatus } : {}) });
+      }));
+      ordersList.querySelectorAll('[data-del-order]').forEach(btn => btn.addEventListener('click', async () => {
         if (!confirm('ఈ ఆర్డర్ డిలీట్ చేయాలా?')) return;
-        orders = orders.filter(o => o.id !== btn.dataset.delOrder); saveOrders(orders); renderOrders();
+        const id = btn.dataset.delOrder;
+        orders = orders.filter(o => o.id !== id); saveOrders(orders); renderOrders();
+        if (getWorkerUrl() && getWorkerAdminKey()) {
+          try { await workerFetch(`/api/orders/${encodeURIComponent(id)}`, { method: 'DELETE' }, true); } catch {}
+        }
       }));
     }
-    document.getElementById('addDemoOrderBtn').addEventListener('click', () => {
+    document.getElementById('pullOrdersBtn').addEventListener('click', () => pullOrdersFromWorker(false));
+    document.getElementById('addDemoOrderBtn').addEventListener('click', async () => {
       const p = products[0], unitPrice = p ? Number(p.price) : 699, qty = 2, isOnline = orders.length % 2 === 1;
-      orders = [{ id:'ORD-'+Math.floor(1000+Math.random()*9000), customer:'Ramesh Babu', phone:'9876543210', item:p?p.name:'Sample Product', qty, unitPrice, total:qty*unitPrice, paymentMethod:isOnline?'Online':'COD', utr:'', variant:p?.colors?.[0]?`${p.colors[0]}${p.sizes?.[0]?' / '+p.sizes[0]:''}`:'Blue / L', address:'Gorantla, Sri Sathya Sai Dist, AP', date:new Date().toLocaleDateString('en-IN'), status:'Pending' }, ...orders];
+      const demo = { id:'ORD-'+Math.floor(1000+Math.random()*9000), customer:'Ramesh Babu', phone:'9876543210', item:p?p.name:'Sample Product', qty, unitPrice, total:qty*unitPrice, paymentMethod:isOnline?'Online':'COD', utr:'', variant:p?.colors?.[0]?`${p.colors[0]}${p.sizes?.[0]?' / '+p.sizes[0]:''}`:'Blue / L', address:'Gorantla, Sri Sathya Sai Dist, AP', date:new Date().toLocaleDateString('en-IN'), status:'Pending' };
+      orders = [demo, ...orders];
       saveOrders(orders); renderOrders();
+      if (getWorkerUrl()) {
+        try { await workerFetch('/api/orders', { method: 'POST', body: JSON.stringify(demo) }, false); } catch {}
+      }
     });
 
     // ---------- MARKETING ----------
@@ -849,44 +1058,52 @@
     }
     setInterval(() => { const imgs = marketing.bannerPhotos || []; if (imgs.length > 1) { slideIdx = (slideIdx + 1) % imgs.length; renderBannerSlider(); } }, 2800);
 
-    document.getElementById('saveBannerBtn').addEventListener('click', () => { marketing.bannerTitle = bannerTitleInput.value.trim(); syncBannersFromSlots(); alert('Banner slides సేవ్ అయ్యాయి!'); });
-    document.getElementById('clearAllBannersBtn').addEventListener('click', () => {
+    document.getElementById('saveBannerBtn').addEventListener('click', async () => {
+      marketing.bannerTitle = bannerTitleInput.value.trim(); syncBannersFromSlots();
+      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      alert('Banner slides సేవ్ అయ్యాయి!');
+    });
+    document.getElementById('clearAllBannersBtn').addEventListener('click', async () => {
       if (!confirm('అన్ని Banner ఫోటోలను డిలీట్ చేయాలా?')) return;
       bannerSlots = [null]; marketing.bannerPhotos = []; saveMarketing(marketing); slideIdx = 0; renderBannerSlots(); renderBannerSlider();
+      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
 
     function renderMarketingLists() {
       const campList = document.getElementById('campList');
       campList.innerHTML = (marketing.campaigns||[]).map((c,i) => `<div class="mkt-item"><div><strong>${c.name}</strong><small>${c.tag||''}</small></div><button class="btn-sm del" type="button" data-del-camp="${i}">Delete</button></div>`).join('');
-      campList.querySelectorAll('[data-del-camp]').forEach(b => b.addEventListener('click', () => { marketing.campaigns.splice(+b.dataset.delCamp,1); saveMarketing(marketing); renderMarketingLists(); }));
+      campList.querySelectorAll('[data-del-camp]').forEach(b => b.addEventListener('click', async () => { marketing.campaigns.splice(+b.dataset.delCamp,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true); }));
 
       const offerList = document.getElementById('offerList');
       offerList.innerHTML = (marketing.offers||[]).map((o,i) => `<div class="mkt-item"><div><strong>${o.code} (${o.val}% OFF)</strong><small>Min Order: ₹${o.min||0}</small></div><button class="btn-sm del" type="button" data-del-offer="${i}">Delete</button></div>`).join('');
-      offerList.querySelectorAll('[data-del-offer]').forEach(b => b.addEventListener('click', () => { marketing.offers.splice(+b.dataset.delOffer,1); saveMarketing(marketing); renderMarketingLists(); }));
+      offerList.querySelectorAll('[data-del-offer]').forEach(b => b.addEventListener('click', async () => { marketing.offers.splice(+b.dataset.delOffer,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true); }));
 
       const annList = document.getElementById('annList');
       annList.innerHTML = (marketing.announcements||[]).map((a,i) => `<div class="mkt-item"><div><strong>${a}</strong><small>Live Strip</small></div><button class="btn-sm del" type="button" data-del-ann="${i}">Delete</button></div>`).join('');
-      annList.querySelectorAll('[data-del-ann]').forEach(b => b.addEventListener('click', () => { marketing.announcements.splice(+b.dataset.delAnn,1); saveMarketing(marketing); renderMarketingLists(); }));
+      annList.querySelectorAll('[data-del-ann]').forEach(b => b.addEventListener('click', async () => { marketing.announcements.splice(+b.dataset.delAnn,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true); }));
     }
 
-    document.getElementById('addCampBtn').addEventListener('click', () => {
+    document.getElementById('addCampBtn').addEventListener('click', async () => {
       const name = document.getElementById('campName').value.trim(); if (!name) return;
       marketing.campaigns.unshift({ name, tag: document.getElementById('campTag').value.trim(), active: true });
       document.getElementById('campName').value = ''; document.getElementById('campTag').value = ''; saveMarketing(marketing); renderMarketingLists();
+      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
-    document.getElementById('addOfferBtn').addEventListener('click', () => {
+    document.getElementById('addOfferBtn').addEventListener('click', async () => {
       const code = document.getElementById('offerCode').value.trim().toUpperCase(), val = parseInt(document.getElementById('offerVal').value||'0',10);
       if (!code || !val) return;
       marketing.offers.unshift({ code, val, min: parseInt(document.getElementById('offerMin').value||'0',10) });
       document.getElementById('offerCode').value = ''; document.getElementById('offerVal').value = ''; document.getElementById('offerMin').value = ''; saveMarketing(marketing); renderMarketingLists();
+      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
-    document.getElementById('addAnnBtn').addEventListener('click', () => {
+    document.getElementById('addAnnBtn').addEventListener('click', async () => {
       const txt = document.getElementById('annText').value.trim(); if (!txt) return;
       marketing.announcements.unshift(txt); document.getElementById('annText').value = ''; saveMarketing(marketing); renderMarketingLists();
+      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
 
     // ---------- INIT ----------
-    renderPhotoSlots(); renderCategories(); renderVariantsUI(); renderProducts(); renderOrders(); renderBannerSlots(); renderBannerSlider(); renderMarketingLists(); renderEmployees();
+    renderPhotoSlots(); renderCategories(); renderVariantsUI(); renderProducts(); renderOrders(); renderBannerSlots(); renderBannerSlider(); renderMarketingLists(); renderEmployees(); updateWorkerBadge();
   </script>
 </body>
 </html>
