@@ -52,8 +52,10 @@
       width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border);
       font-size: 0.94rem; outline: none; background: #fff; color: var(--ink);
     }
+    .field input[readonly] { background: #f8fafc; color: var(--muted); cursor: not-allowed; }
     .field textarea { min-height: 76px; resize: vertical; }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); }
+    .field input[readonly]:focus { border-color: var(--border); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn-primary {
@@ -80,10 +82,6 @@
     header h1 { font-size: 0.98rem; font-weight: 900; color: var(--blue-dark); }
     header span { color: var(--gold); }
     .header-actions { display: flex; align-items: center; gap: 6px; }
-    .sync-badge {
-      font-size: 0.72rem; font-weight: 800; padding: 5px 8px; border-radius: 999px;
-      background: #eff6ff; color: var(--blue-dark); border: 1px solid #bfdbfe;
-    }
     .logout-btn {
       background: var(--gold-soft); color: var(--blue-dark); border: 1.5px solid var(--gold);
       border-radius: 9px; padding: 6px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
@@ -274,6 +272,18 @@
     .add-emp-box.show { display: block; }
     .msg-ok { font-size: 0.8rem; font-weight: 800; color: var(--ok); margin-top: 8px; }
     .msg-err { font-size: 0.8rem; font-weight: 800; color: var(--danger); margin-top: 8px; }
+
+    /* Read-only Backend Status */
+    .readonly-status-card {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      cursor: pointer; user-select: none;
+    }
+    .readonly-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .readonly-title { font-size: 0.84rem; font-weight: 900; color: var(--blue-dark); }
+    .readonly-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: #dcfce7; color: var(--ok); border: 1px solid #bbf7d0;
+    }
   </style>
 </head>
 <body>
@@ -306,7 +316,6 @@
         <h1>KS CART <span>ADMIN</span></h1>
       </div>
       <div class="header-actions">
-        <span id="workerBadge" class="sync-badge">Local</span>
         <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
       </div>
     </header>
@@ -388,13 +397,7 @@
       <!-- 2. ORDERS -->
       <section id="tab-orders" class="panel">
         <div class="card">
-          <h2>
-            <span>Orders Overview</span>
-            <div class="row-actions" style="margin-top:0;">
-              <button id="pullOrdersBtn" class="btn-secondary" type="button">Sync Orders</button>
-              <button id="addDemoOrderBtn" class="btn-secondary" type="button">+ Test Order</button>
-            </div>
-          </h2>
+          <h2><span>Orders Overview</span></h2>
           <div class="stats-grid">
             <div class="stat-box"><div class="num" id="statTotalOrders">0</div><div class="lbl">Total Orders</div></div>
             <div class="stat-box"><div class="num" id="statRevenue">₹0</div><div class="lbl">Total Value</div></div>
@@ -473,24 +476,6 @@
         </div>
 
         <div class="card">
-          <h2>1B. Cloudflare Worker Backend Sync</h2>
-          <div class="field">
-            <label for="workerUrlInput">Worker URL (still-water-9616kscartapi)</label>
-            <input id="workerUrlInput" type="url" placeholder="https://still-water-9616kscartapi.your-subdomain.workers.dev" />
-          </div>
-          <div class="field">
-            <label for="workerAdminKeyInput">Worker ADMIN_KEY</label>
-            <input id="workerAdminKeyInput" type="password" placeholder="Exact ADMIN_KEY from Cloudflare" />
-          </div>
-          <div class="row-actions">
-            <button id="saveWorkerBtn" class="btn-secondary" type="button">Save Worker Config</button>
-            <button id="pushCatalogBtn" class="btn-primary" type="button" style="width:auto;flex:1;">Push Catalog to D1</button>
-            <button id="pullAllBtn" class="btn-secondary" type="button">Pull Orders &amp; Catalog</button>
-          </div>
-          <div id="workerMsg" class="msg-ok"></div>
-        </div>
-
-        <div class="card">
           <h2>2. Change Login Details</h2>
           <div class="field"><label for="newAdminUser">New Username</label><input id="newAdminUser" type="text" placeholder="Enter new username" /></div>
           <div class="field"><label for="newAdminPass">New Password</label><input id="newAdminPass" type="password" placeholder="Enter new password" /></div>
@@ -515,6 +500,19 @@
           <button id="saveEmpNamesBtn" class="btn-primary" type="button" style="margin-top:10px;">Save All Employee Names</button>
           <div id="empMsg" class="msg-ok"></div>
         </div>
+
+        <div class="card">
+          <div id="backendStatusCard" class="readonly-status-card" title="5 taps to connect Admin Key">
+            <div class="readonly-top">
+              <span class="readonly-title">Backend Status</span>
+              <span id="backendStatusPill" class="readonly-pill">Connected</span>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <input id="workerUrlReadonly" type="text" readonly value="https://still-water-9616kscartapi.thriloknath7989.workers.dev" />
+            </div>
+            <div id="backendKeyMsg" class="msg-ok" style="display:none;"></div>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -526,41 +524,72 @@
     const SESSION_KEY = 'kscart_admin_logged_in';
     const UPI_KEY = 'kscart_upi_id';
     const EMP_KEY = 'kscart_employees';
-    const WORKER_URL_KEY = 'kscart_worker_url';
+    const WORKER_URL = 'https://still-water-9616kscartapi.thriloknath7989.workers.dev';
     const WORKER_KEY_STORAGE = 'kscart_worker_admin_key';
 
     function getCreds() {
       return JSON.parse(localStorage.getItem(CREDS_KEY) || 'null') || { ...DEFAULT_CREDS };
     }
     function getWorkerUrl() {
-      return (localStorage.getItem(WORKER_URL_KEY) || '').trim().replace(/\/+$/, '');
+      return WORKER_URL.replace(/\/+$/, '');
     }
     function getWorkerAdminKey() {
       return (localStorage.getItem(WORKER_KEY_STORAGE) || '').trim();
     }
 
     const splash = document.getElementById('splash'), loginView = document.getElementById('loginView'), appView = document.getElementById('appView');
-    const loginErr = document.getElementById('loginErr'), workerBadge = document.getElementById('workerBadge');
+    const loginErr = document.getElementById('loginErr'), backendStatusPill = document.getElementById('backendStatusPill');
+    const backendStatusCard = document.getElementById('backendStatusCard'), backendKeyMsg = document.getElementById('backendKeyMsg');
 
     function updateWorkerBadge() {
-      if (getWorkerUrl() && getWorkerAdminKey()) {
-        workerBadge.textContent = 'D1 Synced';
-        workerBadge.style.background = '#dcfce7';
-        workerBadge.style.color = '#15803d';
-        workerBadge.style.borderColor = '#bbf7d0';
-      } else if (getWorkerUrl()) {
-        workerBadge.textContent = 'URL Set';
+      if (!backendStatusPill) return;
+      if (getWorkerAdminKey()) {
+        backendStatusPill.textContent = 'Connected';
+        backendStatusPill.style.background = '#dcfce7';
+        backendStatusPill.style.color = '#15803d';
+        backendStatusPill.style.borderColor = '#bbf7d0';
       } else {
-        workerBadge.textContent = 'Local';
+        backendStatusPill.textContent = 'Read-Only';
+        backendStatusPill.style.background = '#eff6ff';
+        backendStatusPill.style.color = '#07336e';
+        backendStatusPill.style.borderColor = '#bfdbfe';
       }
     }
+
+    let backendTapCount = 0, backendTapTimer = null;
+    backendStatusCard.addEventListener('click', async () => {
+      backendTapCount += 1;
+      clearTimeout(backendTapTimer);
+      backendTapTimer = setTimeout(() => { backendTapCount = 0; }, 1600);
+      if (backendTapCount < 5) return;
+      backendTapCount = 0;
+
+      const currentKey = getWorkerAdminKey();
+      const entered = prompt('Enter Worker ADMIN_KEY (leave empty to clear):', currentKey);
+      if (entered === null) return;
+      const trimmed = entered.trim();
+      if (trimmed) {
+        localStorage.setItem(WORKER_KEY_STORAGE, trimmed);
+        backendKeyMsg.className = 'msg-ok';
+        backendKeyMsg.textContent = 'Admin Key connected & locked.';
+        backendKeyMsg.style.display = 'block';
+        updateWorkerBadge();
+        await pullOrdersFromWorker(true);
+      } else {
+        localStorage.removeItem(WORKER_KEY_STORAGE);
+        backendKeyMsg.className = 'msg-err';
+        backendKeyMsg.textContent = 'Admin Key cleared.';
+        backendKeyMsg.style.display = 'block';
+        updateWorkerBadge();
+      }
+    });
 
     function showInitialView() {
       if (localStorage.getItem(SESSION_KEY) === 'yes') {
         loginView.style.display = 'none';
         appView.style.display = 'block';
         updateWorkerBadge();
-        if (getWorkerUrl() && getWorkerAdminKey()) {
+        if (getWorkerAdminKey()) {
           pullOrdersFromWorker(true);
         }
       } else {
@@ -604,7 +633,6 @@
     }
 
     async function pushCatalogToWorker(silent = false) {
-      const workerMsg = document.getElementById('workerMsg');
       try {
         await workerFetch('/api/catalog', {
           method: 'POST',
@@ -616,14 +644,12 @@
           })
         }, true);
         updateWorkerBadge();
-        if (!silent) { workerMsg.className = 'msg-ok'; workerMsg.textContent = 'Catalog & Marketing D1 లోకి Sync అయ్యాయి!'; }
       } catch (err) {
-        if (!silent) { workerMsg.className = 'msg-err'; workerMsg.textContent = 'Sync failed: ' + err.message; }
+        if (!silent) alert('Sync failed: ' + err.message);
       }
     }
 
     async function pullOrdersFromWorker(silent = false) {
-      const workerMsg = document.getElementById('workerMsg');
       try {
         const data = await workerFetch('/api/orders', { method: 'GET' }, true);
         if (Array.isArray(data.orders)) {
@@ -632,51 +658,19 @@
           renderOrders();
         }
         updateWorkerBadge();
-        if (!silent) { workerMsg.className = 'msg-ok'; workerMsg.textContent = `Orders synced (${orders.length})`; }
       } catch (err) {
-        if (!silent) { workerMsg.className = 'msg-err'; workerMsg.textContent = 'Orders sync failed: ' + err.message; }
+        if (!silent) alert('Orders sync failed: ' + err.message);
       }
     }
 
-    // ---------- SETTINGS: UPI, WORKER, CREDS, EMPLOYEES ----------
+    // ---------- SETTINGS: UPI, CREDS, EMPLOYEES ----------
     const upiIdInput = document.getElementById('upiIdInput');
     upiIdInput.value = localStorage.getItem(UPI_KEY) || '';
     document.getElementById('saveUpiBtn').addEventListener('click', async () => {
       localStorage.setItem(UPI_KEY, upiIdInput.value.trim());
       document.getElementById('upiMsg').textContent = 'UPI ID సేవ్ అయింది!';
       renderOrders();
-      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
-    });
-
-    const workerUrlInput = document.getElementById('workerUrlInput');
-    const workerAdminKeyInput = document.getElementById('workerAdminKeyInput');
-    workerUrlInput.value = getWorkerUrl();
-    workerAdminKeyInput.value = getWorkerAdminKey();
-
-    document.getElementById('saveWorkerBtn').addEventListener('click', () => {
-      localStorage.setItem(WORKER_URL_KEY, workerUrlInput.value.trim().replace(/\/+$/, ''));
-      localStorage.setItem(WORKER_KEY_STORAGE, workerAdminKeyInput.value.trim());
-      updateWorkerBadge();
-      const workerMsg = document.getElementById('workerMsg');
-      workerMsg.className = 'msg-ok';
-      workerMsg.textContent = 'Worker URL & ADMIN_KEY సేవ్ అయ్యాయి!';
-    });
-    document.getElementById('pushCatalogBtn').addEventListener('click', () => pushCatalogToWorker(false));
-    document.getElementById('pullAllBtn').addEventListener('click', async () => {
-      await pullOrdersFromWorker(false);
-      try {
-        const cat = await workerFetch('/api/catalog', { method: 'GET' }, false);
-        if (Array.isArray(cat.categories) && cat.categories.length) { categories = cat.categories; saveCategories(categories); }
-        if (Array.isArray(cat.products)) { products = cat.products; saveProducts(products); }
-        if (cat.marketing && typeof cat.marketing === 'object') {
-          marketing = { bannerTitle: '', bannerPhotos: [], campaigns: [], offers: [], announcements: [], ...cat.marketing };
-          saveMarketing(marketing);
-          bannerSlots = marketing.bannerPhotos?.length ? [...marketing.bannerPhotos] : [null];
-          bannerTitleInput.value = marketing.bannerTitle || '';
-        }
-        if (typeof cat.upiId === 'string') { localStorage.setItem(UPI_KEY, cat.upiId); upiIdInput.value = cat.upiId; }
-        renderCategories(); renderProducts(); renderBannerSlots(); renderBannerSlider(); renderMarketingLists(); renderOrders();
-      } catch {}
+      if (getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
 
     document.getElementById('saveCredsBtn').addEventListener('click', () => {
@@ -817,7 +811,7 @@
       if (!confirm(`"${name}" కేటగిరీని రిమూవ్ చేయాలా?`)) return;
       categories = categories.filter(c => c.name !== name); saveCategories(categories);
       if (activeFilter === name) activeFilter = 'All'; renderCategories(); renderProducts();
-      if (getWorkerUrl() && getWorkerAdminKey()) pushCatalogToWorker(true);
+      if (getWorkerAdminKey()) pushCatalogToWorker(true);
     }
     function renderCategories() {
       const cur = prodCategory.value;
@@ -846,7 +840,7 @@
       const name = newCatName.value.trim(); if (!name) return;
       if (!categories.some(c => c.name.toLowerCase() === name.toLowerCase())) { categories.push({ name, img: generate3DCategorySvg(name, categories.length) }); saveCategories(categories); }
       renderCategories(); prodCategory.value = name; newCatName.value = ''; newCatBox.classList.remove('show');
-      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      if (getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
 
     const colorInput = document.getElementById('colorInput'), addColorBtn = document.getElementById('addColorBtn'), colorChips = document.getElementById('colorChips');
@@ -917,7 +911,7 @@
       };
       products = editingId ? products.map(p => p.id === editingId ? item : p) : [item, ...products];
       saveProducts(products); renderCategories(); renderProducts(); resetForm();
-      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      if (getWorkerAdminKey()) await pushCatalogToWorker(true);
       alert('ప్రొడక్ట్ సేవ్ అయింది!');
     });
     function renderProducts() {
@@ -942,7 +936,7 @@
       prodList.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', async () => {
         if (!confirm('ఈ ప్రొడక్ట్ డిలీట్ చేయాలా?')) return;
         products = products.filter(p => p.id !== btn.dataset.del); saveProducts(products); renderCategories(); renderProducts();
-        if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+        if (getWorkerAdminKey()) await pushCatalogToWorker(true);
       }));
     }
 
@@ -961,7 +955,7 @@
       return `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent('KS Cart & AJ Digital Hub')}&am=${encodeURIComponent(Number(o.total)||0)}&cu=INR&tn=${encodeURIComponent(o.id)}`;
     }
     async function syncOrderPatch(id, patch) {
-      if (!getWorkerUrl() || !getWorkerAdminKey()) return;
+      if (!getWorkerAdminKey()) return;
       try { await workerFetch(`/api/orders/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(patch) }, true); } catch {}
     }
     function renderOrders() {
@@ -998,21 +992,11 @@
         if (!confirm('ఈ ఆర్డర్ డిలీట్ చేయాలా?')) return;
         const id = btn.dataset.delOrder;
         orders = orders.filter(o => o.id !== id); saveOrders(orders); renderOrders();
-        if (getWorkerUrl() && getWorkerAdminKey()) {
+        if (getWorkerAdminKey()) {
           try { await workerFetch(`/api/orders/${encodeURIComponent(id)}`, { method: 'DELETE' }, true); } catch {}
         }
       }));
     }
-    document.getElementById('pullOrdersBtn').addEventListener('click', () => pullOrdersFromWorker(false));
-    document.getElementById('addDemoOrderBtn').addEventListener('click', async () => {
-      const p = products[0], unitPrice = p ? Number(p.price) : 699, qty = 2, isOnline = orders.length % 2 === 1;
-      const demo = { id:'ORD-'+Math.floor(1000+Math.random()*9000), customer:'Ramesh Babu', phone:'9876543210', item:p?p.name:'Sample Product', qty, unitPrice, total:qty*unitPrice, paymentMethod:isOnline?'Online':'COD', utr:'', variant:p?.colors?.[0]?`${p.colors[0]}${p.sizes?.[0]?' / '+p.sizes[0]:''}`:'Blue / L', address:'Gorantla, Sri Sathya Sai Dist, AP', date:new Date().toLocaleDateString('en-IN'), status:'Pending' };
-      orders = [demo, ...orders];
-      saveOrders(orders); renderOrders();
-      if (getWorkerUrl()) {
-        try { await workerFetch('/api/orders', { method: 'POST', body: JSON.stringify(demo) }, false); } catch {}
-      }
-    });
 
     // ---------- MARKETING ----------
     document.querySelectorAll('.sub-tab-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -1060,46 +1044,46 @@
 
     document.getElementById('saveBannerBtn').addEventListener('click', async () => {
       marketing.bannerTitle = bannerTitleInput.value.trim(); syncBannersFromSlots();
-      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      if (getWorkerAdminKey()) await pushCatalogToWorker(true);
       alert('Banner slides సేవ్ అయ్యాయి!');
     });
     document.getElementById('clearAllBannersBtn').addEventListener('click', async () => {
       if (!confirm('అన్ని Banner ఫోటోలను డిలీట్ చేయాలా?')) return;
       bannerSlots = [null]; marketing.bannerPhotos = []; saveMarketing(marketing); slideIdx = 0; renderBannerSlots(); renderBannerSlider();
-      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      if (getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
 
     function renderMarketingLists() {
       const campList = document.getElementById('campList');
       campList.innerHTML = (marketing.campaigns||[]).map((c,i) => `<div class="mkt-item"><div><strong>${c.name}</strong><small>${c.tag||''}</small></div><button class="btn-sm del" type="button" data-del-camp="${i}">Delete</button></div>`).join('');
-      campList.querySelectorAll('[data-del-camp]').forEach(b => b.addEventListener('click', async () => { marketing.campaigns.splice(+b.dataset.delCamp,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true); }));
+      campList.querySelectorAll('[data-del-camp]').forEach(b => b.addEventListener('click', async () => { marketing.campaigns.splice(+b.dataset.delCamp,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerAdminKey()) await pushCatalogToWorker(true); }));
 
       const offerList = document.getElementById('offerList');
       offerList.innerHTML = (marketing.offers||[]).map((o,i) => `<div class="mkt-item"><div><strong>${o.code} (${o.val}% OFF)</strong><small>Min Order: ₹${o.min||0}</small></div><button class="btn-sm del" type="button" data-del-offer="${i}">Delete</button></div>`).join('');
-      offerList.querySelectorAll('[data-del-offer]').forEach(b => b.addEventListener('click', async () => { marketing.offers.splice(+b.dataset.delOffer,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true); }));
+      offerList.querySelectorAll('[data-del-offer]').forEach(b => b.addEventListener('click', async () => { marketing.offers.splice(+b.dataset.delOffer,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerAdminKey()) await pushCatalogToWorker(true); }));
 
       const annList = document.getElementById('annList');
       annList.innerHTML = (marketing.announcements||[]).map((a,i) => `<div class="mkt-item"><div><strong>${a}</strong><small>Live Strip</small></div><button class="btn-sm del" type="button" data-del-ann="${i}">Delete</button></div>`).join('');
-      annList.querySelectorAll('[data-del-ann]').forEach(b => b.addEventListener('click', async () => { marketing.announcements.splice(+b.dataset.delAnn,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true); }));
+      annList.querySelectorAll('[data-del-ann]').forEach(b => b.addEventListener('click', async () => { marketing.announcements.splice(+b.dataset.delAnn,1); saveMarketing(marketing); renderMarketingLists(); if (getWorkerAdminKey()) await pushCatalogToWorker(true); }));
     }
 
     document.getElementById('addCampBtn').addEventListener('click', async () => {
       const name = document.getElementById('campName').value.trim(); if (!name) return;
       marketing.campaigns.unshift({ name, tag: document.getElementById('campTag').value.trim(), active: true });
       document.getElementById('campName').value = ''; document.getElementById('campTag').value = ''; saveMarketing(marketing); renderMarketingLists();
-      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      if (getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
     document.getElementById('addOfferBtn').addEventListener('click', async () => {
       const code = document.getElementById('offerCode').value.trim().toUpperCase(), val = parseInt(document.getElementById('offerVal').value||'0',10);
       if (!code || !val) return;
       marketing.offers.unshift({ code, val, min: parseInt(document.getElementById('offerMin').value||'0',10) });
       document.getElementById('offerCode').value = ''; document.getElementById('offerVal').value = ''; document.getElementById('offerMin').value = ''; saveMarketing(marketing); renderMarketingLists();
-      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      if (getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
     document.getElementById('addAnnBtn').addEventListener('click', async () => {
       const txt = document.getElementById('annText').value.trim(); if (!txt) return;
       marketing.announcements.unshift(txt); document.getElementById('annText').value = ''; saveMarketing(marketing); renderMarketingLists();
-      if (getWorkerUrl() && getWorkerAdminKey()) await pushCatalogToWorker(true);
+      if (getWorkerAdminKey()) await pushCatalogToWorker(true);
     });
 
     // ---------- INIT ----------
